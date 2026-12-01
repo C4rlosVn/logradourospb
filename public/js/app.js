@@ -1,6 +1,6 @@
 import { esc } from './util.js';
 import { estado, carregarSessao, carregarDados, aoMudar } from './estado.js';
-import { renderUsuario, pedirLogin } from './sessao.js';
+import { renderUsuario, mostrarLogin, definirAoEntrar } from './sessao.js';
 import { renderDashboard, destruirDashboard } from './dashboard.js';
 import { renderLista, renderDetalhe } from './logradouros.js';
 
@@ -41,24 +41,40 @@ function render(trocouRota = true) {
   } else window.scrollTo(0, scroll);
 }
 
-async function iniciar() {
+let rotasLigadas = false;
+
+/** Carrega os dados e abre o sistema (chamado na abertura com sessão válida e após o login). */
+async function entrarNoSistema() {
+  app.hidden = false;
   pagina.innerHTML = '<div class="carregando">Carregando…</div>';
   try {
-    await carregarSessao();
     await carregarDados();
   } catch (e) {
+    if (e.status === 401) return; // a página de login já foi exibida
     pagina.innerHTML = `<div class="cartao"><div class="sem-resultados">Não foi possível carregar os dados. ${esc(e.message)}</div></div>`;
     return;
   }
   renderUsuario();
-  if (!location.hash) history.replaceState(null, '', '#/dashboard');
-  window.addEventListener('hashchange', () => {
-    render(true);
-  });
-  // Alterações nos dados ou na sessão redesenham a página atual mantendo a posição.
-  aoMudar(() => render(false));
+  if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/dashboard');
+  if (!rotasLigadas) {
+    rotasLigadas = true;
+    window.addEventListener('hashchange', () => estado.usuario && render(true));
+    // Alterações nos dados redesenham a página atual mantendo a posição.
+    aoMudar(() => estado.usuario && render(false));
+  }
   render(true);
-  if (estado.precisaConfigurar) pedirLogin();
+}
+
+async function iniciar() {
+  definirAoEntrar(entrarNoSistema);
+  try {
+    await carregarSessao();
+  } catch (e) {
+    document.body.innerHTML = `<p class="carregando">Não foi possível conectar ao servidor. ${esc(e.message)}</p>`;
+    return;
+  }
+  if (estado.usuario) entrarNoSistema();
+  else mostrarLogin();
 }
 
 document.getElementById('abrir-menu').addEventListener('click', () => app.classList.toggle('menu-aberto'));

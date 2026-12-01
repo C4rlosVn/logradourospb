@@ -41,6 +41,13 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: '1mb' }));
 app.use(auth.carregarUsuario);
 
+// Todo o sistema exige login. Só ficam abertas as rotas necessárias para entrar.
+const ROTAS_PUBLICAS = new Set(['/api/sessao', '/api/login', '/api/logout', '/api/configuracao-inicial']);
+app.use('/api', (req, res, next) => {
+  if (ROTAS_PUBLICAS.has(req.baseUrl + req.path) || req.usuario) return next();
+  res.status(401).json({ erro: 'Faça login para acessar o sistema.' });
+});
+
 const wrap = (fn) => (req, res, next) => {
   try {
     const r = fn(req, res, next);

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "criar-usuario": "node scripts/criar-usuario.js",
-    "backup": "node scripts/backup.js"
+    "backup": "node scripts/backup.js",
+    "redefinir-senha": "node scripts/redefinir-senha.js"
   },
   "type": "commonjs",
   "dependencies": {

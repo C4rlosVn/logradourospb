@@ -1,26 +1,29 @@
 'use strict';
-// Uso: npm run criar-usuario -- <usuario> "<Nome completo>"
-// A senha é solicitada no terminal (não aparece na tela nem no histórico).
-const readline = require('node:readline');
+// Cria um usuário com acesso ao sistema.
+// Uso: npm.cmd run criar-usuario -- <usuario> "<Nome completo>"
+// A senha é digitada no terminal, duas vezes, sem aparecer na tela.
 const { criarUsuario } = require('../server/auth');
+const { lerSenha, encerrarEntrada } = require('./ler-senha');
 
 const [usuario, nome] = process.argv.slice(2);
 if (!usuario || !nome) {
-  console.error('Uso: npm run criar-usuario -- <usuario> "<Nome completo>"');
+  console.error('Uso: npm.cmd run criar-usuario -- <usuario> "<Nome completo>"');
   process.exit(1);
 }
-const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-rl._writeToOutput = function (s) { if (!rl.mudo) rl.output.write(s); };
-rl.question('Senha (mín. 8 caracteres): ', (senha) => {
-  rl.mudo = false;
-  rl.output.write('\n');
-  rl.close();
-  try {
-    criarUsuario(usuario, nome, senha);
-    console.log(`Usuário "${usuario}" criado.`);
-  } catch (e) {
-    console.error('Erro: ' + e.message);
+
+(async () => {
+  const s1 = await lerSenha('Senha (mín. 8 caracteres): ');
+  const s2 = await lerSenha('Confirme a senha: ');
+  encerrarEntrada();
+  if (s1 == null || s1 !== s2) {
+    console.error('Erro: as senhas não conferem.');
     process.exit(1);
   }
-});
-rl.mudo = true;
+  try {
+    criarUsuario(usuario, nome, s1);
+    console.log(`Usuário "${usuario}" criado.`);
+  } catch (e) {
+    console.error('Erro: ' + (/UNIQUE/i.test(e.message) ? 'já existe um usuário com esse nome.' : e.message));
+    process.exit(1);
+  }
+})();

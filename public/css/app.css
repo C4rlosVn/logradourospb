@@ -397,3 +397,67 @@ tbody tr.selecionada:hover td { background: var(--mar-100); }
   .selo, .etiqueta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .vazio-bloco .btn { display: none; }
 }
+
+/* ================= Página de login ================= */
+.tela-login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr); background: var(--pb-areia); }
+/* Lado institucional (azul Mar) */
+.login-marca { position: relative; display: flex; flex-direction: column; background: var(--pb-mar); color: #fff; padding: 48px 56px 0; overflow: hidden; min-height: 100vh; }
+.login-governo { width: 200px; height: auto; display: block; }
+.login-sistema { margin: auto 0; padding: 40px 0 32px; max-width: 520px; }
+.login-selo { display: inline-block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pb-sol); margin-bottom: 14px; }
+.login-sistema strong { display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.login-sistema p { margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 440px; }
+/* Cena com as ilustrações do manual sobre as ondas */
+.login-cena { position: relative; height: 190px; margin: 0 -56px; flex: none; }
+.login-ondas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 86px; }
+.ilu { position: absolute; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 30, 60, .18)); }
+.ilu-sol { width: 92px; left: 7%; bottom: 74px; }
+.ilu-tucano { width: 58px; left: 24%; bottom: 72px; }
+.ilu-igreja { width: 118px; left: 38%; bottom: 66px; }
+.ilu-barco { width: 150px; left: 59%; bottom: 52px; }
+.ilu-camarao { width: 86px; left: 83%; bottom: 76px; }
+/* Lado do formulário (Areia) */
+.login-area { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px 24px; }
+.login-cartao { width: 100%; max-width: 400px; background: var(--superficie); border: 1px solid #f0dfc0; border-radius: 16px; box-shadow: 0 18px 40px rgba(120, 80, 20, .08), 0 2px 6px rgba(120, 80, 20, .05); padding: 36px 36px 28px; animation: entrar 220ms ease; }
+.login-logo { display: block; height: 64px; width: auto; margin: 0 0 22px -2px; }
+.login-cartao h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -0.02em; }
+.login-sub { color: var(--texto-3); margin: 4px 0 20px; }
+.login-msg .alerta, .login-cartao > .alerta { margin-bottom: 16px; }
+.campo-icone { position: relative; }
+.campo-icone > .icone { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-3); pointer-events: none; width: 18px; height: 18px; }
+.campo-icone .campo { padding-left: 42px; }
+.login-cartao .campo { height: 46px; border-radius: 10px; }
+.campo-senha .campo { padding-right: 46px; }
+.campo-senha .icone-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+#l-caps { display: flex; align-items: center; gap: 6px; color: var(--aviso); }
+#l-caps[hidden] { display: none; }
+.login-botao { width: 100%; height: 48px; margin-top: 22px; font-size: var(--fs-lg); border-radius: 10px; gap: 10px; }
+.login-botao .icone { transition: transform var(--transicao); }
+.login-botao:hover .icone { transform: translateX(3px); }
+.login-ajuda { display: flex; gap: 8px; align-items: flex-start; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--borda); font-size: var(--fs-sm); color: var(--texto-3); line-height: 1.45; }
+.login-ajuda .icone { margin-top: 2px; flex: none; }
+.login-rodape { margin: 24px 0 0; font-size: var(--fs-xs); color: #8a6a3a; }
+@media (max-width: 1100px) {
+  .login-marca { padding: 40px 40px 0; }
+  .login-cena { margin: 0 -40px; }
+  .login-sistema strong { font-size: 36px; }
+  .ilu-tucano, .ilu-camarao { display: none; }
+  .ilu-sol { left: 8%; } .ilu-igreja { left: 36%; } .ilu-barco { left: 64%; }
+}
+@media (max-width: 860px) {
+  .tela-login { grid-template-columns: 1fr; }
+  .login-marca { min-height: 0; padding: 24px 20px 0; }
+  .login-governo { width: 150px; }
+  .login-sistema { margin: 0; padding: 22px 0 8px; }
+  .login-selo { margin-bottom: 8px; }
+  .login-sistema strong { font-size: 28px; }
+  .login-sistema p { font-size: var(--fs-md); margin-top: 8px; }
+  .login-cena { height: 110px; margin: 0 -20px; }
+  .login-ondas { height: 48px; }
+  .ilu-sol { width: 58px; bottom: 40px; left: 8%; }
+  .ilu-igreja { width: 74px; bottom: 36px; left: 38%; }
+  .ilu-barco { width: 96px; bottom: 28px; left: 66%; }
+  .login-area { justify-content: flex-start; padding: 24px 16px; }
+  .login-cartao { padding: 28px 22px 22px; border-radius: 14px; }
+  .login-logo { height: 54px; }
+}

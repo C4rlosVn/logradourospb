@@ -17,13 +17,19 @@ Acesse `http://localhost:3000`. No primeiro acesso o sistema pede a criação da
 
 Variáveis opcionais: `PORT` (padrão 3000), `HOST` (padrão 0.0.0.0), `DATA_DIR` (padrão `./dados`), `PLANILHA_INICIAL`.
 
-### Usuários adicionais
+### Usuários e senhas
+
+No PowerShell, use `npm.cmd` (o Windows pode bloquear o `npm` comum).
 
 ```powershell
-npm run criar-usuario -- maria "Maria da Silva"
+npm.cmd run criar-usuario -- maria "Maria da Silva"
 ```
 
-A senha é digitada no terminal. Cada usuário pode alterar a própria senha pelo menu lateral.
+```powershell
+npm.cmd run redefinir-senha -- maria
+```
+
+A senha é digitada no terminal, duas vezes, sem aparecer na tela. Redefinir a senha encerra as sessões abertas do usuário. Cada usuário também pode alterar a própria senha pelo menu lateral.
 
 ## Dados
 
@@ -31,7 +37,7 @@ A senha é digitada no terminal. Cada usuário pode alterar a própria senha pel
 - **Persistência:** banco em `dados/logradouros.db` e PDFs em `dados/pdfs/`.
 - **Backup:** `npm run backup` gera em `backups/` uma cópia do banco e dos PDFs, e pode ser rodado com o sistema ligado. `npm run backup -- D:\copias` grava em outra pasta. Para restaurar, pare o sistema e copie `logradouros.db` e `pdfs/` para `dados/`.
 - **Windows:** dê dois cliques em `iniciar.bat` para iniciar o sistema e abrir o navegador. Mantenha a janela aberta enquanto usar o sistema.
-- **Consulta** é livre; **cadastro, edição, exclusão e importação** exigem login.
+- **Acesso:** todo o sistema exige login. Sem sessão válida, abre a página de login, e a API responde 401.
 
 ### O que a planilha original trouxe
 
@@ -89,7 +95,7 @@ A lista das leis que ainda faltam obter está em `analise-leis/leis-faltantes.cs
 Baseada no Manual de Identidade Visual de Porto Belo.
 
 - **Design system:** todas as cores, fontes, espaçamentos e raios estão em variáveis CSS em `public/css/tema.css`. As cores institucionais foram conferidas no PDF (pág. 8): Mar `#0072BC`, Natureza `#00A77E`, Areia `#FFF0D9`, Sol `#FFCB04`, Cultura `#F15A30` e Pesca `#00BFD7`.
-- **Marcas** (extraídas do PDF, sem redesenho): `public/img/governo-porto-belo-branco.png` (marca Governo de Porto Belo, versão branca), `porto-belo.svg` e `porto-belo-branco.svg` (marca artística, em vetor) e `ondas.svg` (faixa de ondas).
+- **Marcas** (extraídas do PDF, sem redesenho): `public/img/governo-porto-belo-branco.png` (marca Governo de Porto Belo, versão branca), `porto-belo.svg` e `porto-belo-branco.svg` (marca artística, em vetor) `ondas.svg` (faixa de ondas) e `ilustra-*.svg` (sol, tucano, igreja, barco e camarão, da página "Elementos ganham vida"), usadas na página de login.
 - **Fonte:** Inter, servida localmente em `public/fontes/` (licença OFL).
 - **Ícones:** Lucide. Para incluir um ícone, acrescente-o em `scripts/gerar-icones.js` e rode `node scripts/gerar-icones.js`.
 
