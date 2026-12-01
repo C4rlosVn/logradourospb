@@ -501,3 +501,22 @@ a.indicador:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px;
   .bairros-lista a { grid-template-columns: 1fr auto; }
   .pb-barra { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ================= Lista: ordenação, destaque e itens por página ================= */
+.th-ordenar { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.th-ordenar:hover { color: var(--texto); background: var(--borda); }
+.th-seta { display: inline-flex; opacity: .45; }
+.th-seta .icone { width: 14px; height: 14px; }
+th.ordenada { color: var(--primaria); }
+th.ordenada .th-seta { opacity: 1; }
+mark { background: #fff2b3; color: inherit; border-radius: 3px; padding: 0 1px; }
+.link-bairro { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; border-bottom: 1px dashed transparent; }
+.link-bairro:hover { color: var(--primaria); border-bottom-color: currentColor; }
+.por-pagina { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--texto-3); white-space: nowrap; }
+.por-pagina .campo { width: auto; height: 32px; padding: 0 28px 0 10px; font-size: var(--fs-sm); }
+/* Cabeçalho da tabela fixo ao rolar (telas largas; no celular a tabela vira lista) */
+@media (min-width: 1000px) {
+  .tabela-wrap { overflow: visible; }
+  .tabela-logr thead th { position: sticky; top: 0; z-index: 2; box-shadow: inset 0 -1px 0 var(--borda); }
+}
+@media (max-width: 640px) { .por-pagina { display: none; } }

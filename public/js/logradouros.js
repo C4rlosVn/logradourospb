@@ -1,4 +1,4 @@
-import { esc, ic, fold, ni, fmtNum, fmtBytes, api, toast, abrirModal, confirmar, mostrarErro, ocupado, NAO_INFORMADO } from './util.js';
+import { esc, ic, fold, ni, fmtNum, fmtBytes, api, toast, abrirModal, confirmar, mostrarErro, ocupado, collator, NAO_INFORMADO } from './util.js';
 import { estado, categoria, temLei, aConferir, leiAConferir, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
 import { exigirLogin } from './sessao.js';
 import { importarPdfsLote } from './lote.js';
@@ -10,6 +10,13 @@ const filtros = { ...FILTROS_VAZIOS };
 let pagina = 1;
 const selecionados = new Set();
 let ultimaLista = '#/logradouros';
+
+// Ordenação pelos títulos das colunas e itens por página (também guardados no endereço).
+const COLUNAS = { nome: 'Logradouro', bairro: 'Bairro', cep: 'CEP', lei: 'Lei' };
+const ordem = { ord: 'bairro', dir: 'asc' };
+const TAMANHOS = [25, 50, 100];
+let porPagina = POR_PAGINA;
+const semTipo = (nome) => String(nome).replace(/^\S+\s+/, '');
 
 /** Endereço da lista com os filtros atuais (usado no "voltar" dos detalhes). */
 export const enderecoLista = () => ultimaLista;
@@ -25,10 +32,16 @@ export const pendencias = (l) => [!l.bairro && 'bairro', (!l.cep || l.cep === CE
 function lerEndereco(params) {
   for (const k of Object.keys(FILTROS_VAZIOS)) filtros[k] = params.get(k) || '';
   pagina = Math.max(1, Number(params.get('pag')) || 1);
+  ordem.ord = COLUNAS[params.get('ord')] ? params.get('ord') : 'bairro';
+  ordem.dir = params.get('dir') === 'desc' ? 'desc' : 'asc';
+  porPagina = TAMANHOS.includes(Number(params.get('pp'))) ? Number(params.get('pp')) : POR_PAGINA;
 }
 function gravarEndereco() {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(filtros)) if (v) p.set(k, v);
+  if (ordem.ord !== 'bairro') p.set('ord', ordem.ord);
+  if (ordem.dir === 'desc') p.set('dir', 'desc');
+  if (porPagina !== POR_PAGINA) p.set('pp', porPagina);
   if (pagina > 1) p.set('pag', pagina);
   const qs = p.toString();
   ultimaLista = '#/logradouros' + (qs ? '?' + qs : '');
@@ -93,7 +106,8 @@ export function renderLista(el, params) {
         <table class="tabela-logr">
           <thead><tr>
             ${logado ? '<th class="c-sel"><input type="checkbox" id="sel-pagina" aria-label="Selecionar os logradouros desta página"></th>' : ''}
-            <th>Logradouro</th><th>Bairro</th><th>CEP</th><th>Lei</th><th class="acoes"><span class="sr-only">Ações</span></th></tr></thead>
+            ${Object.entries(COLUNAS).map(([k, rot]) => `<th data-col="${k}"><button type="button" class="th-ordenar" data-ord="${k}">${rot}<span class="th-seta"></span></button></th>`).join('')}
+            <th class="acoes"><span class="sr-only">Ações</span></th></tr></thead>
           <tbody id="t-corpo"></tbody>
         </table>
       </div>
@@ -102,6 +116,8 @@ export function renderLista(el, params) {
         <span class="exportar">Exportar:
           <button class="btn btn-pequeno btn-fantasma" data-exportar="xlsx">${ic('planilha')}Excel</button>
           <button class="btn btn-pequeno btn-fantasma" data-exportar="csv">${ic('doc')}CSV</button></span>
+        <label class="por-pagina">Itens por página
+          <select class="campo" id="t-pp">${TAMANHOS.map((n) => `<option ${n === porPagina ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <nav class="paginacao" id="t-paginas" aria-label="Paginação"></nav>
       </div>
     </div>`;
@@ -141,6 +157,20 @@ export function renderLista(el, params) {
     desenharTabela(el);
     el.querySelector('.tabela-wrap').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
+  // Clicar no título da coluna ordena; clicar de novo inverte a ordem.
+  el.querySelector('thead').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ord]');
+    if (!b) return;
+    if (ordem.ord === b.dataset.ord) ordem.dir = ordem.dir === 'asc' ? 'desc' : 'asc';
+    else Object.assign(ordem, { ord: b.dataset.ord, dir: 'asc' });
+    pagina = 1;
+    desenharTabela(el);
+  });
+  $('#t-pp').addEventListener('change', (e) => {
+    porPagina = Number(e.target.value);
+    pagina = 1;
+    desenharTabela(el);
+  });
   el.querySelectorAll('[data-exportar]').forEach((b) => b.addEventListener('click', () => exportar(b.dataset.exportar, b)));
   $('#btn-novo').onclick = () => formLogradouro();
   $('#btn-importar').onclick = () => importar();
@@ -177,9 +207,82 @@ export function renderLista(el, params) {
     if (b.dataset.acao === 'ver') location.hash = '#/logradouros/' + id;
     if (b.dataset.acao === 'editar') formLogradouro(l);
     if (b.dataset.acao === 'excluir') excluirLogradouro(l);
+    if (b.dataset.acao === 'bairro') {
+      // Clicar no bairro de uma linha filtra a lista por esse bairro.
+      filtros.bairro = l.bairro || '__ni';
+      $('#f-bairro').value = filtros.bairro;
+      pagina = 1;
+      desenharTabela(el);
+    }
   });
 
   desenharTabela(el);
+}
+
+/** Ordena a lista conforme a coluna escolhida. Vazios ficam sempre no fim. */
+function ordenar(lista) {
+  const s = ordem.dir === 'desc' ? -1 : 1;
+  const porNome = (a, b) => collator.compare(semTipo(a.nome), semTipo(b.nome)) || collator.compare(a.nome, b.nome);
+  const vaziosNoFim = (va, vb) => (!va === !vb ? 0 : va ? -1 : 1);
+  const cmp = {
+    nome: (a, b) => s * porNome(a, b),
+    bairro: (a, b) => vaziosNoFim(a.bairro, b.bairro) || s * collator.compare(a.bairro || '', b.bairro || '') || porNome(a, b),
+    // CEP próprio primeiro, depois o CEP geral 88210-000 e, por último, os vazios.
+    cep: (a, b) => {
+      const grupo = (l) => (!l.cep ? 2 : l.cep === CEP_GERAL ? 1 : 0);
+      return grupo(a) - grupo(b) || s * (a.cep || '').localeCompare(b.cep || '') || porNome(a, b);
+    },
+    // Lei: cadastradas primeiro (pela lei mais antiga), depois as pendentes.
+    lei: (a, b) => {
+      const la = a.leis[0];
+      const lb = b.leis[0];
+      return vaziosNoFim(la, lb) || (la && lb ? s * (la.ano - lb.ano || Number(String(la.numero).replace(/\D/g, '')) - Number(String(lb.numero).replace(/\D/g, ''))) : 0) || porNome(a, b);
+    },
+  }[ordem.ord];
+  // A lista fica sempre agrupada por bairro (A–Z, "Não informado" no fim);
+  // a coluna escolhida ordena DENTRO de cada bairro. Em "Bairro", a direção vale para os bairros.
+  const sb = ordem.ord === 'bairro' ? s : 1;
+  const porBairro = (a, b) => vaziosNoFim(a.bairro, b.bairro) || sb * collator.compare(a.bairro || '', b.bairro || '');
+  return [...lista].sort((a, b) => porBairro(a, b) || cmp(a, b));
+}
+
+/** Destaca no texto (sem diferenciar acentos e maiúsculas) os termos pesquisados. */
+function destacar(texto, termos) {
+  const original = String(texto ?? '');
+  if (!termos.length) return esc(original);
+  // Versão "dobrada" caractere a caractere, para mapear posições de volta ao texto original.
+  const chars = [...original];
+  const dobrado = chars.map((c) => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().charAt(0) || c);
+  const alvo = dobrado.join('');
+  const marca = new Array(chars.length).fill(false);
+  for (const t of termos) {
+    if (!t) continue;
+    let i = alvo.indexOf(t);
+    while (i >= 0) {
+      for (let k = i; k < i + t.length; k++) marca[k] = true;
+      i = alvo.indexOf(t, i + t.length);
+    }
+  }
+  let out = '';
+  let aberto = false;
+  chars.forEach((c, k) => {
+    if (marca[k] && !aberto) (out += '<mark>'), (aberto = true);
+    if (!marca[k] && aberto) (out += '</mark>'), (aberto = false);
+    out += esc(c);
+  });
+  return out + (aberto ? '</mark>' : '');
+}
+
+function atualizarCabecalho(el) {
+  el.querySelectorAll('thead th[data-col]').forEach((th) => {
+    const ativa = th.dataset.col === ordem.ord;
+    th.setAttribute('aria-sort', ativa ? (ordem.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+    th.classList.toggle('ordenada', ativa);
+    th.querySelector('.th-seta').innerHTML = ic(ativa ? (ordem.dir === 'asc' ? 'seta-cima' : 'seta-baixo') : 'seta-ambas', 'icone-sm');
+    th.querySelector('button').title = ativa
+      ? `Ordenado em ordem ${ordem.dir === 'asc' ? (th.dataset.col === 'nome' || th.dataset.col === 'bairro' ? 'alfabética (A–Z)' : 'crescente') : (th.dataset.col === 'nome' || th.dataset.col === 'bairro' ? 'alfabética inversa (Z–A)' : 'decrescente')}${th.dataset.col !== 'bairro' ? ' dentro de cada bairro' : ''} — clique para inverter`
+      : `Ordenar por ${COLUNAS[th.dataset.col].toLowerCase()}${th.dataset.col !== 'bairro' ? ' dentro de cada bairro' : ''}`;
+  });
 }
 
 function filtrar() {
@@ -255,14 +358,16 @@ function desenharSelecao(el) {
 }
 
 function desenharTabela(el) {
-  const lista = filtrar();
+  const lista = ordenar(filtrar());
   const corpo = el.querySelector('#t-corpo');
   const total = estado.logradouros.length;
-  const nPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  const nPag = Math.max(1, Math.ceil(lista.length / porPagina));
   if (pagina > nPag) pagina = nPag;
   gravarEndereco();
-  const ini = (pagina - 1) * POR_PAGINA;
-  const fatia = lista.slice(ini, ini + POR_PAGINA);
+  atualizarCabecalho(el);
+  const ini = (pagina - 1) * porPagina;
+  const fatia = lista.slice(ini, ini + porPagina);
+  const termos = fold(filtros.q).split(' ').filter((t) => t.length >= 2);
   const logado = !!estado.usuario;
   const colunas = logado ? 6 : 5;
 
@@ -288,6 +393,7 @@ function desenharTabela(el) {
   let bairroAtual = null;
   fatia.forEach((l) => {
     const b = nomeBairro(l);
+    // Cabeçalho de cada bairro (a lista é sempre agrupada por bairro).
     if (b !== bairroAtual) {
       bairroAtual = b;
       html += `<tr class="grupo"><td colspan="${colunas}">${esc(b)} <span class="num">· ${fmtNum(contagem.get(b))}</span></td></tr>`;
@@ -295,9 +401,13 @@ function desenharTabela(el) {
     const falta = pendencias(l);
     html += `<tr data-id="${l.id}"${selecionados.has(l.id) ? ' class="selecionada"' : ''}>
       ${logado ? `<td class="c-sel"><input type="checkbox" data-sel="${l.id}" ${selecionados.has(l.id) ? 'checked' : ''} aria-label="Selecionar ${esc(l.nome)}"></td>` : ''}
-      <td class="c-nome"><button class="link-logr" data-acao="ver">${esc(l.nome)}</button>
+      <td class="c-nome"><button class="link-logr" data-acao="ver">${destacar(l.nome, termos)}</button>
         <div class="tipo">${esc(l.tipo)}${falta.length ? ` <span class="selo incompleto" title="Falta: ${esc(falta.join(' e '))}">${ic('alerta')}Incompleto</span>` : ''}</div></td>
-      <td class="c-bairro" data-rot="Bairro">${l.bairro ? esc(l.bairro) : '<span class="vazio-celula">Não informado</span>'}</td>
+      <td class="c-bairro" data-rot="Bairro">${
+        filtros.bairro
+          ? l.bairro ? destacar(l.bairro, termos) : '<span class="vazio-celula">Não informado</span>'
+          : `<button class="link-bairro" data-acao="bairro" title="Filtrar por ${esc(b)}">${l.bairro ? destacar(l.bairro, termos) : '<span class="vazio-celula">Não informado</span>'}</button>`
+      }</td>
       <td class="cep" data-rot="CEP">${celulaCep(l)}</td>
       <td>${seloLei(l)}</td>
       <td class="acoes">

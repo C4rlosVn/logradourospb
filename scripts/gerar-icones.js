@@ -11,7 +11,7 @@ const MAPA = {
   ok: 'circle-check', pendente: 'circle-dashed', info: 'info', 'arquivo-up': 'file-up',
   anterior: 'chevron-left', proximo: 'chevron-right', usuario: 'user-round', notas: 'notebook-pen',
   planilha: 'file-spreadsheet', ruas: 'route', avenida: 'milestone', servidao: 'footprints',
-  outros: 'shapes', total: 'map', link: 'link', limpar: 'rotate-ccw', mapa: 'map-pinned',
+  outros: 'shapes', total: 'map', link: 'link', limpar: 'rotate-ccw', mapa: 'map-pinned', 'seta-cima': 'chevron-up', 'seta-baixo': 'chevron-down', 'seta-ambas': 'chevrons-up-down',
 };
 const dir = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
 let out = '<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Ícones Lucide (lucide.dev) — licença ISC -->\n';
