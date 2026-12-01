@@ -29,26 +29,37 @@ export function renderDashboard(el) {
   );
   const outrosTipos = [...new Set(L.filter((l) => categoria(l.tipo) === 'Outros').map((l) => l.tipo))].sort(collator.compare);
   const semBairro = L.filter((l) => !l.bairro).length;
-  const semCep = L.filter((l) => !l.cep).length;
-  const cepGeral = L.filter((l) => l.cep === '88210-000').length;
+  const semCepProprio = L.filter((l) => !l.cep || l.cep === '88210-000').length;
 
-  const card = (rot, val, icone, sub = '', classe = '') => `
-    <div class="cartao indicador ${classe}">
+  // Leis cadastradas por bairro (mesma ordem do gráfico).
+  const leisBairro = bairrosOrd.map(([b, n]) => ({ b, n, com: L.filter((l) => nomeBairro(l) === b && temLei(l)).length }));
+
+  const card = (rot, val, icone, sub, href, classe = '') => `
+    <a class="cartao indicador ${classe}" href="${href}" title="Ver ${rot.toLowerCase()} na lista">
       <div class="indicador-topo"><span class="indicador-rotulo">${rot}</span><span class="indicador-icone">${ic(icone)}</span></div>
       <div class="indicador-valor">${fmtNum(val)}</div>
       <div class="indicador-sub">${sub || '&nbsp;'}</div>
-    </div>`;
+    </a>`;
+  const linkBairro = (b) => '#/logradouros?bairro=' + encodeURIComponent(b === NAO_INFORMADO ? '__ni' : b);
+
+  const pend = (icone, rot, desc, n, href, tom) => `
+    <a class="pendencia ${n ? tom : 'zerada'}" href="${href}">
+      <span class="pendencia-icone">${ic(n ? icone : 'ok')}</span>
+      <span class="pendencia-texto"><strong>${rot}</strong><small>${n ? desc : 'Nada pendente'}</small></span>
+      <span class="pendencia-num num">${fmtNum(n)}</span>
+      ${ic('proximo', 'icone-sm pendencia-seta')}
+    </a>`;
 
   el.innerHTML = `
     <div class="cabecalho">
       <div><h1>Visão geral</h1><p>Gestão dos logradouros municipais de Porto Belo</p></div>
     </div>
     <section class="indicadores" aria-label="Indicadores">
-      ${card('Total de logradouros', total, 'total', `${fmtNum(porBairro.size - (porBairro.has(NAO_INFORMADO) ? 1 : 0))} bairros identificados`, 'principal')}
-      ${card('Ruas', porCat.Rua, 'ruas', pct(porCat.Rua) + '% do total')}
-      ${card('Avenidas', porCat.Avenida, 'avenida', pct(porCat.Avenida) + '% do total')}
-      ${card('Servidões', porCat['Servidão'], 'servidao', pct(porCat['Servidão']) + '% do total')}
-      ${card('Outros', porCat.Outros, 'outros', outrosTipos.length ? esc(outrosTipos.join(', ')) : 'Nenhum')}
+      ${card('Total de logradouros', total, 'total', `${fmtNum(porBairro.size - (porBairro.has(NAO_INFORMADO) ? 1 : 0))} bairros identificados`, '#/logradouros', 'principal')}
+      ${card('Ruas', porCat.Rua, 'ruas', pct(porCat.Rua) + '% do total', '#/logradouros?tipo=Rua')}
+      ${card('Avenidas', porCat.Avenida, 'avenida', pct(porCat.Avenida) + '% do total', '#/logradouros?tipo=Avenida')}
+      ${card('Servidões', porCat['Servidão'], 'servidao', pct(porCat['Servidão']) + '% do total', '#/logradouros?tipo=' + encodeURIComponent('Servidão'))}
+      ${card('Outros', porCat.Outros, 'outros', outrosTipos.length ? esc(outrosTipos.join(', ')) : 'Nenhum', '#/logradouros?tipo=Outros')}
     </section>
 
     <section class="cartao" aria-label="Progresso do cadastro das leis">
@@ -72,26 +83,45 @@ export function renderDashboard(el) {
     </section>
 
     <section class="graficos">
-      <div class="cartao">
-        <div class="cartao-cab"><div><h2>Distribuição por tipo</h2><p>Quantidade de logradouros por tipo</p></div></div>
-        <div class="cartao-corpo"><div class="grafico-area" style="height:${4 * 48 + 40}px"><canvas id="g-tipo" role="img" aria-label="Gráfico de barras: logradouros por tipo"></canvas></div>
-          ${tabelaDados(['Tipo', 'Quantidade'], Object.entries(porCat))}</div>
+      <div class="coluna">
+        <div class="cartao">
+          <div class="cartao-cab"><div><h2>Distribuição por tipo</h2><p>Clique em uma barra para ver os logradouros do tipo</p></div></div>
+          <div class="cartao-corpo"><div class="grafico-area" style="height:${4 * 44 + 40}px"><canvas id="g-tipo" role="img" aria-label="Gráfico de barras: logradouros por tipo"></canvas></div>
+            ${tabelaDados(['Tipo', 'Quantidade'], Object.entries(porCat))}</div>
+        </div>
+        <div class="cartao">
+          <div class="cartao-cab"><div><h2>${ic('alerta')}Pendências do cadastro</h2><p>Clique para abrir a lista e completar</p></div></div>
+          <div class="cartao-corpo lista-pendencias">
+            ${pend('pin', 'Sem bairro', 'Logradouros sem bairro informado', semBairro, '#/logradouros?cad=sem_bairro', 'tom-aviso')}
+            ${pend('mapa', 'Sem CEP próprio', 'Sem CEP ou com o CEP geral 88210-000', semCepProprio, '#/logradouros?cad=sem_cep', 'tom-aviso')}
+            ${pend('pendente', 'Lei pendente', 'Sem lei de denominação cadastrada', semLei, '#/logradouros?lei=sem', 'tom-neutro')}
+            ${pend('alerta', 'Lei a conferir', 'Vínculo marcado para conferência', conferir, '#/logradouros?lei=conferir', 'tom-aviso')}
+          </div>
+        </div>
       </div>
       <div class="cartao">
         <div class="cartao-cab"><div><h2>Logradouros por bairro</h2><p>Clique em uma barra para ver os logradouros do bairro</p></div></div>
-        <div class="cartao-corpo"><div class="grafico-area" style="height:${Math.max(120, bairrosOrd.length * 30 + 40)}px"><canvas id="g-bairro" role="img" aria-label="Gráfico de barras: logradouros por bairro"></canvas></div>
+        <div class="cartao-corpo"><div class="grafico-area" style="height:${Math.max(120, bairrosOrd.length * 34 + 40)}px"><canvas id="g-bairro" role="img" aria-label="Gráfico de barras: logradouros por bairro"></canvas></div>
           ${tabelaDados(['Bairro', 'Quantidade'], bairrosOrd)}</div>
       </div>
     </section>
-    ${
-      semBairro || semCep || cepGeral
-        ? `<div class="nota-dados" role="note">${ic('info')}<div><strong>Dados a completar:</strong>
-            ${semBairro ? `${fmtNum(semBairro)} logradouro(s) sem bairro informado.` : ''}
-            ${semCep ? `${fmtNum(semCep)} sem CEP.` : ''}
-            ${cepGeral ? `${fmtNum(cepGeral)} com o CEP geral 88210-000 (não constam na base dos Correios).` : ''}
-            <a href="#/logradouros?cad=incompleto">Ver logradouros com dados incompletos</a></div></div>`
-        : ''
-    }`;
+
+    <section class="cartao progresso-bairros" aria-label="Progresso das leis por bairro">
+      <div class="cartao-cab"><div><h2>${ic('lei')}Progresso das leis por bairro</h2>
+        <p>Quantos logradouros de cada bairro já têm a lei cadastrada. Clique para ver os pendentes do bairro.</p></div></div>
+      <div class="cartao-corpo">
+        <ul class="bairros-lista">
+          ${leisBairro.map(({ b, n, com }) => {
+            const p = n ? Math.round((com / n) * 100) : 0;
+            return `<li><a href="${linkBairro(b)}&lei=sem" title="Ver logradouros de ${esc(b)} sem lei">
+              <span class="pb-nome${b === NAO_INFORMADO ? ' ni' : ''}">${esc(b)}</span>
+              <span class="pb-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Leis cadastradas em ${esc(b)}"><span style="width:${p}%"></span></span>
+              <span class="pb-num num"><b>${p}%</b> ${fmtNum(com)} de ${fmtNum(n)}</span></a></li>`;
+          }).join('')}
+        </ul>
+      </div>
+    </section>`;
+
 
   if (!window.Chart) return;
   const Chart = window.Chart;
@@ -142,7 +172,12 @@ export function renderDashboard(el) {
     });
 
   const coresTipo = ['--grafico-1', '--grafico-2', '--grafico-3', '--grafico-4'].map(css);
-  graficos.push(barras('g-tipo', Object.keys(porCat), Object.values(porCat), coresTipo, null, 28));
+  const tipos = Object.keys(porCat);
+  graficos.push(
+    barras('g-tipo', tipos, Object.values(porCat), coresTipo, (_e, els) => {
+      if (els.length) location.hash = '#/logradouros?tipo=' + encodeURIComponent(tipos[els[0].index]);
+    }, 28)
+  );
   const mar = css('--grafico-1');
   const cinza = css('--lei-pendente-marca');
   graficos.push(

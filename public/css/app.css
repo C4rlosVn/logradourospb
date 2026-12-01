@@ -24,7 +24,7 @@ h1, h2, h3 { margin: 0; }
 /* ================= Estrutura ================= */
 .app { display: grid; grid-template-columns: var(--largura-menu) minmax(0, 1fr); min-height: 100vh; }
 .conteudo { min-width: 0; }
-.pagina { padding: var(--e-8) var(--e-8) 56px; max-width: 1360px; animation: entrar 200ms ease; }
+.pagina { padding: var(--e-8) var(--e-8) 56px; max-width: 1760px; margin: 0 auto; animation: entrar 200ms ease; }
 .pagina:focus { outline: none; }
 @keyframes entrar { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -36,7 +36,10 @@ h1, h2, h3 { margin: 0; }
   position: sticky; top: 0; height: 100vh;
   overflow-x: hidden; overflow-y: auto;
 }
-.lateral-marca { padding: 26px 22px 20px; }
+.lateral-marca { display: block; padding: 26px 22px 20px; color: inherit; text-decoration: none; border-radius: var(--raio); transition: background var(--transicao); }
+.lateral-marca:hover { background: rgba(255,255,255,.06); }
+.lateral-marca:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.topo-marca { display: inline-flex; }
 .lateral-marca img { display: block; width: 164px; height: auto; }
 .lateral-sistema { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--menu-divisor); }
 .lateral-sistema strong { display: block; color: #fff; font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; }
@@ -460,4 +463,41 @@ tbody tr.selecionada:hover td { background: var(--mar-100); }
   .login-area { justify-content: flex-start; padding: 24px 16px; }
   .login-cartao { padding: 28px 22px 22px; border-radius: 14px; }
   .login-logo { height: 54px; }
+}
+
+/* ================= Dashboard: cards clicáveis, pendências e progresso por bairro ================= */
+a.indicador { color: inherit; text-decoration: none; transition: border-color var(--transicao), box-shadow var(--transicao), transform var(--transicao); }
+a.indicador:hover { border-color: var(--mar-100); box-shadow: 0 6px 18px rgba(0, 60, 110, .08); transform: translateY(-1px); }
+a.indicador.principal:hover { background: var(--mar-700); border-color: var(--mar-700); }
+a.indicador:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.graficos > .coluna { gap: var(--e-4); }
+
+.lista-pendencias { display: flex; flex-direction: column; gap: var(--e-2); }
+.pendencia { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--e-3); padding: 10px var(--e-3); border: 1px solid var(--borda); border-radius: var(--raio); color: var(--texto); text-decoration: none; transition: border-color var(--transicao), background var(--transicao); }
+.pendencia:hover { border-color: var(--borda-forte); background: var(--superficie-2); }
+.pendencia-icone { width: 34px; height: 34px; border-radius: var(--raio-sm); display: grid; place-items: center; }
+.pendencia-icone .icone { width: 17px; height: 17px; }
+.pendencia-texto strong { display: block; font-weight: 600; font-size: var(--fs-md); }
+.pendencia-texto small { display: block; color: var(--texto-3); font-size: var(--fs-xs); }
+.pendencia-num { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.02em; }
+.pendencia-seta { color: var(--texto-3); }
+.pendencia.tom-aviso .pendencia-icone { background: var(--pb-areia); color: #b4731a; }
+.pendencia.tom-neutro .pendencia-icone { background: var(--lei-pendente-fundo); color: var(--lei-pendente); }
+.pendencia.zerada .pendencia-icone { background: var(--lei-ok-fundo); color: var(--lei-ok); }
+.pendencia.zerada .pendencia-num { color: var(--lei-ok); }
+
+.progresso-bairros { margin-top: var(--e-4); }
+.bairros-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 4px var(--e-8); }
+.bairros-lista a { display: grid; grid-template-columns: 170px 1fr 120px; align-items: center; gap: var(--e-3); padding: 9px 8px; border-radius: var(--raio-sm); color: var(--texto); text-decoration: none; transition: background var(--transicao); }
+.bairros-lista a:hover { background: var(--superficie-2); }
+.pb-nome { font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-nome.ni { color: var(--texto-3); font-weight: 450; }
+.pb-barra { height: 10px; border-radius: 999px; background: var(--lei-pendente-fundo); overflow: hidden; }
+.pb-barra > span { display: block; height: 100%; background: var(--lei-ok-marca); border-radius: 999px; }
+.pb-num { text-align: right; font-size: var(--fs-sm); color: var(--texto-3); white-space: nowrap; }
+.pb-num b { color: var(--texto); font-weight: 650; margin-right: 4px; }
+@media (max-width: 640px) {
+  .bairros-lista { grid-template-columns: 1fr; }
+  .bairros-lista a { grid-template-columns: 1fr auto; }
+  .pb-barra { grid-column: 1 / -1; grid-row: 2; }
 }
