@@ -223,9 +223,16 @@ function focar(el, id) {
   if (!e) return;
   if (!temPos(e)) return entrarModoMover(el, e);
   const m = marcadores.get(id);
-  mapa.setView([e.lat, e.lng], Math.max(mapa.getZoom(), 17), { animate: true });
-  m?.openPopup();
+  if (!m) return;
+  mapa.closePopup();
   el.querySelector('#m-mapa').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  // Vai direto ao alfinete (sem animação) com uma folga acima para o painel e só então abre o painel.
+  // Abrir o painel durante uma animação fazia o mapa parar fora do ponto.
+  const zoom = Math.max(mapa.getZoom(), 17);
+  const folga = Math.min(140, mapa.getSize().y / 4);
+  const alvo = mapa.unproject(mapa.project([e.lat, e.lng], zoom).subtract([0, folga]), zoom);
+  mapa.setView(alvo, zoom, { animate: false });
+  m.openPopup();
 }
 
 /* ----- modos: novo alfinete e reposicionar ----- */
