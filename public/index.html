@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Logradouros — Porto Belo</title>
+  <meta name="theme-color" content="#0072bc">
+  <link rel="icon" href="img/porto-belo.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/chart.umd.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="lateral" aria-label="Menu principal">
+      <div class="lateral-marca">
+        <img src="img/governo-porto-belo-branco.png" alt="Governo de Porto Belo" width="164" height="56">
+        <div class="lateral-sistema">
+          <strong>Portal de Logradouros</strong>
+          <span>Prefeitura Municipal de Porto Belo</span>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Páginas">
+        <div class="menu-titulo">Menu</div>
+        <a href="#/dashboard" data-rota="dashboard"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-painel"/></svg>Dashboard</a>
+        <a href="#/logradouros" data-rota="logradouros"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-placa"/></svg>Logradouros</a>
+      </nav>
+      <div class="lateral-rodape" id="area-usuario"></div>
+      <img class="ondas" src="img/ondas.svg" alt="">
+    </aside>
+    <div class="conteudo">
+      <div class="topo-movel">
+        <button class="icone-btn" id="abrir-menu" aria-label="Abrir menu"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-menu"/></svg></button>
+        <img src="img/governo-porto-belo-branco.png" alt="Governo de Porto Belo">
+      </div>
+      <main id="pagina" class="pagina" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="modais"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

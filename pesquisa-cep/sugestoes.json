@@ -1,0 +1,1042 @@
+[
+ {
+  "id": 404,
+  "nome": "Avenida José Neoli Cruz",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-078",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   },
+   {
+    "cep": "88212-070",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "do Km 0,116/0,117 ao Km 1,133/1,13",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-130",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "do Km 1,135/1,136 ao Km 2,907/2,90",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-440",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "do Km 2,909/2,910 ao Km 4,630/4,63",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-520",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "do Km 4,632/4,633 ao Km 5,510/5,51",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-600",
+    "logradouro": "Avenida José Neoli Cruz",
+    "complemento": "do Km 4,632/4,633 ao fim",
+    "bairro": "Santa Luzia"
+   }
+  ]
+ },
+ {
+  "id": 262,
+  "nome": "Avenida João Manoel Jaques",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-344",
+    "logradouro": "Avenida João Manoel Jaques",
+    "complemento": "lado ímpar",
+    "bairro": "Balneário Perequê"
+   },
+   {
+    "cep": "88211-354",
+    "logradouro": "Avenida João Manoel Jaques",
+    "complemento": "lado par",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 154,
+  "nome": "Avenida Senador Atilio Fontana",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-556",
+    "logradouro": "Avenida Senador Atílio Fontana",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   },
+   {
+    "cep": "88211-002",
+    "logradouro": "Avenida Senador Atílio Fontana",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 307,
+  "nome": "Rodovia Governador Mário Covas",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-330",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "até Km 155,004 - lado par",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-350",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "do Km 155,005 ao Km 158,092 - lado",
+    "bairro": "Alto Perequê"
+   },
+   {
+    "cep": "88212-560",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "do Km 158,093 ao fim - lado par",
+    "bairro": "Santa Luzia"
+   },
+   {
+    "cep": "88213-000",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "até Km 155,004 - lado ímpar",
+    "bairro": "Sertão de Santa Luzia"
+   },
+   {
+    "cep": "88213-080",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "do Km 155,005 ao Km 158,092 - lado",
+    "bairro": "Sertão de Santa Luzia"
+   },
+   {
+    "cep": "88213-190",
+    "logradouro": "Rodovia Governador Mário Covas",
+    "complemento": "do Km 158,093 ao fim - lado ímpar",
+    "bairro": "Sertão de Santa Luzia"
+   }
+  ]
+ },
+ {
+  "id": 418,
+  "nome": "Rua Adão João Santana",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-522",
+    "logradouro": "Servidão Adão João Santana",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "nome": "Rua Alda Tavares Matias",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-310",
+    "logradouro": "Rua Alda Tavares Mathias",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 137,
+  "nome": "Rua Andronico Anastácio Pereira",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-744",
+    "logradouro": "Rua Adrônico Anastácio Pereira",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 367,
+  "nome": "Rua Antonio Zeferio Stein",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-084",
+    "logradouro": "Rua Antonio Zeferino Stein",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 171,
+  "nome": "Rua Antônio Walendowsky",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-122",
+    "logradouro": "Rua Antônio Valendowsky",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 352,
+  "nome": "Rua Berthoudo Baron",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-670",
+    "logradouro": "Rua Bertholdo Baron",
+    "complemento": "",
+    "bairro": "Jardim Dourado"
+   }
+  ]
+ },
+ {
+  "id": 187,
+  "nome": "Rua Blumenau",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-132",
+    "logradouro": "Avenida Blumenau",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "nome": "Rua Capitão Gualberto Leal Nunes",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-312",
+    "logradouro": "Rua Capitão Gualberto Leal Nunes",
+    "complemento": "",
+    "bairro": "Centro"
+   },
+   {
+    "cep": "88210-970",
+    "logradouro": "Rua Capitão Gualberto Leal Nunes",
+    "complemento": "240",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "nome": "Rua Domingos João dos Santos",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-020",
+    "logradouro": "Servidão Domingos Joãos dos Santos",
+    "complemento": "",
+    "bairro": "Araçá"
+   }
+  ]
+ },
+ {
+  "id": 133,
+  "nome": "Rua Dos Samagaia",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-680",
+    "logradouro": "Rua dos Samagaias",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "nome": "Rua Francisco Severiano dos Santos",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-622",
+    "logradouro": "Avenida Francisco Severino dos Santos",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 380,
+  "nome": "Rua Ivan Pacheco",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-108",
+    "logradouro": "Servidão Ivan Pacheco",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "nome": "Rua José Ponciano da Silva",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-394",
+    "logradouro": "Servidão José Ponciano as Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 211,
+  "nome": "Rua João Carlos Abrahan",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-164",
+    "logradouro": "Rua João Carlos Abraham",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 447,
+  "nome": "Rua João Tomaz Ambrosio",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88213-324",
+    "logradouro": "Rua João Tomaz Ambrózio",
+    "complemento": "",
+    "bairro": "Sertão de Santa Luzia"
+   }
+  ]
+ },
+ {
+  "id": 408,
+  "nome": "Rua Juarez Pereira",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-132",
+    "logradouro": "Servidão Juarez Pereira",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 123,
+  "nome": "Rua Lucio José Airozo",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-720",
+    "logradouro": "Rua Lucio José Airoso",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 378,
+  "nome": "Rua Marcolino Teodoro Dias",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-104",
+    "logradouro": "Servidão Marcolino Teodóro Dias",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 241,
+  "nome": "Rua Mário Walendowski",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-290",
+    "logradouro": "Rua Mário Walendowsky",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "nome": "Rua Nena Trevizan",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-430",
+    "logradouro": "Rua Nena Trevisam",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 209,
+  "nome": "Rua Neusa Terezinha Abrahan Becker",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-190",
+    "logradouro": "Rua Neuza Terezinha Abraham Becher",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 139,
+  "nome": "Rua Pedro Guerreiro",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-748",
+    "logradouro": "Rua Pedro Guerreiro",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   },
+   {
+    "cep": "88211-092",
+    "logradouro": "Rua Pedro Guerreiro",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "nome": "Rua Pedro Jacinto Dias",
+  "situacao": "varios_ceps",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-001",
+    "logradouro": "Rua Pedro Jacinto Dias",
+    "complemento": "",
+    "bairro": "Araçá"
+   },
+   {
+    "cep": "88210-140",
+    "logradouro": "Rua Pedro Jacinto Dias",
+    "complemento": "",
+    "bairro": "Enseada Encantada"
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "nome": "Rua Professora Maria do Espírito Santo Bayer",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-436",
+    "logradouro": "Rua Prof. Maria do Espírito Santo Bayer",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 323,
+  "nome": "Rua Raynero Osvaldo Krieger",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-620",
+    "logradouro": "Rua Raynério Osvaldo Krieger",
+    "complemento": "",
+    "bairro": "Jardim Dourado"
+   }
+  ]
+ },
+ {
+  "id": 237,
+  "nome": "Rua Rodolfo Patricinio Gonçalves",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-272",
+    "logradouro": "Rua Rodolfo Patrocínio Gonçalves",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "nome": "Rua Romualdo Luiz da Silva",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-400",
+    "logradouro": "Rua Remualdo Luis da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 292,
+  "nome": "Rua Sebastião Felício de Melo",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-428",
+    "logradouro": "Servidão Sebastião Felício de Melo",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 294,
+  "nome": "Rua Sebastião Geremias das Silva",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-412",
+    "logradouro": "Rua Sebastião Geremias da Silva",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "nome": "Rua Venino Pereira Cruz",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-330",
+    "logradouro": "Rua Venino Pereira da Cruz",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 224,
+  "nome": "Rua Wilson Brelber",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88211-310",
+    "logradouro": "Rua Wilson Belber",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "nome": "Servidão Antônio Inácio Futuoso",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-652",
+    "logradouro": "Servidão Antônio Inacio Furtuoso",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "nome": "Servidão Basílio Laurêncio",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-162",
+    "logradouro": "Rua Basílio Laurêncio",
+    "complemento": "",
+    "bairro": "Enseada Encantada"
+   }
+  ]
+ },
+ {
+  "id": 140,
+  "nome": "Servidão Clarinda Grimes Airozo",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-750",
+    "logradouro": "Rua Clarinda Grimes Airozo",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "nome": "Servidão Clodilde Manoel Pinheiro",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-216",
+    "logradouro": "Servidão Clotilde Manoel Pinheiro",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 156,
+  "nome": "Servidão Jorge Marques da Silva",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-560",
+    "logradouro": "Rua Jorge Marques da Silva",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "nome": "Servidão José Higino Rebelo",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-658",
+    "logradouro": "Rua José Higino Rebelo",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "nome": "Servidão Laudelina Rosa Oliveira",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-548",
+    "logradouro": "Rua Laudelina Rosa Oliveira",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 152,
+  "nome": "Servidão Lauro Prado",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-762",
+    "logradouro": "Rua Lauro Prado",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 110,
+  "nome": "Servidão Maria Ilza Neri",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-692",
+    "logradouro": "Rua Maria Ilza Neri",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 421,
+  "nome": "Servidão Moisés Emitério dos Santos",
+  "situacao": "nao_encontrado",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88212-678",
+    "logradouro": "Servidão Moiséis Emitério dos Santos",
+    "complemento": "",
+    "bairro": "Santa Luzia"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "nome": "Servidão Oscar Bayer",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-252",
+    "logradouro": "Rua Oscar Bayer",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "nome": "Servidão Tomazia Simas",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-432",
+    "logradouro": "Rua Tomazia Simas",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "nome": "Servidão Zeferino Jerônimo da Costa",
+  "situacao": "tipo_diferente",
+  "score": 100,
+  "opcoes": [
+   {
+    "cep": "88210-656",
+    "logradouro": "Rua Zeferino Jeronimo da Costa",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "nome": "Rua Antônio José D`Aquino",
+  "situacao": "nao_encontrado",
+  "score": 75,
+  "opcoes": [
+   {
+    "cep": "88210-060",
+    "logradouro": "Rua Antônio José de Aquino",
+    "complemento": "",
+    "bairro": "Araçá"
+   }
+  ]
+ },
+ {
+  "id": 302,
+  "nome": "Rua Vereador Dario Pedro de Souza",
+  "situacao": "nao_encontrado",
+  "score": 75,
+  "opcoes": [
+   {
+    "cep": "88211-434",
+    "logradouro": "Rua Dario Pedro de Souza",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 381,
+  "nome": "Avenida Vereador Pedro Elias Rodrigues \"Pedro da Téia\"",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88212-210",
+    "logradouro": "Avenida Vereador Pedro Elias Rodrigues",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 155,
+  "nome": "Rua Abílio Pedro de Souza",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88211-434",
+    "logradouro": "Rua Dario Pedro de Souza",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   },
+   {
+    "cep": "88212-412",
+    "logradouro": "Rua Estevão Pedro de Souza",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 318,
+  "nome": "Rua Eduardo Alves",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88211-550",
+    "logradouro": "Rua Eduardo Alves Miranda",
+    "complemento": "",
+    "bairro": "Jardim Dourado"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "nome": "Rua Hermogenes da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-280",
+    "logradouro": "Rua Hermogenes Manoel da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 437,
+  "nome": "Rua José João da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-394",
+    "logradouro": "Servidão José Ponciano as Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 441,
+  "nome": "Rua João Ambrósio",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88213-324",
+    "logradouro": "Rua João Tomaz Ambrózio",
+    "complemento": "",
+    "bairro": "Sertão de Santa Luzia"
+   }
+  ]
+ },
+ {
+  "id": 324,
+  "nome": "Rua João Carlos",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88211-164",
+    "logradouro": "Rua João Carlos Abraham",
+    "complemento": "",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "nome": "Rua Luiz Carlos da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-400",
+    "logradouro": "Rua Remualdo Luis da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 327,
+  "nome": "Rua Mauro João Jaques",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88211-344",
+    "logradouro": "Avenida João Manoel Jaques",
+    "complemento": "lado ímpar",
+    "bairro": "Balneário Perequê"
+   },
+   {
+    "cep": "88211-354",
+    "logradouro": "Avenida João Manoel Jaques",
+    "complemento": "lado par",
+    "bairro": "Balneário Perequê"
+   }
+  ]
+ },
+ {
+  "id": 148,
+  "nome": "Rua Maurílio Manoel da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-280",
+    "logradouro": "Rua Hermogenes Manoel da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "nome": "Rua Mário Manoel da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-280",
+    "logradouro": "Rua Hermogenes Manoel da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 215,
+  "nome": "Rua Pedro Estevão Bertemes",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88212-412",
+    "logradouro": "Rua Estevão Pedro de Souza",
+    "complemento": "",
+    "bairro": "Alto Perequê"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "nome": "Servidão Deodato João Lourenço",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-220",
+    "logradouro": "Calçadão Deodato João Laurêncio",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "nome": "Servidão Francisco Martins dos Santos",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-622",
+    "logradouro": "Avenida Francisco Severino dos Santos",
+    "complemento": "",
+    "bairro": "Vila Nova"
+   }
+  ]
+ },
+ {
+  "id": 250,
+  "nome": "Servidão Luiza Passareli da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-400",
+    "logradouro": "Rua Remualdo Luis da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 446,
+  "nome": "Servidão Manoel Valdir da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-280",
+    "logradouro": "Rua Hermogenes Manoel da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "nome": "Servidão Manoel Zacarias da Silva",
+  "situacao": "nao_encontrado",
+  "score": 67,
+  "opcoes": [
+   {
+    "cep": "88210-280",
+    "logradouro": "Rua Hermogenes Manoel da Silva",
+    "complemento": "",
+    "bairro": "Centro"
+   }
+  ]
+ }
+]

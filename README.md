@@ -1,0 +1,107 @@
+# Sistema de Consulta de Logradouros — Porto Belo/SC
+
+Ferramenta interna para consultar os logradouros do município (nome, tipo, bairro, CEP) e a legislação municipal de denominação, cadastrada manualmente.
+
+## Requisitos
+
+- Node.js 22.13 ou superior (usa o SQLite embutido do Node; não há banco externo para instalar).
+
+## Instalação e execução
+
+```powershell
+npm install
+npm start
+```
+
+Acesse `http://localhost:3000`. No primeiro acesso o sistema pede a criação da conta de administrador.
+
+Variáveis opcionais: `PORT` (padrão 3000), `HOST` (padrão 0.0.0.0), `DATA_DIR` (padrão `./dados`), `PLANILHA_INICIAL`.
+
+### Usuários adicionais
+
+```powershell
+npm run criar-usuario -- maria "Maria da Silva"
+```
+
+A senha é digitada no terminal. Cada usuário pode alterar a própria senha pelo menu lateral.
+
+## Dados
+
+- **Carga inicial:** na primeira execução (base vazia), `planilha-inicial/logradouros.xlsx` é importada automaticamente.
+- **Persistência:** banco em `dados/logradouros.db` e PDFs em `dados/pdfs/`.
+- **Backup:** `npm run backup` gera em `backups/` uma cópia do banco e dos PDFs, e pode ser rodado com o sistema ligado. `npm run backup -- D:\copias` grava em outra pasta. Para restaurar, pare o sistema e copie `logradouros.db` e `pdfs/` para `dados/`.
+- **Windows:** dê dois cliques em `iniciar.bat` para iniciar o sistema e abrir o navegador. Mantenha a janela aberta enquanto usar o sistema.
+- **Consulta** é livre; **cadastro, edição, exclusão e importação** exigem login.
+
+### O que a planilha original trouxe
+
+| Coluna | Uso no sistema |
+|---|---|
+| `nome_logradouro` | Nome completo; o tipo (Rua, Avenida, Servidão, Travessa, Rodovia…) é deduzido da primeira palavra |
+| `lei_logradouro` | Guardada como **"Lei indicada na planilha"** (referência). Não muda o status: todas as leis começam **pendentes** |
+| `codigo_logradouro`, `metragem`, `inscricao_fim` | Dados complementares exibidos nos detalhes |
+| `CEP` | Vazia em todas as linhas → "Não informado" |
+| *(bairro)* | Não existe na planilha → "Não informado" |
+
+Uma linha idêntica repetida (Rua Élio Giacomelli, linhas 112 e 375) foi importada uma única vez, com anotação nas observações. Os registros que compartilham o código 291 (Rua Pedro Reig e Rua José Petermann) são logradouros diferentes e foram mantidos.
+
+### Pesquisa de CEP (01/12/2026)
+
+Os CEPs foram levantados na base aberta OpenCEP (dados dos Correios), consultando toda a faixa de Porto Belo (88210-000 a 88214-999):
+
+- 215 com nome idêntico ao dos Correios;
+- 44 com pequena diferença de grafia ou de tipo: o nome como consta nos Correios ficou anotado nas observações;
+- 7 vias com mais de um CEP por trecho ou lado: CEP vazio, com a lista de CEPs nas observações;
+- 189 ausentes da base dos Correios: CEP geral 88210-000, com anotação nas observações.
+
+O bairro foi preenchido com o bairro dos Correios nos 261 logradouros com CEP próprio (`scripts/aplicar-bairros.js`); os demais seguem "Não informado".
+
+Arquivos de apoio: `pesquisa-cep/revisao.csv` e `pesquisa-cep/relatorio.csv`. Scripts: `scripts/levantar-ceps.js`, `cruzar-ceps.js`, `sugerir-ceps.js` e `aplicar-revisao-cep.js`.
+
+### Importar novas planilhas (.xlsx, .xls, .csv)
+
+Página Logradouros → **Importar planilha**. Colunas reconhecidas: logradouro/nome_logradouro (obrigatória), tipo, bairro, CEP, lei, código, metragem, inscrição, observações.
+
+Antes de gravar, é exibida a prévia: novos, atualizados (com o antes/depois de cada campo), sem alteração, possíveis duplicidades e linhas repetidas. Regras:
+
+- Nenhum registro existente é excluído.
+- Campos vazios na planilha não apagam informações já cadastradas.
+- Leis, PDFs e links cadastrados nunca são alterados pela importação.
+- Mesmo nome com bairro ou CEP diferentes é tratado como logradouro distinto (aparece como possível duplicidade, marcado para importar).
+
+## Leis municipais
+
+Cadastro manual por logradouro: número, ano, PDF (até 25 MB), link externo e observações. É obrigatório informar o PDF, o link ou ambos. É possível vincular várias leis ao mesmo logradouro, visualizar o PDF no sistema, baixá-lo, substituí-lo ou removê-lo. O status fica **verde (Lei cadastrada)** assim que houver ao menos uma lei, e **cinza (Lei pendente)** caso contrário.
+
+### Importar PDFs de leis em lote
+
+Página Logradouros → **Importar PDFs de leis**:
+
+1. Arraste vários PDFs ou uma pasta inteira. O nome de cada arquivo deve conter o número e o ano da lei (ex.: `1323-2004.pdf`, `Lei 1.323 de 2004.pdf`).
+2. A prévia mostra, para cada PDF, as ruas cuja "lei indicada na planilha" tem o mesmo número/ano. Leis de várias ruas são anexadas a todas.
+3. Arquivos não reconhecidos podem receber o número/ano manualmente (ex.: `1323/2004`).
+4. Nada é gravado antes da confirmação. Leis já anexadas a uma rua não são duplicadas.
+
+A lista das leis que ainda faltam obter está em `analise-leis/leis-faltantes.csv`.
+
+## Identidade visual
+
+Baseada no Manual de Identidade Visual de Porto Belo.
+
+- **Design system:** todas as cores, fontes, espaçamentos e raios estão em variáveis CSS em `public/css/tema.css`. As cores institucionais foram conferidas no PDF (pág. 8): Mar `#0072BC`, Natureza `#00A77E`, Areia `#FFF0D9`, Sol `#FFCB04`, Cultura `#F15A30` e Pesca `#00BFD7`.
+- **Marcas** (extraídas do PDF, sem redesenho): `public/img/governo-porto-belo-branco.png` (marca Governo de Porto Belo, versão branca), `porto-belo.svg` e `porto-belo-branco.svg` (marca artística, em vetor) e `ondas.svg` (faixa de ondas).
+- **Fonte:** Inter, servida localmente em `public/fontes/` (licença OFL).
+- **Ícones:** Lucide. Para incluir um ícone, acrescente-o em `scripts/gerar-icones.js` e rode `node scripts/gerar-icones.js`.
+
+## Estrutura
+
+```
+server.js            inicialização e carga inicial
+server/db.js         banco SQLite e migrações versionadas
+server/app.js        API (logradouros, leis, PDFs, importação, login)
+server/importer.js   leitura de planilhas, prévia e aplicação
+server/auth.js       senhas (scrypt) e sessões
+public/              interface (Dashboard e Logradouros)
+```
+
+Para evoluir o banco, acrescente um novo passo ao final de `MIGRATIONS` em `server/db.js`.

@@ -1,0 +1,121 @@
+/*
+ * Design system — Portal de Logradouros · Prefeitura de Porto Belo
+ * ---------------------------------------------------------------
+ * Todas as cores, fontes, espaçamentos e raios da interface vêm daqui.
+ * Cores institucionais conferidas no Manual de Identidade Visual (pág. 8):
+ *   Mar      C100 M50 Y0 K0   #0072BC
+ *   Natureza C100 M0 Y70 K0   #00A77E
+ *   Areia    C0 M5 Y15 K0     #FFF0D9
+ *   Sol      C0 M20 Y100 K0   #FFCB04
+ *   Cultura  C0 M80 Y90 K0    #F15A30
+ *   Pesca    C70 M0 Y15 K0    #00BFD7
+ */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fontes/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fontes/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* ---- Cores institucionais ---- */
+  --pb-mar: #0072bc;
+  --pb-natureza: #00a77e;
+  --pb-areia: #fff0d9;
+  --pb-sol: #ffcb04;
+  --pb-cultura: #f15a30;
+  --pb-pesca: #00bfd7;
+
+  /* Variações do Mar (cor predominante) */
+  --mar-700: #005a95;     /* hover de botões */
+  --mar-800: #004a7c;     /* item ativo do menu */
+  --mar-900: #003d66;
+  --mar-50: #eaf3fa;      /* fundos de destaque */
+  --mar-100: #d4e7f5;
+
+  /* ---- Neutros ---- */
+  --branco: #ffffff;
+  --fundo: #f4f6f8;
+  --superficie: #ffffff;
+  --superficie-2: #f8fafb;
+  --borda: #e3e7eb;
+  --borda-forte: #cdd4db;
+  --texto: #17212b;
+  --texto-2: #46525e;
+  --texto-3: #6a7581;
+
+  /* ---- Papéis semânticos ---- */
+  --primaria: var(--pb-mar);
+  --primaria-hover: var(--mar-700);
+  --primaria-suave: var(--mar-50);
+  --foco: var(--pb-mar);
+
+  /* Situação da legislação */
+  --lei-ok: #00785b;            /* Natureza escurecido para texto acessível */
+  --lei-ok-marca: var(--pb-natureza);
+  --lei-ok-fundo: #e2f5ee;
+  --lei-pendente: #5b6570;
+  --lei-pendente-marca: #b5bec7;
+  --lei-pendente-fundo: #eef1f4;
+
+  --perigo: #c0391b;            /* Cultura escurecido para texto acessível */
+  --perigo-fundo: #fdece6;
+  --aviso: #7a5a00;
+  --aviso-fundo: #fff6d6;
+
+  /* Gráficos — ordem fixa por categoria (validada para daltonismo) */
+  --grafico-1: var(--pb-mar);
+  --grafico-2: var(--pb-natureza);
+  --grafico-3: var(--pb-cultura);
+  --grafico-4: var(--pb-pesca);
+  --grafico-grade: #edf0f3;
+
+  /* Menu lateral */
+  --menu-fundo: var(--pb-mar);
+  --menu-texto: rgba(255, 255, 255, 0.82);
+  --menu-texto-ativo: #ffffff;
+  --menu-ativo: var(--mar-800);
+  --menu-hover: rgba(255, 255, 255, 0.08);
+  --menu-divisor: rgba(255, 255, 255, 0.14);
+  --menu-indicador: var(--pb-sol);
+
+  /* ---- Tipografia ---- */
+  --fonte: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-num: 30px;
+
+  /* ---- Espaçamento (base 4px) ---- */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 20px;
+  --e-6: 24px;
+  --e-8: 32px;
+
+  /* ---- Forma ---- */
+  --raio-sm: 8px;
+  --raio: 10px;
+  --raio-lg: 12px;
+  --sombra: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --sombra-modal: 0 16px 40px rgba(16, 24, 40, 0.16);
+  --altura-controle: 40px;
+  --largura-menu: 256px;
+  --transicao: 150ms ease;
+}

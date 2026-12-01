@@ -1,0 +1,456 @@
+﻿id;logradouro;situacao;cep;bairro_correios;correspondencias_correios
+389;Avenida Azaleia;encontrado;88212-224;Alto Perequê;Avenida Azaleia 88212-224 - Alto Perequê
+404;Avenida José Neoli Cruz;varios_ceps;;;Avenida José Neoli Cruz 88211-078 - Balneário Perequê | Avenida José Neoli Cruz 88212-070 (do Km 0,116/0,117 ao Km 1,133/1,13) - Alto Perequê | Avenida José Neoli Cruz 88212-130 (do Km 1,135/1,136 ao Km 2,907/2,90) - Alto Perequê | Avenida José Neoli Cruz 88212-440 (do Km 2,909/2,910 ao Km 4,630/4,63) - Alto Perequê | Avenida José Neoli Cruz 88212-520 (do Km 4,632/4,633 ao Km 5,510/5,51) - Alto Perequê | Avenida José Neoli Cruz 88212-600 (do Km 4,632/4,633 ao fim) - Santa Luzia
+262;Avenida João Manoel Jaques;varios_ceps;;;Avenida João Manoel Jaques 88211-344 (lado ímpar) - Balneário Perequê | Avenida João Manoel Jaques 88211-354 (lado par) - Balneário Perequê
+154;Avenida Senador Atilio Fontana;varios_ceps;;;Avenida Senador Atílio Fontana 88210-556 - Vila Nova | Avenida Senador Atílio Fontana 88211-002 - Balneário Perequê
+382;Avenida Silvio Camargo;encontrado;88212-216;Alto Perequê;Avenida Silvio Camargo 88212-216 - Alto Perequê
+372;Avenida Tabelião Nomi Jacob;nao_encontrado;;;
+381;Avenida Vereador Pedro Elias Rodrigues "Pedro da Téia";nao_encontrado;;;
+394;Avenida Violeta;nao_encontrado;;;
+307;Rodovia Governador Mário Covas;varios_ceps;;;Rodovia Governador Mário Covas 88212-330 (até Km 155,004 - lado par) - Alto Perequê | Rodovia Governador Mário Covas 88212-350 (do Km 155,005 ao Km 158,092 - lado) - Alto Perequê | Rodovia Governador Mário Covas 88212-560 (do Km 158,093 ao fim - lado par) - Santa Luzia | Rodovia Governador Mário Covas 88213-000 (até Km 155,004 - lado ímpar) - Sertão de Santa Luzia | Rodovia Governador Mário Covas 88213-080 (do Km 155,005 ao Km 158,092 - lado) - Sertão de Santa Luzia | Rodovia Governador Mário Covas 88213-190 (do Km 158,093 ao fim - lado ímpar) - Sertão de Santa Luzia
+325;Rua Abdenago Lemos Correa;encontrado;88211-624;Jardim Dourado;Rua Abdenago Lemos Correa 88211-624 - Jardim Dourado
+155;Rua Abílio Pedro de Souza;nao_encontrado;;;
+283;Rua Aderbal de Souza;encontrado;88211-382;Balneário Perequê;Rua Aderbal de Souza 88211-382 - Balneário Perequê
+401;Rua Adilson Carlos da Silva;encontrado;88212-150;Alto Perequê;Rua Adilson Carlos da Silva 88212-150 - Alto Perequê
+431;Rua Aduce Garcia;encontrado;88213-134;Sertão de Santa Luzia;Rua Aduce Garcia 88213-134 - Sertão de Santa Luzia
+418;Rua Adão João Santana;tipo_diferente;;;Servidão Adão João Santana 88212-522 - Alto Perequê
+266;Rua Agenor Pedro Lino;encontrado;88211-324;Balneário Perequê;Rua Agenor Pedro Lino 88211-324 - Balneário Perequê
+442;Rua Air Antonio Batistoti;encontrado;88213-410;Sertão de Santa Luzia;Rua Air Antonio Batistoti 88213-410 - Sertão de Santa Luzia
+361;Rua Airton Senna;encontrado;88211-694;Jardim Dourado;Rua Airton Senna 88211-694 - Jardim Dourado
+20;Rua Albert Frank;encontrado;88210-226;Centro;Rua Albert Frank 88210-226 - Centro
+247;Rua Alcides Claudio Sgrott;nao_encontrado;;;
+252;Rua Alcides José Minotto;encontrado;88211-300;Balneário Perequê;Rua Alcides Jose Minotto 88211-300 - Balneário Perequê
+326;Rua Alciole Dias;nao_encontrado;;;
+10;Rua Alda Tavares Matias;nao_encontrado;;;
+208;Rua Aldo Brando;encontrado;88211-162;Balneário Perequê;Rua Aldo Brando 88211-162 - Balneário Perequê
+406;Rua Aldo José dos Santos;nao_encontrado;;;
+185;Rua Alfredo Walter Graf;encontrado;88211-130;Balneário Perequê;Rua Alfredo Walter Graf 88211-130 - Balneário Perequê
+429;Rua Aliatar Silva;encontrado;88213-084;Sertão de Santa Luzia;Rua Aliatar Silva 88213-084 - Sertão de Santa Luzia
+345;Rua Amadeu Miguel Schulz;nao_encontrado;;;
+137;Rua Andronico Anastácio Pereira;nao_encontrado;;;
+59;Rua André Amaro Zunino;encontrado;88210-434;Centro;Rua André Amaro Zunino 88210-434 - Centro
+113;Rua Angélica Albano;encontrado;88210-610;Vila Nova;Rua Angelica Albano 88210-610 - Vila Nova
+396;Rua Anis;nao_encontrado;;;
+278;Rua Antonia Cassiana Batista;encontrado;88211-254;Balneário Perequê;Rua Antônia Cassiana Batista 88211-254 - Balneário Perequê
+89;Rua Antonio Miliano Rebelo;encontrado;88210-594;Vila Nova;Rua Antonio Miliano Rebelo 88210-594 - Vila Nova
+370;Rua Antonio Rocha;encontrado;88212-076;Alto Perequê;Rua Antonio Rocha 88212-076 - Alto Perequê
+367;Rua Antonio Zeferio Stein;nao_encontrado;;;
+114;Rua Antônio Adronico Pereira;encontrado;88210-646;Vila Nova;Rua Antônio Adrônico Pereira 88210-646 - Vila Nova
+270;Rua Antônio Francisco Gomes;encontrado;88211-268;Balneário Perequê;Rua Antônio Francisco Gomes 88211-268 - Balneário Perequê
+54;Rua Antônio Hilário Rebelo;encontrado;88210-482;Centro;Rua Antonio Hilario Rebelo 88210-482 - Centro
+79;Rua Antônio José D`Aquino;nao_encontrado;;;
+309;Rua Antônio Lucas de Brito;nao_encontrado;;;
+7;Rua Antônio Stadler;encontrado;88210-284;Centro;Rua Antonio Stadler 88210-284 - Centro
+171;Rua Antônio Walendowsky;nao_encontrado;;;
+92;Rua Araci Eulana Cota;encontrado;88210-544;Vila Nova;Rua Araci Eulana Cota 88210-544 - Vila Nova
+320;Rua Argemiro;encontrado;88211-586;Jardim Dourado;Rua Argemiro 88211-586 - Jardim Dourado
+233;Rua Aristides Raul Guerreiro;nao_encontrado;;;
+175;Rua Aristino Gercino da Silva;nao_encontrado;;;
+329;Rua Arlindo Mangolt;encontrado;88211-630;Jardim Dourado;Rua Arlindo Mangolt 88211-630 - Jardim Dourado
+218;Rua Armando Luiz Kormann;encontrado;88211-222;Balneário Perequê;Rua Armando Luiz Kormann 88211-222 - Balneário Perequê
+301;Rua Arnoldo Tomé dos Santos;encontrado;88211-422;Balneário Perequê;Rua Arnoldo Tome dos Santos 88211-422 - Balneário Perequê
+368;Rua Artelina Vasoler;encontrado;88211-086;Balneário Perequê;Rua Artelina Vasoler 88211-086 - Balneário Perequê
+293;Rua Artur Campos;encontrado;88211-438;Balneário Perequê;Rua Artur Campos 88211-438 - Balneário Perequê
+173;Rua Artur Guerreiro;encontrado;88211-116;Balneário Perequê;Rua Artur Guerreiro 88211-116 - Balneário Perequê
+407;Rua Augustino Gercino da Silva;nao_encontrado;;;
+85;Rua Barbara Maria de Aquino;nao_encontrado;;;
+364;Rua Beija Flor;encontrado;88211-708;Jardim Dourado;Rua Beija Flor 88211-708 - Jardim Dourado
+143;Rua Benedito Guerreiro;encontrado;88210-754;Vila Nova;Rua Benedito Guerreiro 88210-754 - Vila Nova
+439;Rua Bento João Silvino;encontrado;88213-320;Sertão de Santa Luzia;Rua Bento João Silvino 88213-320 - Sertão de Santa Luzia
+296;Rua Bernardino Matias Batista;nao_encontrado;;;
+352;Rua Berthoudo Baron;nao_encontrado;;;
+187;Rua Blumenau;tipo_diferente;;;Avenida Blumenau 88211-132 - Balneário Perequê
+440;Rua Bom Jardim;encontrado;88213-380;Sertão de Santa Luzia;Rua Bom Jardim 88213-380 - Sertão de Santa Luzia
+366;Rua Brasil;encontrado;88211-580;Jardim Dourado;Rua Brasil 88211-580 - Jardim Dourado
+388;Rua Bromélia;nao_encontrado;;;
+97;Rua Bruno Cezar Melchioretto;encontrado;88210-618;Vila Nova;Rua Bruno Cezar Melchioretto 88210-618 - Vila Nova
+169;Rua Brusque;encontrado;88211-112;Balneário Perequê;Rua Brusque 88211-112 - Balneário Perequê
+78;Rua Caminho da Bica;nao_encontrado;;;
+398;Rua Camélia;nao_encontrado;;;
+234;Rua Canarinho;encontrado;88211-236;Balneário Perequê;Rua Canarinho 88211-236 - Balneário Perequê
+35;Rua Candido Samagaia;encontrado;88210-344;Centro;Rua Candido Samagaia 88210-344 - Centro
+225;Rua Canoinhas;encontrado;88211-312;Balneário Perequê;Rua Canoinhas 88211-312 - Balneário Perequê
+16;Rua Capitão Gualberto Leal Nunes;varios_ceps;;;Rua Capitão Gualberto Leal Nunes 88210-312 - Centro | Rua Capitão Gualberto Leal Nunes 88210-970 (240) - Centro
+248;Rua Capitão Ivo Manoel da Silva;encontrado;88211-342;Balneário Perequê;Rua Capitão Ivo Manoel da Silva 88211-342 - Balneário Perequê
+11;Rua Carlos Antônio da Silva Filho;encontrado;88210-370;Centro;Rua Carlos Antonio da Silva Filho 88210-370 - Centro
+362;Rua Carlos Gomes;nao_encontrado;;;
+357;Rua Carolina Ramos;encontrado;88211-684;Jardim Dourado;Rua Carolina Ramos 88211-684 - Jardim Dourado
+275;Rua Cidade de Irati;encontrado;88211-246;Balneário Perequê;Rua Cidade de Irati 88211-246 - Balneário Perequê
+260;Rua Claus Roger Wachholz;encontrado;88211-314;Balneário Perequê;Rua Claus Roger Wachholz 88211-314 - Balneário Perequê
+395;Rua Cosmos;encontrado;88212-242;Alto Perequê;Rua Cosmos 88212-242 - Alto Perequê
+374;Rua César Werner Drasche;nao_encontrado;;;
+21;Rua Da Carioca;encontrado;88210-332;Centro;Rua da Carioca 88210-332 - Centro
+88;Rua Das Vieiras;nao_encontrado;;;
+355;Rua David Cota;encontrado;88211-682;Jardim Dourado;Rua David Cota 88211-682 - Jardim Dourado
+96;Rua Diamantina Medeiros;nao_encontrado;;;
+344;Rua Dionísio Faria;nao_encontrado;;;
+165;Rua Domingos Jaques;encontrado;88211-018;Balneário Perequê;Rua Domingos Jaques 88211-018 - Balneário Perequê
+74;Rua Domingos João dos Santos;nao_encontrado;;;
+205;Rua Dona Augusta;nao_encontrado;;;
+40;Rua Dona Della;nao_encontrado;;;
+203;Rua Dona Jovina;encontrado;88211-472;Balneário Perequê;Rua Dona Jovina 88211-472 - Balneário Perequê
+201;Rua Dona Paulina;nao_encontrado;;;
+133;Rua Dos Samagaia;nao_encontrado;;;
+15;Rua Dr. Orlando Pereira;encontrado;88210-328;Centro;Rua Doutor Orlando Pereira 88210-328 - Centro
+318;Rua Eduardo Alves;nao_encontrado;;;
+405;Rua Egon Drews;nao_encontrado;;;
+194;Rua Egon Erggim Koehler;nao_encontrado;;;
+258;Rua Egídio Cuculo;nao_encontrado;;;
+188;Rua Elemar Augusto Renck;nao_encontrado;;;
+236;Rua Emilio Georg;encontrado;88211-238;Balneário Perequê;Rua Emilio Georg 88211-238 - Balneário Perequê
+68;Rua Enfermeira Laura Back Gomes;nao_encontrado;;;
+52;Rua Engenheiro Sergio Serpckylow;encontrado;88210-232;Centro;Rua Engenheiro Sergio Serpckylow 88210-232 - Centro
+77;Rua Enseada do Sambaqui;nao_encontrado;;;
+3;Rua Eredes Serpa;nao_encontrado;;;
+179;Rua Ernesta Becker;encontrado;88211-010;Balneário Perequê;Rua Ernesta Becker 88211-010 - Balneário Perequê
+220;Rua Ernesto Cervi;nao_encontrado;;;
+67;Rua Ernesto Stodieck Junior;encontrado;88210-452;Centro;Rua Ernesto Stodieck Junior 88210-452 - Centro
+290;Rua Estrela Dalva;encontrado;88211-502;Balneário Perequê;Rua Estrela Dalva 88211-502 - Balneário Perequê
+280;Rua Expedicionário José Xavier;encontrado;88211-240;Balneário Perequê;Rua Expedicionário Jose Xavier 88211-240 - Balneário Perequê
+217;Rua Feliciana Maria Airoso Etur;nao_encontrado;;;
+287;Rua Felicidade;encontrado;88211-390;Balneário Perequê;Rua Felicidade 88211-390 - Balneário Perequê
+341;Rua Felipe Sestrem;encontrado;88211-616;Jardim Dourado;Rua Felipe Sestrem 88211-616 - Jardim Dourado
+83;Rua Flavia Verônica Martellini;nao_encontrado;;;
+219;Rua Francis A. da Silva;nao_encontrado;;;
+259;Rua Francisca Aquilanti Passareli;encontrado;88211-306;Balneário Perequê;Rua Francisca Aquilanti Passareli 88211-306 - Balneário Perequê
+177;Rua Francisca Figueiró Moraes;encontrado;88211-126;Balneário Perequê;Rua Francisca Figueiró Moraes 88211-126 - Balneário Perequê
+304;Rua Francisco Aguiar;encontrado;88211-426;Balneário Perequê;Rua Francisco Aguiar 88211-426 - Balneário Perequê
+246;Rua Francisco Nieblas Martin;nao_encontrado;;;
+27;Rua Francisco Pedro Pinheiro;encontrado;88210-336;Centro;Rua Francisco Pedro Pinheiro 88210-336 - Centro
+31;Rua Francisco Peixoto;encontrado;88210-340;Centro;Rua Francisco Peixoto 88210-340 - Centro
+91;Rua Francisco Severiano dos Santos;nao_encontrado;;;
+313;Rua Francisco Stein;encontrado;88211-542;Jardim Dourado;Rua Francisco Stein 88211-542 - Jardim Dourado
+311;Rua Frei Bruno;encontrado;88211-538;Jardim Dourado;Rua Frei Bruno 88211-538 - Jardim Dourado
+186;Rua Frei Humberto Well;nao_encontrado;;;
+244;Rua Félix Walendowski;encontrado;88211-336;Balneário Perequê;Rua Félix Walendowski 88211-336 - Balneário Perequê
+33;Rua Gaspar Laus Neto;encontrado;88210-242;Centro;Rua Gaspar Laus Neto 88210-242 - Centro
+212;Rua Gaudêncio Campos;encontrado;88211-166;Balneário Perequê;Rua Gaudencio Campos 88211-166 - Balneário Perequê
+184;Rua Gentil Coelho;encontrado;88211-466;Balneário Perequê;Rua Gentil Coelho 88211-466 - Balneário Perequê
+142;Rua Gentil Joaquim Mendes Filho;nao_encontrado;;;
+359;Rua Geraldo Francisco Ferreira;nao_encontrado;;;
+306;Rua Geraldo Marques Branquinho;nao_encontrado;;;
+383;Rua Girassol;encontrado;88212-248;Alto Perequê;Rua Girassol 88212-248 - Alto Perequê
+48;Rua Gralha Azul;encontrado;88210-418;Centro;Rua Gralha Azul 88210-418 - Centro
+365;Rua Guido Lara;nao_encontrado;;;
+222;Rua Guilherme Mariane;nao_encontrado;;;
+95;Rua Guilhermina Gonçalves;encontrado;88210-614;Vila Nova;Rua Guilhermina Gonçalves 88210-614 - Vila Nova
+414;Rua Guilhermina Maria da Silva;nao_encontrado;;;
+305;Rua Helena Barlera;nao_encontrado;;;
+229;Rua Helena Regina Galoa;encontrado;88211-200;Balneário Perequê;Rua Helena Regina Galoa 88211-200 - Balneário Perequê
+310;Rua Hercílio de Souza;encontrado;88211-530;Jardim Dourado;Rua Hercílio de Souza 88211-530 - Jardim Dourado
+2;Rua Hermogenes da Silva;nao_encontrado;;;
+391;Rua Hibisco;nao_encontrado;;;
+204;Rua Hidelbrando Roke Novais;nao_encontrado;;;
+385;Rua Hortência;encontrado;88212-214;Alto Perequê;Rua Hortência 88212-214 - Alto Perequê
+295;Rua Iara de Araujo Miranda;nao_encontrado;;;
+166;Rua Ibirama;encontrado;88211-120;Balneário Perequê;Rua Ibirama 88211-120 - Balneário Perequê
+164;Rua Ida Ceni Lorenzi;nao_encontrado;;;
+129;Rua Ilda Clarinda Machado;encontrado;88210-728;Vila Nova;Rua Ilda Clarinda Machado 88210-728 - Vila Nova
+390;Rua Ipê;nao_encontrado;;;
+255;Rua Irany Cervi Moritz;nao_encontrado;;;
+151;Rua Iricio Inácio da Silva;encontrado;88210-764;Vila Nova;Rua Iricio Inacio da Silva 88210-764 - Vila Nova
+207;Rua Irine Mayer;nao_encontrado;;;
+25;Rua Irineu José Moreira;encontrado;88210-316;Centro;Rua Irineu Jose Moreira 88210-316 - Centro
+199;Rua Itapema;encontrado;88211-470;Balneário Perequê;Rua Itapema 88211-470 - Balneário Perequê
+380;Rua Ivan Pacheco;tipo_diferente;;;Servidão Ivan Pacheco 88212-108 - Alto Perequê
+120;Rua Izabel Rodrigues;nao_encontrado;;;
+153;Rua Izidoro Bernadinho Batista;nao_encontrado;;;
+5;Rua Jacob Pereira Cruz;encontrado;88210-282;Centro;Rua Jacob Pereira Cruz 88210-282 - Centro
+400;Rua Jasmim;nao_encontrado;;;
+75;Rua Joaquim Domingos Inácio;encontrado;88210-100;Araçá;Rua Joaquim Domingos Inácio 88210-100 - Araçá
+189;Rua Joaçaba;encontrado;88211-012;Balneário Perequê;Rua Joacaba 88211-012 - Balneário Perequê
+119;Rua Joel Gonçalves;encontrado;88210-624;Vila Nova;Rua Joel Gonçalves 88210-624 - Vila Nova
+160;Rua Jorge Marcos da Silva;encontrado;88210-564;Vila Nova;Rua Jorge Marcos da Silva 88210-564 - Vila Nova
+376;Rua Jorge Riboli Rodrigues;encontrado;88212-032;Alto Perequê;Rua Jorge Riboli Rodrigues 88212-032 - Alto Perequê
+162;Rua José Adão Berns;nao_encontrado;;;
+206;Rua José Alexandre Rocha;encontrado;88211-160;Balneário Perequê;Rua José Alexandre Rocha 88211-160 - Balneário Perequê
+23;Rua José Guerreiro Filho;encontrado;88210-314;Centro;Rua José Guerreiro Filho 88210-314 - Centro
+30;Rua José Joaquim Amâncio;encontrado;88210-338;Centro;Rua José Joaquim Amâncio 88210-338 - Centro
+291;Rua José Jovino da Silveira;nao_encontrado;;;
+437;Rua José João da Silva;nao_encontrado;;;
+315;Rua José Lima dos Santos;encontrado;88211-548;Jardim Dourado;Rua Jose Lima dos Santos 88211-548 - Jardim Dourado
+127;Rua José Ludovico Stein;nao_encontrado;;;
+436;Rua José Manoel Ferreira;encontrado;88213-228;Sertão de Santa Luzia;Rua José Manoel Ferreira 88213-228 - Sertão de Santa Luzia
+29;Rua José Manoel Serpa;encontrado;88210-318;Centro;Rua José Manoel Serpa 88210-318 - Centro
+342;Rua José Miguel Pedro;encontrado;88211-618;Jardim Dourado;Rua José Miguel Pedro 88211-618 - Jardim Dourado
+182;Rua José Petermann;encontrado;88211-140;Balneário Perequê;Rua Jose Petermann 88211-140 - Balneário Perequê
+24;Rua José Ponciano da Silva;nao_encontrado;;;
+51;Rua José Rebelo;encontrado;88210-326;Centro;Rua José Rebelo 88210-326 - Centro
+333;Rua José Roberto Otto;encontrado;88211-604;Jardim Dourado;Rua José Roberto Otto 88211-604 - Jardim Dourado
+37;Rua José Sancho;encontrado;88210-390;Centro;Rua José Sancho 88210-390 - Centro
+107;Rua João Ailton Amâncio;encontrado;88210-654;Vila Nova;Rua João Ailton Amâncio 88210-654 - Vila Nova
+445;Rua João Alves;encontrado;88213-430;Sertão de Santa Luzia;Rua João Alves 88213-430 - Sertão de Santa Luzia
+441;Rua João Ambrósio;nao_encontrado;;;
+49;Rua João Benedito Guerreiro;encontrado;88210-260;Centro;Rua Joao Benedito Guerreiro 88210-260 - Centro
+340;Rua João Camilo;encontrado;88211-610;Jardim Dourado;Rua João Camilo 88211-610 - Jardim Dourado
+324;Rua João Carlos;nao_encontrado;;;
+211;Rua João Carlos Abrahan;nao_encontrado;;;
+273;Rua João Eugênio Barreto;encontrado;88211-258;Balneário Perequê;Rua João Eugênio Barreto 88211-258 - Balneário Perequê
+163;Rua João Jordelino da Silva;nao_encontrado;;;
+240;Rua João Leicinio;encontrado;88211-292;Balneário Perequê;Rua João Leicinio 88211-292 - Balneário Perequê
+26;Rua João Manoel Serpa;encontrado;88210-334;Centro;Rua João Manoel Serpa 88210-334 - Centro
+420;Rua João Regis Neto;encontrado;88212-670;Santa Luzia;Rua João Régis Neto 88212-670 - Santa Luzia
+371;Rua João Roslindo;nao_encontrado;;;
+265;Rua João Soares;nao_encontrado;;;
+447;Rua João Tomaz Ambrosio;nao_encontrado;;;
+226;Rua João Vanderlino Guerreiro;encontrado;88211-194;Balneário Perequê;Rua João Vanderlino Guerreiro 88211-194 - Balneário Perequê
+363;Rua João de Barro;encontrado;88211-702;Jardim Dourado;Rua João de Barro 88211-702 - Jardim Dourado
+408;Rua Juarez Pereira;tipo_diferente;;;Servidão Juarez Pereira 88212-132 - Alto Perequê
+193;Rua Lages;encontrado;88211-016;Balneário Perequê;Rua Lages 88211-016 - Balneário Perequê
+428;Rua Laudelino Antônio da Silva;nao_encontrado;;;
+443;Rua Laurentina Garcia;nao_encontrado;;;
+56;Rua Lauro Manoel Mendonça;encontrado;88210-486;Centro;Rua Lauro Manoel Mendonça 88210-486 - Centro
+356;Rua Lauro Santana;nao_encontrado;;;
+399;Rua Lavanda;encontrado;88212-236;Alto Perequê;Rua Lavanda 88212-236 - Alto Perequê
+197;Rua Leda Regina Bertemes Serpa;nao_encontrado;;;
+183;Rua Leonel Rodolfo Drews;encontrado;88211-128;Balneário Perequê;Rua Leonel Rodolfo Drews 88211-128 - Balneário Perequê
+351;Rua Leonor Baron;encontrado;88211-668;Jardim Dourado;Rua Leonor Baron 88211-668 - Jardim Dourado
+14;Rua Leopoldo José Guerreiro;encontrado;88210-324;Centro;Rua Leopoldo Jose Guerreiro 88210-324 - Centro
+192;Rua Leão Beli;nao_encontrado;;;
+121;Rua Liberato Plácido dos Santos;encontrado;88210-632;Vila Nova;Rua Liberato Placido dos Santos 88210-632 - Vila Nova
+449;Rua Lino Martins;encontrado;88213-450;Sertão de Santa Luzia;Rua Lino Martins 88213-450 - Sertão de Santa Luzia
+90;Rua Lucio Joaquim Mendes;encontrado;88210-540;Vila Nova;Rua Lucio Joaquim Mendes 88210-540 - Vila Nova
+123;Rua Lucio José Airozo;nao_encontrado;;;
+132;Rua Ludovico Stein;nao_encontrado;;;
+178;Rua Ludovino Melo;nao_encontrado;;;
+128;Rua Luiz Alberto Pereira;nao_encontrado;;;
+41;Rua Luiz Batista;encontrado;88210-396;Centro;Rua Luiz Batista 88210-396 - Centro
+452;Rua Luiz Carlos Mafra;nao_encontrado;;;
+22;Rua Luiz Carlos da Silva;nao_encontrado;;;
+450;Rua Luiz José Mafra;nao_encontrado;;;
+116;Rua Luiz Scaburi;encontrado;88210-650;Vila Nova;Rua Luiz Scaburi 88210-650 - Vila Nova
+174;Rua Luiz Walendowsky;nao_encontrado;;;
+392;Rua Lírio;encontrado;88212-232;Alto Perequê;Rua Lírio 88212-232 - Alto Perequê
+339;Rua Madalena de Souza;nao_encontrado;;;
+387;Rua Magnólia;nao_encontrado;;;
+438;Rua Manoel Amâncio;encontrado;88213-130;Sertão de Santa Luzia;Rua Manoel Amâncio 88213-130 - Sertão de Santa Luzia
+202;Rua Manoel Bernardino Gomes;nao_encontrado;;;
+1;Rua Manoel Felipe da Silva;encontrado;88210-212;Centro;Rua Manoel Felipe da Silva 88210-212 - Centro
+32;Rua Manoel Felipe da Silva Neto;encontrado;88210-320;Centro;Rua Manoel Felipe da Silva Neto 88210-320 - Centro
+426;Rua Manoel Irineu da Silva;encontrado;88212-634;Santa Luzia;Rua Manoel Irineu da Silva 88212-634 - Santa Luzia
+117;Rua Manoel Machado;encontrado;88210-648;Vila Nova;Rua Manoel Machado 88210-648 - Vila Nova
+103;Rua Manoel Nunes;encontrado;88210-636;Vila Nova;Rua Manoel Nunes 88210-636 - Vila Nova
+198;Rua Manoel Sebastião Gonçalves;encontrado;88211-178;Balneário Perequê;Rua Manoel Sebastião Gonçalves 88211-178 - Balneário Perequê
+289;Rua Manoel Sergio Pereira;encontrado;88211-394;Balneário Perequê;Rua Manoel Sergio Pereira 88211-394 - Balneário Perequê
+131;Rua Manoel Sergio de Espíndola;nao_encontrado;;;
+277;Rua Manoel de Oliveira;encontrado;88211-256;Balneário Perequê;Rua Manoel de Oliveira 88211-256 - Balneário Perequê
+330;Rua Marcelina Torres;nao_encontrado;;;
+453;Rua Marcelino Caetano;encontrado;88213-484;Valongo;Rua Marcelino Caetano 88213-484 - Valongo
+84;Rua Marcolina Maria dos Santos;nao_encontrado;;;
+378;Rua Marcolino Teodoro Dias;tipo_diferente;;;Servidão Marcolino Teodóro Dias 88212-104 - Alto Perequê
+276;Rua Marcos André Girard;nao_encontrado;;;
+279;Rua Marcos M. Mazzola;nao_encontrado;;;
+393;Rua Margarida;encontrado;88212-234;Alto Perequê;Rua Margarida 88212-234 - Alto Perequê
+101;Rua Maria Benta Silva Cabral;nao_encontrado;;;
+87;Rua Maria Cardoso;nao_encontrado;;;
+353;Rua Maria Clara de Jesus;encontrado;88211-680;Jardim Dourado;Rua Maria Clara de Jesus 88211-680 - Jardim Dourado
+448;Rua Maria Felomena Berns Agostinho;nao_encontrado;;;
+135;Rua Maria Ferreti Scaburi;encontrado;88210-700;Vila Nova;Rua Maria Ferreti Scaburi 88210-700 - Vila Nova
+375;Rua Maria Julia dos Santos Mafra;nao_encontrado;;;
+112;Rua Maria Luzia Nunes;encontrado;88210-642;Vila Nova;Rua Maria Luzia Nunes 88210-642 - Vila Nova
+136;Rua Maria Ramos Guerreiro;encontrado;88210-738;Vila Nova;Rua Maria Ramos Guerreiro 88210-738 - Vila Nova
+297;Rua Maria de Lourdes Formento Fischer;nao_encontrado;;;
+180;Rua Marli Maria da Silva;nao_encontrado;;;
+285;Rua Marçal Pereira do Nascimento;encontrado;88211-386;Balneário Perequê;Rua Marçal Pereira do Nascimento 88211-386 - Balneário Perequê
+228;Rua Matilde Bolomini Simon;encontrado;88211-198;Balneário Perequê;Rua Matilde Bolomini Simon 88211-198 - Balneário Perequê
+327;Rua Mauro João Jaques;nao_encontrado;;;
+9;Rua Mauro Moreira da Silva;encontrado;88210-218;Centro;Rua Mauro Moreira da Silva 88210-218 - Centro
+148;Rua Maurílio Manoel da Silva;nao_encontrado;;;
+235;Rua Medianeira;encontrado;88211-270;Balneário Perequê;Rua Medianeira 88211-270 - Balneário Perequê
+200;Rua Meinrado Ristow;nao_encontrado;;;
+299;Rua Melanie Glausch;encontrado;88211-418;Balneário Perequê;Rua Melanie Glausch 88211-418 - Balneário Perequê
+195;Rua Mercina Cota de Camargo;nao_encontrado;;;
+122;Rua Miguel Anastácio do Nascimento;nao_encontrado;;;
+231;Rua Miguel Antonio Etur;encontrado;88211-202;Balneário Perequê;Rua Miguel Antonio Etur 88211-202 - Balneário Perequê
+126;Rua Miguel Ferreira de Almeida;encontrado;88210-734;Vila Nova;Rua Miguel Ferreira de Almeida 88210-734 - Vila Nova
+99;Rua Milton José Serpa;encontrado;88210-550;Vila Nova;Rua Milton José Serpa 88210-550 - Vila Nova
+100;Rua Milton José Serpa Filho;nao_encontrado;;;
+149;Rua Minervina Maria Conceição;encontrado;88210-768;Vila Nova;Rua Minervina Maria Conceição 88210-768 - Vila Nova
+331;Rua Moacir João Pedro;nao_encontrado;;;
+319;Rua Morada do Sol;encontrado;88211-574;Jardim Dourado;Rua Morada do Sol 88211-574 - Jardim Dourado
+8;Rua Morro do Moreira;nao_encontrado;;;
+66;Rua Morro do Sol;encontrado;88210-448;Centro;Rua Morro do Sol 88210-448 - Centro
+104;Rua Mário Manoel da Silva;nao_encontrado;;;
+335;Rua Mário Padilha;encontrado;88211-606;Jardim Dourado;Rua Mário Padilha 88211-606 - Jardim Dourado
+241;Rua Mário Walendowski;nao_encontrado;;;
+50;Rua Nelci Maria Machado de Souza;encontrado;88210-262;Centro;Rua Nelci Maria Machado de Souza 88210-262 - Centro
+58;Rua Nena Trevizan;nao_encontrado;;;
+251;Rua Neusa Silva Migliorini;encontrado;88211-298;Balneário Perequê;Rua Neusa Silva Migliorini 88211-298 - Balneário Perequê
+209;Rua Neusa Terezinha Abrahan Becker;nao_encontrado;;;
+102;Rua Neuza Gonçalves Mendes;nao_encontrado;;;
+223;Rua Nicolau Maggi;encontrado;88211-308;Balneário Perequê;Rua Nicolau Maggi 88211-308 - Balneário Perequê
+412;Rua Nilo Cesar Estevão de Souza;encontrado;88212-370;Alto Perequê;Rua Nilo César Estevão de Souza 88212-370 - Alto Perequê
+145;Rua Nilta Josefa de Souza Silva;nao_encontrado;;;
+243;Rua Nilvio Lino da Silva;encontrado;88211-334;Balneário Perequê;Rua Nilvio Lino da Silva 88211-334 - Balneário Perequê
+321;Rua Olinda Peixoto;encontrado;88211-588;Jardim Dourado;Rua Olinda Peixoto 88211-588 - Jardim Dourado
+284;Rua Olmiro Santiago de Azevedo;encontrado;88211-384;Balneário Perequê;Rua Olmiro Santiago de Azevedo 88211-384 - Balneário Perequê
+384;Rua Orquídea;nao_encontrado;;;
+346;Rua Osvaldo Claudino Ramos;encontrado;88211-656;Jardim Dourado;Rua Osvaldo Claudino Ramos 88211-656 - Jardim Dourado
+347;Rua Osvaldo Francisco Stein;encontrado;88211-658;Jardim Dourado;Rua Osvaldo Francisco Stein 88211-658 - Jardim Dourado
+147;Rua Osvaldo Francisco dos Santos;encontrado;88210-770;Vila Nova;Rua Osvaldo Francisco dos Santos 88210-770 - Vila Nova
+338;Rua Otavio Quinholi;encontrado;88211-614;Jardim Dourado;Rua Otavio Quinholi 88211-614 - Jardim Dourado
+167;Rua Para;encontrado;88211-020;Balneário Perequê;Rua para 88211-020 - Balneário Perequê
+118;Rua Paraná;encontrado;88210-628;Vila Nova;Rua Paraná 88210-628 - Vila Nova
+181;Rua Paulo Felício Matheus;encontrado;88211-134;Balneário Perequê;Rua Paulo Felício Matheus 88211-134 - Balneário Perequê
+358;Rua Paulo Scottini;nao_encontrado;;;
+39;Rua Pedro Benedito de Paula;encontrado;88210-342;Centro;Rua Pedro Benedito de Paula 88210-342 - Centro
+190;Rua Pedro Claudino Ramos;encontrado;88211-474;Balneário Perequê;Rua Pedro Claudino Ramos 88211-474 - Balneário Perequê
+215;Rua Pedro Estevão Bertemes;nao_encontrado;;;
+139;Rua Pedro Guerreiro;varios_ceps;;;Rua Pedro Guerreiro 88210-748 - Vila Nova | Rua Pedro Guerreiro 88211-092 - Balneário Perequê
+69;Rua Pedro Jacinto Dias;varios_ceps;;;Rua Pedro Jacinto Dias 88210-001 - Araçá | Rua Pedro Jacinto Dias 88210-140 - Enseada Encantada
+354;Rua Pedro Paulo dos Santos;encontrado;88211-672;Jardim Dourado;Rua Pedro Paulo dos Santos 88211-672 - Jardim Dourado
+157;Rua Pedro Reig;encontrado;88210-568;Vila Nova;Rua Pedro Reig 88210-568 - Vila Nova
+415;Rua Pedro Romão;encontrado;88212-500;Alto Perequê;Rua Pedro Romão 88212-500 (lado par) - Alto Perequê
+256;Rua Pelotas;encontrado;88211-348;Balneário Perequê;Rua Pelotas 88211-348 - Balneário Perequê
+242;Rua Pier Luigi Como;nao_encontrado;;;
+286;Rua Plácida de Souza Fonseca;encontrado;88211-388;Balneário Perequê;Rua Plácida de Souza Fonseca 88211-388 - Balneário Perequê
+261;Rua Pompilio Barbosa da Silva;encontrado;88211-320;Balneário Perequê;Rua Pompilio Barbosa da Silva 88211-320 - Balneário Perequê
+55;Rua Professora Guilhermina Moreira da Silva;nao_encontrado;;;
+61;Rua Professora Maria do Espírito Santo Bayer;nao_encontrado;;;
+323;Rua Raynero Osvaldo Krieger;nao_encontrado;;;
+80;Rua Recando dos Açores;nao_encontrado;;;
+328;Rua Rio Grandense;encontrado;88211-628;Jardim Dourado;Rua Rio Grandense 88211-628 - Jardim Dourado
+191;Rua Rio do Sul;nao_encontrado;;;
+159;Rua Rita de Cassia Feliciano Angioletti;nao_encontrado;;;
+76;Rua Roberto Barroso;nao_encontrado;;;
+237;Rua Rodolfo Patricinio Gonçalves;nao_encontrado;;;
+373;Rua Romeu da Silva;nao_encontrado;;;
+43;Rua Romualdo Luiz da Silva;nao_encontrado;;;
+298;Rua Ronaldo Mateus;nao_encontrado;;;
+334;Rua Rosmar Godoi;encontrado;88211-642;Jardim Dourado;Rua Rosmar Godoi 88211-642 - Jardim Dourado
+216;Rua Rubens Alves;encontrado;88211-220;Balneário Perequê;Rua Rubens Alves 88211-220 - Balneário Perequê
+332;Rua Rudy Arnaldo Hintz;encontrado;88211-600;Jardim Dourado;Rua Rudy Arnaldo Hintz 88211-600 - Jardim Dourado
+316;Rua Rusalen;encontrado;88211-570;Jardim Dourado;Rua Rusalen 88211-570 - Jardim Dourado
+46;Rua Sabiá;encontrado;88210-414;Centro;Rua Sabiá 88210-414 - Centro
+268;Rua Salustiano de Novaes;encontrado;88211-328;Balneário Perequê;Rua Salustiano de Novaes 88211-328 - Balneário Perequê
+274;Rua Santa Paulina;nao_encontrado;;;
+348;Rua Santa Terezinha;encontrado;88211-662;Jardim Dourado;Rua Santa Terezinha 88211-662 - Jardim Dourado
+272;Rua Santo Antonio;encontrado;88211-260;Balneário Perequê;Rua Santo Antonio 88211-260 - Balneário Perequê
+430;Rua Santos Dumont;encontrado;88213-088;Sertão de Santa Luzia;Rua Santos Dumont 88213-088 - Sertão de Santa Luzia
+432;Rua Saturnino Antonio Gaspar;encontrado;88213-138;Sertão de Santa Luzia;Rua Saturnino Antônio Gaspar 88213-138 - Sertão de Santa Luzia
+350;Rua Saul Lauro de Souza;encontrado;88211-666;Jardim Dourado;Rua Saul Lauro de Souza 88211-666 - Jardim Dourado
+249;Rua Sebastian Fischer;nao_encontrado;;;
+292;Rua Sebastião Felício de Melo;tipo_diferente;;;Servidão Sebastião Felício de Melo 88211-428 - Balneário Perequê
+294;Rua Sebastião Geremias das Silva;nao_encontrado;;;
+115;Rua Sebastião Gonçalves Filho;encontrado;88210-620;Vila Nova;Rua Sebastiao Goncalves Filho 88210-620 - Vila Nova
+232;Rua Sebastião Machado;encontrado;88211-204;Balneário Perequê;Rua Sebastião Machado 88211-204 - Balneário Perequê
+419;Rua Sebastião Manoel Coelho;encontrado;88212-630;Santa Luzia;Rua Sebastião Manoel Coelho 88212-630 - Santa Luzia
+98;Rua Sebastião Manuel Jaques;encontrado;88210-616;Vila Nova;Rua Sebastião Manuel Jaques 88210-616 - Vila Nova
+42;Rua Serafim Raulino;encontrado;88210-398;Centro;Rua Serafim Raulino 88210-398 - Centro
+57;Rua São Bernardo;encontrado;88210-488;Centro;Rua São Bernardo 88210-488 - Centro
+349;Rua São Francisco de Assis;encontrado;88211-664;Jardim Dourado;Rua São Francisco de Assis 88211-664 - Jardim Dourado
+343;Rua São José;encontrado;88211-650;Jardim Dourado;Rua São José 88211-650 - Jardim Dourado
+53;Rua São Luiz;encontrado;88210-480;Centro;Rua São Luiz 88210-480 - Centro
+245;Rua São Miguel;encontrado;88211-316;Balneário Perequê;Rua São Miguel 88211-316 - Balneário Perequê
+322;Rua São Paulo;encontrado;88211-590;Jardim Dourado;Rua São Paulo 88211-590 - Jardim Dourado
+303;Rua São Pedro;encontrado;88211-424;Balneário Perequê;Rua São Pedro 88211-424 - Balneário Perequê
+47;Rua Tangará;encontrado;88210-416;Centro;Rua Tangará 88210-416 - Centro
+6;Rua Teodoro Rebelo;nao_encontrado;;;
+93;Rua Terezinha Guerreiro Gonçalves;nao_encontrado;;;
+403;Rua Theodoro Neske;nao_encontrado;;;
+161;Rua Thomaz Aquino da Cunha;nao_encontrado;;;
+308;Rua Tio Hugo;nao_encontrado;;;
+144;Rua Tomaz Camilo;encontrado;88210-756;Vila Nova;Rua Tomaz Camilo 88210-756 - Vila Nova
+227;Rua Três Barras;encontrado;88211-196;Balneário Perequê;Rua Três Barras 88211-196 - Balneário Perequê
+397;Rua Tulipa;encontrado;88212-246;Alto Perequê;Rua Tulipa 88212-246 - Alto Perequê
+210;Rua Ulda Guerreiro;encontrado;88211-192;Balneário Perequê;Rua Ulda Guerreiro 88211-192 - Balneário Perequê
+455;Rua Valdemar Marinho Caetano;nao_encontrado;;;
+444;Rua Valdir Garcia;nao_encontrado;;;
+44;Rua Valmor Guerreiro;nao_encontrado;;;
+170;Rua Valmor Serpa;nao_encontrado;;;
+451;Rua Valmor Voltolini;nao_encontrado;;;
+221;Rua Vandelino Patricio Guerreiro;nao_encontrado;;;
+263;Rua Varlinda Neckel;nao_encontrado;;;
+19;Rua Venino Pereira Cruz;nao_encontrado;;;
+302;Rua Vereador Dario Pedro de Souza;nao_encontrado;;;
+230;Rua Vereador Gercino Angelo da Silva;nao_encontrado;;;
+60;Rua Vereador Marçal Manoel da Silva;encontrado;88210-440;Centro;Rua Vereador Marçal Manoel da Silva 88210-440 - Centro
+264;Rua Vergilino de Souza;nao_encontrado;;;
+257;Rua Victor Fronza;encontrado;88211-302;Balneário Perequê;Rua Victor Fronza 88211-302 - Balneário Perequê
+64;Rua Vila Mateus;encontrado;88210-444;Centro;Rua Vila Mateus 88210-444 - Centro
+337;Rua Virginia Ledra Cavilha;encontrado;88211-608;Jardim Dourado;Rua Virginia Ledra Cavilha 88211-608 - Jardim Dourado
+62;Rua Viriato Mateus de Bittencourt;nao_encontrado;;;
+130;Rua Vitor Joaquim Mendes;nao_encontrado;;;
+336;Rua Waltamiro Cerario Régis;nao_encontrado;;;
+224;Rua Wilson Brelber;nao_encontrado;;;
+288;Rua da Verdade;encontrado;88211-392;Balneário Perequê;Rua da Verdade 88211-392 - Balneário Perequê
+317;Rua das Flores;encontrado;88211-596;Jardim Dourado;Rua das Flores 88211-596 - Jardim Dourado
+435;Rua das Orquídeas;nao_encontrado;;;
+434;Rua das Palmeiras;nao_encontrado;;;
+433;Rua das Rosas;nao_encontrado;;;
+34;Rua do Bosque;encontrado;88210-244;Centro;Rua do Bosque 88210-244 - Centro
+105;Rua do CTG;encontrado;88210-612;Vila Nova;Rua do Ctg 88210-612 - Vila Nova
+111;Rua Élio Giacomelli;nao_encontrado;;;
+386;Rua Íris;nao_encontrado;;;
+138;Servidão Alexandrina Prado;nao_encontrado;;;
+86;Servidão Almiro Gomes de Miranda;nao_encontrado;;;
+176;Servidão Ambrósio da Silva Mafra;nao_encontrado;;;
+82;Servidão Antonio Silvino de Sena;nao_encontrado;;;
+411;Servidão Antonio Soeira;encontrado;88212-460;Alto Perequê;Servidão Antônio Soeira 88212-460 - Alto Perequê
+106;Servidão Antônio Inácio Futuoso;nao_encontrado;;;
+379;Servidão Apolinário Santos;encontrado;88212-106;Alto Perequê;Servidão Apolinário Santos 88212-106 - Alto Perequê
+410;Servidão Aracides do N. Mendes;encontrado;88212-390;Alto Perequê;Servidão Aracides do N. Mendes 88212-390 - Alto Perequê
+254;Servidão Archimedes José Consoli;encontrado;88211-370;Balneário Perequê;Servidão Archimedes José Consoli 88211-370 - Balneário Perequê
+124;Servidão Artur Vitor Mendes;nao_encontrado;;;
+417;Servidão Balduino Belmiro Rosa;nao_encontrado;;;
+70;Servidão Basílio Laurêncio;tipo_diferente;;;Rua Basílio Laurêncio 88210-162 - Enseada Encantada
+238;Servidão Bernardino de Souza Batista;nao_encontrado;;;
+36;Servidão Berto Costa;nao_encontrado;;;
+253;Servidão Carlos Schnaider;nao_encontrado;;;
+140;Servidão Clarinda Grimes Airozo;tipo_diferente;;;Rua Clarinda Grimes Airozo 88210-750 - Vila Nova
+4;Servidão Clodilde Manoel Pinheiro;nao_encontrado;;;
+45;Servidão Cândida Augusta Leal;nao_encontrado;;;
+13;Servidão Deodato João Lourenço;nao_encontrado;;;
+424;Servidão Edésio Emilio Batistoti;nao_encontrado;;;
+423;Servidão Erondino João da Silva;nao_encontrado;;;
+281;Servidão Estudante Rafaela Reinert;nao_encontrado;;;
+18;Servidão Francisco Martins dos Santos;nao_encontrado;;;
+141;Servidão Gentil Joaquim Mendes;nao_encontrado;;;
+168;Servidão Hans Fuhrmann;nao_encontrado;;;
+172;Servidão Henrique Herwig;nao_encontrado;;;
+125;Servidão Henrique Miguel Nunes;nao_encontrado;;;
+300;Servidão Isaias da Silva;nao_encontrado;;;
+360;Servidão Jorge Henrique Zasrk Godoe;nao_encontrado;;;
+156;Servidão Jorge Marques da Silva;tipo_diferente;;;Rua Jorge Marques da Silva 88210-560 - Vila Nova
+158;Servidão Jose Bernardino Bittencourt;nao_encontrado;;;
+17;Servidão José Domingos Sancho;nao_encontrado;;;
+377;Servidão José Francisco de Lima;nao_encontrado;;;
+109;Servidão José Higino Rebelo;tipo_diferente;;;Rua José Higino Rebelo 88210-658 - Vila Nova
+427;Servidão José Valner Kruscinski;nao_encontrado;;;
+269;Servidão João Borges;nao_encontrado;;;
+214;Servidão João Fernando Looz;nao_encontrado;;;
+314;Servidão João Igmar Wagner;nao_encontrado;;;
+267;Servidão João Scottini;nao_encontrado;;;
+94;Servidão Laudelina Rosa Oliveira;tipo_diferente;;;Rua Laudelina Rosa Oliveira 88210-548 - Vila Nova
+152;Servidão Lauro Prado;tipo_diferente;;;Rua Lauro Prado 88210-762 - Vila Nova
+134;Servidão Leopoldo Scaburi;encontrado;88210-696;Vila Nova;Servidão Leopoldo Scaburi 88210-696 - Vila Nova
+250;Servidão Luiza Passareli da Silva;nao_encontrado;;;
+239;Servidão Manoel Bernardino Batista;nao_encontrado;;;
+81;Servidão Manoel Correia;nao_encontrado;;;
+65;Servidão Manoel Inácio Soares;nao_encontrado;;;
+446;Servidão Manoel Valdir da Silva;nao_encontrado;;;
+28;Servidão Manoel Zacarias da Silva;nao_encontrado;;;
+110;Servidão Maria Ilza Neri;tipo_diferente;;;Rua Maria Ilza Neri 88210-692 - Vila Nova
+422;Servidão Maria Jovita Silva;nao_encontrado;;;
+73;Servidão Maria Tomasia da Silva;nao_encontrado;;;
+369;Servidão Maria Tomazi Stein;encontrado;88212-074;Alto Perequê;Servidão Maria Tomazi Stein 88212-074 - Alto Perequê
+421;Servidão Moisés Emitério dos Santos;nao_encontrado;;;
+146;Servidão Nilta Josefa de Souza e Silva;encontrado;88210-758;Vila Nova;Servidão Nilta Josefa de Souza E Silva 88210-758 - Vila Nova
+150;Servidão Ondina Manoela Stein da Silva;nao_encontrado;;;
+282;Servidão Onésio Cadore;encontrado;88211-374;Balneário Perequê;Servidão Onésio Cadore 88211-374 - Balneário Perequê
+38;Servidão Oscar Bayer;tipo_diferente;;;Rua Oscar Bayer 88210-252 - Centro
+409;Servidão Palmeiras;nao_encontrado;;;
+416;Servidão Rogério Brito;nao_encontrado;;;
+425;Servidão Ruth Maria da Silva Lucinda;nao_encontrado;;;
+71;Servidão Sebastiana Antonovicz;nao_encontrado;;;
+413;Servidão Silva;nao_encontrado;;;
+271;Servidão Silvio Maurina;nao_encontrado;;;
+402;Servidão Terezinha Waltrick de Souza;nao_encontrado;;;
+63;Servidão Tomazia Simas;tipo_diferente;;;Rua Tomazia Simas 88210-432 - Centro
+72;Servidão Tomázia Pletinck;nao_encontrado;;;
+213;Servidão Três Amigos;nao_encontrado;;;
+312;Servidão Wilson Reis Farias;nao_encontrado;;;
+108;Servidão Zeferino Jerônimo da Costa;tipo_diferente;;;Rua Zeferino Jeronimo da Costa 88210-656 - Vila Nova
+12;Servidão dos Açores;nao_encontrado;;;
+454;Servidão dos Passaros;nao_encontrado;;;
+196;Travessa França;nao_encontrado;;;

@@ -1,0 +1,259 @@
+{
+ "casos": [
+  {
+   "id": 372,
+   "logradouro": "Avenida Tabelião Nomi Jacob",
+   "bairro": null,
+   "lei_indicada_na_planilha": "2305/2015",
+   "situacao_automatica": "citada_sem_denominar",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Avenida Tabelião Nomi Jacó Cruz"
+   ],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 307,
+   "logradouro": "Rodovia Governador Mário Covas",
+   "bairro": null,
+   "lei_indicada_na_planilha": "Lei Federal nº 10.292",
+   "situacao_automatica": "referencia_nao_municipal",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 96,
+   "logradouro": "Rua Diamantina Medeiros",
+   "bairro": null,
+   "lei_indicada_na_planilha": "2014/2012",
+   "situacao_automatica": "divergente",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Rua Milton José Serpa",
+    "Rua Neuza Gpnçalves Mendes",
+    "Rua Maria Benta da Silva Cabral",
+    "Rua Diamantina Mendes"
+   ],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 344,
+   "logradouro": "Rua Dionísio Faria",
+   "bairro": null,
+   "lei_indicada_na_planilha": "2408/2016",
+   "situacao_automatica": "divergente",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Rua Elano Aparecido Deecilio"
+   ],
+   "outras_leis_que_denominam_nome_igual": [
+    "2988/2021 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 318,
+   "logradouro": "Rua Eduardo Alves",
+   "bairro": null,
+   "lei_indicada_na_planilha": "2346/2015",
+   "situacao_automatica": "citada_sem_denominar",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Rua Eduardo Alves Miranda"
+   ],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 198,
+   "logradouro": "Rua Manoel Sebastião Gonçalves",
+   "bairro": "Balneário Perequê",
+   "lei_indicada_na_planilha": "1308/2004",
+   "situacao_automatica": "sem_texto",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 279,
+   "logradouro": "Rua Marcos M. Mazzola",
+   "bairro": null,
+   "lei_indicada_na_planilha": "1624/2008",
+   "situacao_automatica": "sem_texto",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 135,
+   "logradouro": "Rua Maria Ferreti Scaburi",
+   "bairro": "Vila Nova",
+   "lei_indicada_na_planilha": "2435/2016",
+   "situacao_automatica": "divergente",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Rua Élio Giacomelli"
+   ],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 8,
+   "logradouro": "Rua Morro do Moreira",
+   "bairro": null,
+   "lei_indicada_na_planilha": "1924/2011",
+   "situacao_automatica": "divergente",
+   "nomes_que_a_lei_indicada_denomina": [
+    "Rua Morro dos Anjos"
+   ],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 145,
+   "logradouro": "Rua Nilta Josefa de Souza Silva",
+   "bairro": null,
+   "lei_indicada_na_planilha": "1044/1998",
+   "situacao_automatica": "nao_localizada",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "2981/2021 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 261,
+   "logradouro": "Rua Pompilio Barbosa da Silva",
+   "bairro": "Balneário Perequê",
+   "lei_indicada_na_planilha": "915/1996",
+   "situacao_automatica": "nao_localizada",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "3765/2026 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 294,
+   "logradouro": "Rua Sebastião Geremias das Silva",
+   "bairro": "Balneário Perequê",
+   "lei_indicada_na_planilha": "1681/2009",
+   "situacao_automatica": "sem_texto",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": []
+  },
+  {
+   "id": 435,
+   "logradouro": "Rua das Orquídeas",
+   "bairro": null,
+   "lei_indicada_na_planilha": "1609/2008",
+   "situacao_automatica": "nao_localizada",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "3333/2023 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 238,
+   "logradouro": "Servidão Bernardino de Souza Batista",
+   "bairro": null,
+   "lei_indicada_na_planilha": "1720/2009",
+   "situacao_automatica": "nao_localizada",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "1966/2011 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 282,
+   "logradouro": "Servidão Onésio Cadore",
+   "bairro": "Balneário Perequê",
+   "lei_indicada_na_planilha": "779/1994",
+   "situacao_automatica": "nao_localizada",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "3144/2022 (denomina este nome)"
+   ]
+  },
+  {
+   "id": 196,
+   "logradouro": "Travessa França",
+   "bairro": null,
+   "lei_indicada_na_planilha": null,
+   "situacao_automatica": "sem_referencia",
+   "nomes_que_a_lei_indicada_denomina": [],
+   "outras_leis_que_denominam_nome_igual": [
+    "3821/2026 (denomina este nome)"
+   ]
+  }
+ ],
+ "textos_das_leis": {
+  "2305/2015": {
+   "ementa": "DÁ DENOMINAÇÃO A AVENIDA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/807451",
+   "texto": "LEI MUNICIPAL Nº 2.305, DE 14 DE AGOSTO DE 2015.\n“DÁ DENOMINAÇÃO A AVENIDA”. Autor: Vereador João Paulo Serpa\nEVALDO JOSÉ GUERREIRO FILHO, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. Fica denominada “TABELIÃO NOMI JACÓ CRUZ”, a Avenida com Código de Logradouro nº 330, que tem seu início na Av. Governador Celso Ramos e seu término em terras de propriedade do Sr. Afonso Silva, Loteamento Porto Fino, no Bairro Perequê, neste Município. \nArt. 2º Esta Lei entra em vigor na data de sua publicação, revogadas as disposições em contrário.\n\nPorto Belo - SC, aos 14 dias do mês de agosto de 2015.\n\n\nEVALDO JOSÉ GUERREIRO FILHO\nPrefeito de Porto Belo"
+  },
+  "2014/2012": {
+   "ementa": "Dá denominação às Ruas",
+   "link": "https://diariomunicipal.sc.gov.br/atos/289364",
+   "texto": "LEI Nº 2.014/2012\n“Dá denominação às Ruas”. Autores: Elias Cabral e Eliana Mendes de Melo.\n\nOsvaldo Claudino Ramos Filho, Prefeito Municipal de Porto Belo, no uso de suas atribuições conferidas por Lei, faço saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\n\nArt. 1º Fica denominada “MILTON JOSÉ SERPA”, a rua “A” localizada no Loteamento Parque Residencial Porto Belo, que tem seu início na Rua Lucio Joaquim Mendes, e seu término na passagem de pedestre 01 do mesmo loteamento no bairro de Vila Nova, neste Município.\nArt. 2º Fica denominada “NEUZA GPNÇALVES MENDES”, a rua “B” que tem seu início na rua “A”, localizada no Loteamento Parque Residencial Porto Belo, e tem seu término em terras de marinha, no bairro de Vila Nova, neste Município.\nArt. 3º Fica denominada “MARIA BENTA DA SILVA CABRAL”, a rua “C”, que tem seu início na rua “A”, localizada no Loteamento Parque Residencial Porto Belo, e tem seu término na passagem de pedestre 01 do mesmo loteamento no bairro de Vila Nova, neste Município.\nArt. 4º Fica denominada “DIAMANTINA MENDES”, a rua “D” que tem seu início na Rua Lucio Joaquim Mendes, localizada no Loteamento Parque Residencial Porto Belo, e tem seu término na passagem de pedestre 01 do mesmo loteamento, no bairro de Vila Nova, neste Município.\nArt. 5º Esta Lei entra em vigor na data da sua publicação, revogando-se as disposições em contrário.\n\nCentro Administrativo “Prefeito Antônio Stadler Filho”,\nem Porto Belo – SC, aos 20 dias do mês de novembro de 2012.\n\nOSVALDO CLAUDINO RAMOS FILHO\nPREFEITO"
+  },
+  "2408/2016": {
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/1035837",
+   "texto": "LEI MUNICIPAL Nº 2.408, DE 18 DE JULHO DE 2016.\n\nDÁ DENOMINAÇÃO À RUA. Autor: Vereador Francisco Scottini\n\nEVALDO JOSÉ GUERREIRO FILHO, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º – Fica denominada “Elano Aparecido Deecilio”, a Rua com Código de Logradouro nº 19, situada na Rua “B” do Loteamento Jardim Tatiane”, que tem seu início na Rua São José, e tem seu término nas terás Arnaldo Antônio Firmo e Valdir Marques Koler,  no Bairro Perequê, Município de Porto Belo.\nArt. 2º - Esta Lei entra em vigor na data de sua publicação, revogando-se as disposições em contrário.\nPorto Belo - SC, aos 18 dias do mês de julho de 2016.\n\n\nEVALDO JOSÉ GUERREIRO FILHO\nPrefeito de Porto Belo"
+  },
+  "2988/2021": {
+   "ementa": "ALTERA A LEI MUNICIPAL Nº 2408/2016, QUE DÁ DENOMINAÇÃO À RUA, CONFORME MENCIONA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/3047349",
+   "texto": "LEI MUNICIPAL Nº 2988, DE 12 DE MAIO DE 2021\n\n“ALTERA A LEI MUNICIPAL Nº 2408/2016, QUE DÁ DENOMINAÇÃO À RUA, CONFORME MENCIONA.”\n\n\nO Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º A Lei Municipal nº 2408, de 18 de julho de 2016, passa a vigorar com a seguinte modificação:\n“Art. 1° Fica denominada “Dionísio Faria”, a Rua com Código de Logradouro n° 19, situada na Rua “B”, do “Loteamento Jardim Tatiane”, que tem seu início na Rua São José, com término nas terras de Arnaldo Antônio Firmo e Valdir Marques Koler, no Bairro Perequê, Município de Porto Belo.” \n\nArt. 2º Os demais dispositivos legais da Lei Municipal nº 2408, de 18 de julho de 2016, com suas alterações posteriores, não modificados por esta Lei, permanecem inalterados.\n\nArt. 3º Esta Lei entra em vigor na data de sua publicação.\n\n\nPorto Belo - SC, aos 12 dias do mês de maio de 2021.\n\n\nEMERSON LUCIANO STEIN\nPREFEITO"
+  },
+  "2346/2015": {
+   "ementa": "DENOMINA A RUA QUE ESPECIFICA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/887436",
+   "texto": "LEI MUNICIPAL Nº 2.346, DE 23 DE DEZEMBRO DE 2015.\n\nDENOMINA A RUA QUE ESPECIFICA.\n\n\nEVALDO JOSÉ GUERREIRO FILHO, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º Fica denominada \"RUA EDUARDO ALVES MIRANDA\", a Avenida com Código de Logradouro nº 4019, que tem seu início na Av. Governador Celso Ramos, no Bairro Perequê, neste Município.\nArt. 2º Esta Lei entra em vigor na data de sua publicação.\n\nPorto Belo - SC, aos 23 dias do mês de dezembro de 2015.\n\n\nEVALDO JOSÉ GUERREIRO FILHO\nPrefeito de Porto Belo"
+  },
+  "1308/2004": {
+   "ementa": "Dá denominação à Rua (versão compilada)",
+   "link": "https://leismunicipais.com.br/a/sc/p/porto-belo/lei-ordinaria/2004/131/1308/lei-ordinaria-n-1308-2004-da-denominacao-a-rua-2012-10-15-versao-compilada",
+   "texto": ""
+  },
+  "1624/2008": {
+   "ementa": "Dá denominação à Rua",
+   "link": "https://leismunicipais.com.br/a1/sc/p/porto-belo/lei-ordinaria/2008/163/1624/lei-ordinaria-n-1624-2008-da-denominacao-a-rua",
+   "texto": ""
+  },
+  "2435/2016": {
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/1072922",
+   "texto": "LEI MUNICIPAL Nº 2.435, DE 13 DE SETEMBRO DE 2016.\n“DÁ DENOMINAÇÃO À RUA.” Autores: Vereadores Bento Sebastião Voltolini e Joel Orlando Lucinda.\n\nEVALDO JOSÉ GUERREIRO FILHO, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º. Fica denominada “Élio Giacomelli”, a Rua que tem seu início na Rua do CTG< ao lado esquerdo do antigo Clube dos Cavalos e lado direito do Antigo CTG, e tem seu término nas proximidades do reservatório de água usado pela Pesqueira Pioneira da Costa Ltda, no bairro Vila Nova, Neste Município. \nArt. 2º Esta Lei entra em vigor na data de sua publicação, revogando-se as disposições em contrário. \n\nPorto Belo - SC, aos 13 dias do mês de setembro de 2016.\n\n\nEVALDO JOSÉ GUERREIRO FILHO\nPrefeito de Porto Belo"
+  },
+  "1924/2011": {
+   "ementa": "Dá denominação à Rua",
+   "link": "https://diariomunicipal.sc.gov.br/atos/158505",
+   "texto": "LEI MUNICIPAL Nº 1.924/2011\n\n “Dá denominação à Rua”. Autor: Vereador Emerson Luciano Stein.\n\n ALBERT STADLER, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faço saber a todos os habitantes deste Município que Câmara de Vereadores aprovou, e eu sanciono a presente Lei:\n\nArt. 1º Fica denominada “Morro dos Anjos”, a rua que tem seu início no final da Rua Jacob Pereira da Cruz e tem seu término em terras dos Srs. Hiram Silva Souza e Roland Guth, neste Município.\n\nArt. 2º Esta Lei entrará em vigor na data da sua publicação, revogando a Lei Municipal nº 1.286/2003.\n\nCentro Administrativo “Prefeito Antônio Stadler Filho”,\nem Porto Belo – SC, aos 30 dias do mês de agosto de 2011.\n\n\nALBERT STADLER\nPREFEITO"
+  },
+  "2981/2021": {
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "link": "https://diariomunicipal.sc.gov.br/atos/2980710",
+   "texto": "LEI MUNICIPAL Nº 2981, DE 14 DE ABRIL DE 2021\n\n“DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS.”\n\nO Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º 1º Fica denominada “Nilta Josefa de Souza e Silva”, a Servidão com código de logradouro n° 2475, tendo seu início na Rua Nilta Josefa de Souza e Silva, esquina com a Rua Maurílio Manoel da Silva e término nas terras de Espólio de Maurílio Manoel da Silva, código de logradouro n° 5827, no Bairro Vila Nova, neste Município de Porto Belo.  \nArt. 2° Esta Lei entra em vigor na data de sua publicação, revogando as disposições em contrário. \n\nPorto Belo - SC, aos 14 dias do mês de abril de 2021.\n\n\n\n\nEMERSON LUCIANO STEIN\nPREFEITO"
+  },
+  "3765/2026": {
+   "ementa": "ALTERA O ART. 1º DA LEI MUNICIPAL Nº 915/96, DE 13 DE AGOSTO DE 1996, QUE DENOMINA VIA PÚBLICA DE RUA POMPÍLHO BARBOSA DA SILVA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/8516169",
+   "texto": "LEI MUNICIPAL Nº 3.765, DE 09 DE JULHO DE 2026.\nALTERA O ART. 1º DA LEI MUNICIPAL\nNº 915/96, DE 13 DE AGOSTO DE 1996,\nQUE DENOMINA VIA PÚBLICA DE\nRUA POMPÍLHO BARBOSA DA SILVA.\nAutor: Vereador Jonas Amadeu Raulino.\nJOEL ORLANDO LUCINDA, Prefeito do Município de Porto Belo, no uso de\nsuas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a\nCâmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º O art. 1º da Lei Municipal nº 915, de 13 de agosto de 1996, passa a vigorar\ncom a seguinte redação:\n\"Art. 1º Fica denominada Rua Pompilio Barbosa da Silva a via pública anteriormente\nidentificada como Rua H do Loteamento Rubens Alves, com início na Rua Félix\nWalendowski e término na residência de n° 16 com Inscrição Imobiliária nº\n01.02.101.0574.001.001.\"\nPorto Belo - SC, aos 09 dias do mês de julho de 2026.\nJOEL ORLANDO LUCINDA\nPREFEITO\nPágina 1 de 1\nLei 3.765/2026"
+  },
+  "1681/2009": {
+   "ementa": "Dá denominação à Rua",
+   "link": "https://leismunicipais.com.br/a/sc/p/porto-belo/lei-ordinaria/2009/169/1681/lei-ordinaria-n-1681-2009-da-denominacao-a-rua",
+   "texto": ""
+  },
+  "3333/2023": {
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "texto": "LEI MUNICIPAL Nº 3333, DE 17 DE AGOSTO DE 2023.\n\n\nDENOMINA AS VIAS PÚBLICAS QUE MENCIONA.\n\nJOEL ORLANDO LUCINDA, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nA Art. 1º Fica denominada de Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”, a extensão de via, compreendida do logradouro localizado na Rua Adilson Carlos da Silva e Urbamix Projetos Urbanos LTDA, Marca Móveis LTDA, Gabriela Lais Knasel e Korus Participações LTDA – EPP – Matrícula 12.687, a descrição tem início num ponto situado no alinhamento da Rua Adilson Carlos da Silva, junto à divisa esquerda da Área Verde 03; deste ponto segue pelo alinhamento da Rua Adilson Carlos da Silva em linha reta numa distância de 14,24 metros; daí segue pelo alinhamento da Rua Adilson Carlos da Silva em linha reta numa distância de 10,38 metros; daí deflete à direita e segue em linha reta numa distância de 129,13 metros da Área Verde 04 até a Área Verde 05; daí segue pelo alinhamento da Rua Magnólia em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 80,00 metros do Lote 03 ao Lote 01 da Quadra 28; daí segue pelo alinhamento da Rua Hortência em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 80,00 metros do Lote 03 ao Lote 01 da Quadra 27; daí segue pelo alinhamento da Avenida Silvio Camargo em linha reta numa distância de 22,00 metros; daí segue em linha reta numa distância de 153,00 metros do Lote 05 ao Lote 01 da Quadra 26; daí segue pelo alinhamento da Rua Bromélia em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 02 ao Lote 01 da Quadra 25; daí segue pelo alinhamento da Rua Ipê em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 04 ao Lote 01 da Quadra 24; daí segue pelo alinhamento da Rua Hibisco em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 04 ao Lote 01 da Quadra 23; daí segue pelo alinhamento da Rua Lírio em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 04 ao Lote 01 da Quadra 22; daí segue pelo alinhamento da Rua Margarida em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 70,58 metros do Lote 04 ao Lote 01 da Quadra 21; daí deflete à direita e segue em linha reta numa distância de 24,46 metros confrontando com Urbamix Projetos Urbanos LTDA, Marca Móveis LTDA, Gabriela Lais Knasel e Korus Participações LTDA – EPP – Matrícula 12.687; daí deflete à direita e segue em linha reta numa distância de 75,29 metros do Lote 27 ao Lote 24 da Quadra 06; daí segue pelo alinhamento da Rua Margarida em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 13 ao Lote 10 da Quadra 13; daí segue pelo alinhamento da Rua Lírio em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 13 ao Lote 10 da Quadra 14; daí segue pelo alinhamento da Rua Hibisco em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 60,00 metros do Lote 13 ao Lote 10 da Quadra 15; daí segue pelo alinhamento da Rua Ipê em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 133,00 metros do Lote 01 ao Lote 04 da Quadra 16; daí segue pelo alinhamento da Rua Íris em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 80,00 metros confrontando com o Lote 01 da Quadra 17; daí segue pelo alinhamento da Avenida Silvio Camargo – Via de Pedestres em linha reta numa distância de 22,00 metros; daí segue em linha reta numa distância de 80,00 metros confrontando com o Lote 01 da Quadra 18; daí segue pelo alinhamento da Rua Hortência em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 226,96 metros do Equipamento Comunitário 01 até a Área Verde 03, até o ponto onde teve início esta descrição, encerrando uma área de 20.907,44m², localizada no Bairro Alto Perequê, neste Município.\n\nArt. 2º Fica denominada de Avenida Silvio Camargo o logradouro localizado entre a Faixa de Domínio Avenida Governador Celso Ramos e a Avenida Vereador Pedro Elias Rodrigues“Pedro da Téia”, a descrição tem início num ponto situado no alinhamento da Faixa de Domínio Avenida Governador Celso Ramos, junto à divisa direita do Lote 08 da Quadra 01; deste ponto segue pelo alinhamento da Faixa de Domínio Avenida Governador Celso Ramos em linha reta numa distância de 42,98 metros; daí deflete à direita e segue em curva numa distância de 15,17 metros confrontando com o Lote 01 da Quadra 02; daí segue em linha reta numa distância de 75,60 metros confrontando com o Lote 01 da Quadra 02; daí segue pelo alinhamento da Rua Girassol em linha reta numa distância de 13,73 metros; daí segue em linha reta numa distância de 128,62 metros do Lote 01 ao Lote 02 da Quadra 20; daí segue pelo alinhamento da Rua Orquídea em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 80,00 metros confrontando com o Lote 01 da Quadra 18; daí deflete à direita e segue pelo alinhamento da Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia” em linha reta numa distância de 22,00 metros; daí deflete à direita e segue em linha reta numa distância de 80,00 metros confrontando com o Lote 01 da Quadra 17; daí segue pelo alinhamento da Rua Orquídea em linha reta numa distância de 13,00 metros; daí segue em linha reta numa distância de 136,07 metros do Lote 02 ao Lote 01 da Quadra 19; daí segue pelo alinhamento da Rua Girassol em linha reta numa distância de 13,73 metros; daí segue em linha reta numa distância de 78,11 metros da Área Verde 01 até o Lote 08 da Quadra 01; daí segue em curva numa"
+  },
+  "1966/2011": {
+   "ementa": "Dá denominação à Servidão",
+   "link": "https://diariomunicipal.sc.gov.br/atos/182715",
+   "texto": "LEI MUNICIPAL Nº 1.966/2011\n\n “Dá denominação à Servidão”. Autor: Vereador Ailto Neckel de Souza.\n\n ALBERT STADLER, Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faço saber a todos os habitantes deste Município que Câmara de Vereadores aprovou, e eu sanciono a presente Lei:\n\nArt. 1º Fica denominada “Bernardino de Souza Batista”, a servidão que tem seu início na rua Izidoro Batista e tem seu término na rua João Jordelino, no Bairro Perequê, neste Município.\n\nArt. 2º Esta Lei entrará em vigor na data de sua publicação, revogando-se as disposições em contrário.\n\nCentro Administrativo “Prefeito Antônio Stadler Filho”,\nem Porto Belo – SC, aos 13 dias do mês de dezembro de 2011.\n\n\nALBERT STADLER\nPREFEITO"
+  },
+  "3144/2022": {
+   "ementa": "ALTERA A LEI Nº 779/1994 QUE DENOMINA A RUA ONÉSIO CADORE DÁ OUTRAS PROVIDÊNCIAS",
+   "link": "https://diariomunicipal.sc.gov.br/atos/3881786",
+   "texto": "LEI MUNICIPAL Nº 3144, DE 06 DE MAIO DE 2022.\nALTERA A LEI Nº 779/1994 QUE DENOMINA A RUA ONÉSIO CADORE DÁ OUTRAS PROVIDÊNCIAS.\nO Prefeito do Município de Porto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste Município, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º A Lei Municipal nº 779, de 27 de abril de 1994, passa a vigorar com a seguinte redação:\n\nArt. 1º Passa a ser denominada Servidão Onésio Cadore a via pública com 6,00m de largura e Código de Logradouro nº 227, no Bairro Balneário Perequê, com início da Avenida Senador Atílio Fontana e término no terreno de Código Cadastral 33922.\n\n§ 1º A via passa a ter área carroçável com largura igual a 4,80m.\n\n§ 2º No lado sudeste da via deverá ser reservada uma área não edificante com largura de 1,20m, dentro do lote, para implantação de calçada com acessibilidade.\n\n§ 3º No lado noroeste da via deverá ser reservada, para fins de implantação de calçada com acessibilidade e faixa de serviço, adicionalmente à área carroçável, uma faixa com 1,20m de largura fora do lote, totalizando os 6,00m de seção da via pública, mais uma faixa de 0,70m de faixa não edificante dentro do lote.\n\n§ 4º Considerando que o recuo frontal estabelecido no Plano Diretor é referente à distância mínima perpendicular medida entre a projeção horizontal da edificação e as linhas divisórias do lote, a criação destas faixas não edificantes não resultarão em prejuízo quanto ao referido parâmetro urbanístico.\n\nArt. 2º Esta Lei entra em vigor na data de sua publicação, revogadas as disposições em contrário.\nPorto Belo - SC, aos 06 dias do mês de maio de 2022.\n\nJOEL ORLANDO LUCINDA\nPREFEITO"
+  },
+  "3821/2026": {
+   "ementa": "DENOMINA TRAVESSA FRANÇA O LOGRADOURO QUE ESPECIFICA",
+   "link": "https://diariomunicipal.sc.gov.br/atos/8924514",
+   "texto": "LEI MUNICIPAL Nº 3.821, DE 17 DE NOVEMBRO DE 2026.\nDENOMINA TRAVESSA FRANÇA O\nLOGRADOURO QUE ESPECIFICA.\nAILTO NECKEL DE SOUZA, Prefeito Municipal em Exercício do Município de\nPorto Belo, no uso de suas atribuições conferidas por Lei, faz saber a todos os habitantes deste\nMunicípio, que a Câmara Municipal de Vereadores aprovou e eu sanciono a presente Lei:\nArt. 1º Fica denominado Travessa França o logradouro identificado no cadastro\nmunicipal sob o código nº 176, com início na Rua Gentil Coelho e término no Rio Perequê,\nno Município de Porto Belo.\nArt. 2º Esta Lei entra em vigor na data de sua publicação.\nPorto Belo - SC, aos 17 dias do mês de novembro de 2026.\nAILTO NECKEL DE SOUZA\nPREFEITO EM EXERCÍCIO\nPágina 1 de 1\nLei 3.821/2026"
+  }
+ }
+}

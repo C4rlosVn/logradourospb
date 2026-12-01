@@ -1,0 +1,130 @@
+[
+  {
+    "id": 372,
+    "logradouro": "Avenida Tabelião Nomi Jacob",
+    "lei_indicada_na_planilha": "2305/2015",
+    "veredito": "provavelmente_correta",
+    "lei_sugerida": "2305/2015",
+    "justificativa": "A lei denomina “TABELIÃO NOMI JACÓ CRUZ” a Avenida de código 330; mesmo prenome e título, mas 'Jacob' × 'Jacó Cruz' exige conferência da grafia oficial."
+  },
+  {
+    "id": 307,
+    "logradouro": "Rodovia Governador Mário Covas",
+    "lei_indicada_na_planilha": "Lei Federal nº 10.292",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "A referência é a uma lei federal, fora do acervo municipal; não há texto fornecido para verificar a denominação."
+  },
+  {
+    "id": 96,
+    "logradouro": "Rua Diamantina Medeiros",
+    "lei_indicada_na_planilha": "2014/2012",
+    "veredito": "provavelmente_correta",
+    "lei_sugerida": "2014/2012",
+    "justificativa": "Art. 4º: “Fica denominada “DIAMANTINA MENDES”, a rua “D”” do Loteamento Parque Residencial Porto Belo. Prenome raro coincide, mas sobrenome Medeiros × Mendes diverge; conferir qual é a grafia correta."
+  },
+  {
+    "id": 344,
+    "logradouro": "Rua Dionísio Faria",
+    "lei_indicada_na_planilha": "2408/2016",
+    "veredito": "sugerir_outra",
+    "lei_sugerida": "2988/2021",
+    "justificativa": "A 2408/2016 denominou o código 19 como “Elano Aparecido Deecilio”; a 2988/2021 alterou-a: “Fica denominada “Dionísio Faria”, a Rua com Código de Logradouro n° 19”. Citar ambas (original e alteração)."
+  },
+  {
+    "id": 318,
+    "logradouro": "Rua Eduardo Alves",
+    "lei_indicada_na_planilha": "2346/2015",
+    "veredito": "provavelmente_correta",
+    "lei_sugerida": "2346/2015",
+    "justificativa": "Art. 1º: “Fica denominada \"RUA EDUARDO ALVES MIRANDA\"” (código 4019). A planilha omite o sobrenome 'Miranda'; provável abreviação, convém ajustar o nome."
+  },
+  {
+    "id": 198,
+    "logradouro": "Rua Manoel Sebastião Gonçalves",
+    "lei_indicada_na_planilha": "1308/2004",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "O acervo traz apenas a ementa “Dá denominação à Rua (versão compilada)”, sem texto; não é possível confirmar o logradouro denominado."
+  },
+  {
+    "id": 279,
+    "logradouro": "Rua Marcos M. Mazzola",
+    "lei_indicada_na_planilha": "1624/2008",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "O acervo traz apenas a ementa “Dá denominação à Rua”, sem texto integral; não é possível confirmar."
+  },
+  {
+    "id": 135,
+    "logradouro": "Rua Maria Ferreti Scaburi",
+    "lei_indicada_na_planilha": "2435/2016",
+    "veredito": "incorreta",
+    "lei_sugerida": null,
+    "justificativa": "A lei denomina outro logradouro: “Fica denominada “Élio Giacomelli”, a Rua que tem seu início na Rua do CTG”. Nenhuma lei do acervo fornecido denomina Maria Ferreti Scaburi."
+  },
+  {
+    "id": 8,
+    "logradouro": "Rua Morro do Moreira",
+    "lei_indicada_na_planilha": "1924/2011",
+    "veredito": "incorreta",
+    "lei_sugerida": null,
+    "justificativa": "A lei denomina “Morro dos Anjos” a rua iniciada no final da Rua Jacob Pereira da Cruz e revoga a Lei 1.286/2003; não menciona “Morro do Moreira”."
+  },
+  {
+    "id": 145,
+    "logradouro": "Rua Nilta Josefa de Souza Silva",
+    "lei_indicada_na_planilha": "1044/1998",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "A 2981/2021 denomina uma Servidão (código 2475) “tendo seu início na Rua Nilta Josefa de Souza e Silva” — a Rua é só referência. A 1044/1998 (fora do acervo) pode ser a original."
+  },
+  {
+    "id": 261,
+    "logradouro": "Rua Pompilio Barbosa da Silva",
+    "lei_indicada_na_planilha": "915/1996",
+    "veredito": "correta",
+    "lei_sugerida": "915/1996",
+    "justificativa": "A 3765/2026 altera o art. 1º da “Lei Municipal nº 915/96 ... QUE DENOMINA VIA PÚBLICA DE RUA POMPÍLHO BARBOSA DA SILVA”, confirmando a 915/1996 como original; citar também a 3765/2026."
+  },
+  {
+    "id": 294,
+    "logradouro": "Rua Sebastião Geremias das Silva",
+    "lei_indicada_na_planilha": "1681/2009",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "O acervo traz apenas a ementa “Dá denominação à Rua”, sem texto integral; não é possível confirmar. Obs.: 'das Silva' parece erro de digitação de 'da Silva'."
+  },
+  {
+    "id": 435,
+    "logradouro": "Rua das Orquídeas",
+    "lei_indicada_na_planilha": "1609/2008",
+    "veredito": "inconclusivo",
+    "lei_sugerida": null,
+    "justificativa": "A 3333/2023 só cita “Rua Orquídea” como referência no memorial da Avenida Silvio Camargo (“segue pelo alinhamento da Rua Orquídea”); não a denomina. A 1609/2008 está fora do acervo."
+  },
+  {
+    "id": 238,
+    "logradouro": "Servidão Bernardino de Souza Batista",
+    "lei_indicada_na_planilha": "1720/2009",
+    "veredito": "sugerir_outra",
+    "lei_sugerida": "1966/2011",
+    "justificativa": "A 1966/2011 dispõe: “Fica denominada “Bernardino de Souza Batista”, a servidão que tem seu início na rua Izidoro Batista”. A 1720/2009 não está no acervo; verificar se trata do mesmo ato."
+  },
+  {
+    "id": 282,
+    "logradouro": "Servidão Onésio Cadore",
+    "lei_indicada_na_planilha": "779/1994",
+    "veredito": "correta",
+    "lei_sugerida": "779/1994",
+    "justificativa": "A 3144/2022 altera a “LEI Nº 779/1994 QUE DENOMINA A RUA ONÉSIO CADORE” e redefine: “Passa a ser denominada Servidão Onésio Cadore”; citar também a 3144/2022 (tipo Servidão)."
+  },
+  {
+    "id": 196,
+    "logradouro": "Travessa França",
+    "lei_indicada_na_planilha": null,
+    "veredito": "sugerir_outra",
+    "lei_sugerida": "3821/2026",
+    "justificativa": "Planilha sem lei; a 3821/2026 dispõe: “Fica denominado Travessa França o logradouro identificado no cadastro municipal sob o código nº 176”."
+  }
+]

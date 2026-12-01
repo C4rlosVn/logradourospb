@@ -1,0 +1,6697 @@
+[
+ {
+  "id": 389,
+  "nome": "Avenida Azaleia",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 404,
+  "nome": "Avenida José Neoli Cruz",
+  "bairro": null,
+  "lei_planilha": "1679/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 262,
+  "nome": "Avenida João Manoel Jaques",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "886/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 154,
+  "nome": "Avenida Senador Atilio Fontana",
+  "bairro": null,
+  "lei_planilha": "189/1974",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 382,
+  "nome": "Avenida Silvio Camargo",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 372,
+  "nome": "Avenida Tabelião Nomi Jacob",
+  "bairro": null,
+  "lei_planilha": "2305/2015",
+  "situacao": "citada_sem_denominar",
+  "lei": {
+   "id": 66,
+   "numero": "2305",
+   "ano": 2015,
+   "ementa": "DÁ DENOMINAÇÃO A AVENIDA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/807451",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Tabelião Nomi Jacó Cruz"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 381,
+  "nome": "Avenida Vereador Pedro Elias Rodrigues \"Pedro da Téia\"",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 394,
+  "nome": "Avenida Violeta",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 307,
+  "nome": "Rodovia Governador Mário Covas",
+  "bairro": null,
+  "lei_planilha": "Lei Federal nº 10.292",
+  "situacao": "referencia_nao_municipal",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 325,
+  "nome": "Rua Abdenago Lemos Correa",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1902/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 23,
+   "numero": "1902",
+   "ano": 2011,
+   "ementa": "Denomina a Rua Abdenago Lemos Correa com novo trajeto e revoga a Lei 1.437/2006",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/130640",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Abdenago Lemos Correa"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 155,
+  "nome": "Rua Abílio Pedro de Souza",
+  "bairro": null,
+  "lei_planilha": "598/1990",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 283,
+  "nome": "Rua Aderbal de Souza",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1653/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 401,
+  "nome": "Rua Adilson Carlos da Silva",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1086/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 431,
+  "nome": "Rua Aduce Garcia",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1272/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 418,
+  "nome": "Rua Adão João Santana",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1285/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 266,
+  "nome": "Rua Agenor Pedro Lino",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1477/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 442,
+  "nome": "Rua Air Antonio Batistoti",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "2446/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 87,
+   "numero": "2446",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1101092",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Air Antônio Batistoti"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 361,
+  "nome": "Rua Airton Senna",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1131/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 20,
+  "nome": "Rua Albert Frank",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 247,
+  "nome": "Rua Alcides Claudio Sgrott",
+  "bairro": null,
+  "lei_planilha": "949/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 252,
+  "nome": "Rua Alcides José Minotto",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1088/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 326,
+  "nome": "Rua Alciole Dias",
+  "bairro": null,
+  "lei_planilha": "2423/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 82,
+   "numero": "2423",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1056251",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Alciole Dias"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 10,
+  "nome": "Rua Alda Tavares Matias",
+  "bairro": "Centro",
+  "lei_planilha": "435/1984",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 208,
+  "nome": "Rua Aldo Brando",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1051/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 406,
+  "nome": "Rua Aldo José dos Santos",
+  "bairro": null,
+  "lei_planilha": "3635/2025",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 175,
+   "numero": "3635",
+   "ano": 2025,
+   "ementa": "DÁ DENOMINAÇÃO À RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/7667817",
+   "pdf_origem": "PDF original assinado (DOM/SC)"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Aldo José dos Santos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 185,
+  "nome": "Rua Alfredo Walter Graf",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1140/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 429,
+  "nome": "Rua Aliatar Silva",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1816/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 7,
+   "numero": "1816",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/57399",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Aliatar Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 345,
+  "nome": "Rua Amadeu Miguel Schulz",
+  "bairro": null,
+  "lei_planilha": "2281/2015",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 63,
+   "numero": "2281",
+   "ano": 2015,
+   "ementa": "Dá Denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/758326",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Amadeu Miguel Schulz"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 137,
+  "nome": "Rua Andronico Anastácio Pereira",
+  "bairro": "Vila Nova",
+  "lei_planilha": "707/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 59,
+  "nome": "Rua André Amaro Zunino",
+  "bairro": "Centro",
+  "lei_planilha": "1692/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 113,
+  "nome": "Rua Angélica Albano",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1923/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 24,
+   "numero": "1923",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/158503",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Angélica Albano"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 396,
+  "nome": "Rua Anis",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 278,
+  "nome": "Rua Antonia Cassiana Batista",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1415/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 89,
+  "nome": "Rua Antonio Miliano Rebelo",
+  "bairro": "Vila Nova",
+  "lei_planilha": "987/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 370,
+  "nome": "Rua Antonio Rocha",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "985/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 367,
+  "nome": "Rua Antonio Zeferio Stein",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1079/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 114,
+  "nome": "Rua Antônio Adronico Pereira",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1119/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 270,
+  "nome": "Rua Antônio Francisco Gomes",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1213/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 54,
+  "nome": "Rua Antônio Hilário Rebelo",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 79,
+  "nome": "Rua Antônio José D`Aquino",
+  "bairro": "Araçá",
+  "lei_planilha": "660/1992",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 309,
+  "nome": "Rua Antônio Lucas de Brito",
+  "bairro": null,
+  "lei_planilha": "982/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 7,
+  "nome": "Rua Antônio Stadler",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 171,
+  "nome": "Rua Antônio Walendowsky",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "682/1992",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 92,
+  "nome": "Rua Araci Eulana Cota",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1065/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 320,
+  "nome": "Rua Argemiro",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1876/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 16,
+   "numero": "1876",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/93662",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Argemiro"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 233,
+  "nome": "Rua Aristides Raul Guerreiro",
+  "bairro": null,
+  "lei_planilha": "1732/2009",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 2,
+   "numero": "1732",
+   "ano": 2009,
+   "ementa": "Dá Denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/17115",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Aristides Raul Guerreiro"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 175,
+  "nome": "Rua Aristino Gercino da Silva",
+  "bairro": null,
+  "lei_planilha": "1271/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 329,
+  "nome": "Rua Arlindo Mangolt",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1550/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 218,
+  "nome": "Rua Armando Luiz Kormann",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1110/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 301,
+  "nome": "Rua Arnoldo Tomé dos Santos",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1049/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 368,
+  "nome": "Rua Artelina Vasoler",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1082/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 293,
+  "nome": "Rua Artur Campos",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1052/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 173,
+  "nome": "Rua Artur Guerreiro",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1075/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 407,
+  "nome": "Rua Augustino Gercino da Silva",
+  "bairro": null,
+  "lei_planilha": "3621/2025",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 173,
+   "numero": "3621",
+   "ano": 2025,
+   "ementa": "DÁ DENOMINAÇÃO À RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/7585117",
+   "pdf_origem": "PDF original assinado (DOM/SC)"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Augustinho Gercino da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 85,
+  "nome": "Rua Barbara Maria de Aquino",
+  "bairro": null,
+  "lei_planilha": "1203/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 364,
+  "nome": "Rua Beija Flor",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1101/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 143,
+  "nome": "Rua Benedito Guerreiro",
+  "bairro": "Vila Nova",
+  "lei_planilha": "733/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 439,
+  "nome": "Rua Bento João Silvino",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 296,
+  "nome": "Rua Bernardino Matias Batista",
+  "bairro": null,
+  "lei_planilha": "1877/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 17,
+   "numero": "1877",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/93663",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Bernardino Matias Batista"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 352,
+  "nome": "Rua Berthoudo Baron",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1004/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 187,
+  "nome": "Rua Blumenau",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 440,
+  "nome": "Rua Bom Jardim",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "2606/2018",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 103,
+   "numero": "2606",
+   "ano": 2018,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1549964",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Bom Jardim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 366,
+  "nome": "Rua Brasil",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2396/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 72,
+   "numero": "2396",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1003668",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Brasil"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 388,
+  "nome": "Rua Bromélia",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 97,
+  "nome": "Rua Bruno Cezar Melchioretto",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2950/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 134,
+   "numero": "2950",
+   "ano": 2020,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2793578",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Bruno Cezar Melchioretto"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 169,
+  "nome": "Rua Brusque",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 78,
+  "nome": "Rua Caminho da Bica",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 398,
+  "nome": "Rua Camélia",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 234,
+  "nome": "Rua Canarinho",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1159/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 35,
+  "nome": "Rua Candido Samagaia",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 225,
+  "nome": "Rua Canoinhas",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "822/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 16,
+  "nome": "Rua Capitão Gualberto Leal Nunes",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 248,
+  "nome": "Rua Capitão Ivo Manoel da Silva",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1136/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 11,
+  "nome": "Rua Carlos Antônio da Silva Filho",
+  "bairro": "Centro",
+  "lei_planilha": "1064/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 362,
+  "nome": "Rua Carlos Gomes",
+  "bairro": null,
+  "lei_planilha": "1161/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 357,
+  "nome": "Rua Carolina Ramos",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1762/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 275,
+  "nome": "Rua Cidade de Irati",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1155/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 260,
+  "nome": "Rua Claus Roger Wachholz",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "894/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 395,
+  "nome": "Rua Cosmos",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 374,
+  "nome": "Rua César Werner Drasche",
+  "bairro": null,
+  "lei_planilha": "2602/2018",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 101,
+   "numero": "2602",
+   "ano": 2018,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1549953",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua César Werner Drasche"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 21,
+  "nome": "Rua Da Carioca",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 88,
+  "nome": "Rua Das Vieiras",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 355,
+  "nome": "Rua David Cota",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1761/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 96,
+  "nome": "Rua Diamantina Medeiros",
+  "bairro": null,
+  "lei_planilha": "2014/2012",
+  "situacao": "divergente",
+  "lei": {
+   "id": 38,
+   "numero": "2014",
+   "ano": 2012,
+   "ementa": "Dá denominação às Ruas",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/289364",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 0.5,
+  "nomes_na_lei": [
+   "Rua Milton José Serpa",
+   "Rua Neuza Gpnçalves Mendes",
+   "Rua Maria Benta da Silva Cabral",
+   "Rua Diamantina Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 344,
+  "nome": "Rua Dionísio Faria",
+  "bairro": null,
+  "lei_planilha": "2408/2016",
+  "situacao": "divergente",
+  "lei": {
+   "id": 77,
+   "numero": "2408",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1035837",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 0,
+  "nomes_na_lei": [
+   "Rua Elano Aparecido Deecilio"
+  ],
+  "sugestoes": [
+   "2988/2021 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 165,
+  "nome": "Rua Domingos Jaques",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 74,
+  "nome": "Rua Domingos João dos Santos",
+  "bairro": "Araçá",
+  "lei_planilha": "972/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 205,
+  "nome": "Rua Dona Augusta",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 40,
+  "nome": "Rua Dona Della",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 203,
+  "nome": "Rua Dona Jovina",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 201,
+  "nome": "Rua Dona Paulina",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 133,
+  "nome": "Rua Dos Samagaia",
+  "bairro": "Vila Nova",
+  "lei_planilha": "734/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 15,
+  "nome": "Rua Dr. Orlando Pereira",
+  "bairro": "Centro",
+  "lei_planilha": "1390/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 318,
+  "nome": "Rua Eduardo Alves",
+  "bairro": null,
+  "lei_planilha": "2346/2015",
+  "situacao": "citada_sem_denominar",
+  "lei": {
+   "id": 68,
+   "numero": "2346",
+   "ano": 2015,
+   "ementa": "DENOMINA A RUA QUE ESPECIFICA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/887436",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Eduardo Alves Miranda"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 405,
+  "nome": "Rua Egon Drews",
+  "bairro": null,
+  "lei_planilha": "3615/2025",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 172,
+   "numero": "3615",
+   "ano": 2025,
+   "ementa": "DÁ DENOMINAÇÃO À RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/7544459",
+   "pdf_origem": "PDF original assinado (DOM/SC)"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Egon Drews"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 194,
+  "nome": "Rua Egon Erggim Koehler",
+  "bairro": null,
+  "lei_planilha": "1017/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 258,
+  "nome": "Rua Egídio Cuculo",
+  "bairro": null,
+  "lei_planilha": "814/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 188,
+  "nome": "Rua Elemar Augusto Renck",
+  "bairro": null,
+  "lei_planilha": "1934/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 26,
+   "numero": "1934",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/159097",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Elemar Augusto Renck"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 236,
+  "nome": "Rua Emilio Georg",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1512/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 68,
+  "nome": "Rua Enfermeira Laura Back Gomes",
+  "bairro": null,
+  "lei_planilha": "3420/2024",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 167,
+   "numero": "3420",
+   "ano": 2024,
+   "ementa": "DÁ DENOMINAÇÃO A RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5773315",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Enfermeira Laura Back Gomes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 52,
+  "nome": "Rua Engenheiro Sergio Serpckylow",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 77,
+  "nome": "Rua Enseada do Sambaqui",
+  "bairro": null,
+  "lei_planilha": "837/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 3,
+  "nome": "Rua Eredes Serpa",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 179,
+  "nome": "Rua Ernesta Becker",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "3052/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 149,
+   "numero": "3052",
+   "ano": 2021,
+   "ementa": "ALTERA A LEI ORDINÁRIA Nº 1244/2002, QUE DÁ DENOMINAÇÃO À RUA ERNESTA BECKER",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/3333498",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Ernesta Becker"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 220,
+  "nome": "Rua Ernesto Cervi",
+  "bairro": null,
+  "lei_planilha": "1109/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 67,
+  "nome": "Rua Ernesto Stodieck Junior",
+  "bairro": "Centro",
+  "lei_planilha": "1130/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 290,
+  "nome": "Rua Estrela Dalva",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1191/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 280,
+  "nome": "Rua Expedicionário José Xavier",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1153/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 217,
+  "nome": "Rua Feliciana Maria Airoso Etur",
+  "bairro": null,
+  "lei_planilha": "1402/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 287,
+  "nome": "Rua Felicidade",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1345/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 341,
+  "nome": "Rua Felipe Sestrem",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "866/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 83,
+  "nome": "Rua Flavia Verônica Martellini",
+  "bairro": null,
+  "lei_planilha": "906/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 219,
+  "nome": "Rua Francis A. da Silva",
+  "bairro": null,
+  "lei_planilha": "885/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 259,
+  "nome": "Rua Francisca Aquilanti Passareli",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "852/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 177,
+  "nome": "Rua Francisca Figueiró Moraes",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "777/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 304,
+  "nome": "Rua Francisco Aguiar",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "854/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 246,
+  "nome": "Rua Francisco Nieblas Martin",
+  "bairro": null,
+  "lei_planilha": "815/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 27,
+  "nome": "Rua Francisco Pedro Pinheiro",
+  "bairro": "Centro",
+  "lei_planilha": "1371/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 31,
+  "nome": "Rua Francisco Peixoto",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 91,
+  "nome": "Rua Francisco Severiano dos Santos",
+  "bairro": "Vila Nova",
+  "lei_planilha": "809/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 313,
+  "nome": "Rua Francisco Stein",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1765/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 311,
+  "nome": "Rua Frei Bruno",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1553/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 186,
+  "nome": "Rua Frei Humberto Well",
+  "bairro": null,
+  "lei_planilha": "893/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 244,
+  "nome": "Rua Félix Walendowski",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "467/1986",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 33,
+  "nome": "Rua Gaspar Laus Neto",
+  "bairro": "Centro",
+  "lei_planilha": "875/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 212,
+  "nome": "Rua Gaudêncio Campos",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "917/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 184,
+  "nome": "Rua Gentil Coelho",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "621/1991",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 142,
+  "nome": "Rua Gentil Joaquim Mendes Filho",
+  "bairro": null,
+  "lei_planilha": "1863/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 14,
+   "numero": "1863",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/89962",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Gentil Joaquim Mendes Filho"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 359,
+  "nome": "Rua Geraldo Francisco Ferreira",
+  "bairro": null,
+  "lei_planilha": "1089/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 306,
+  "nome": "Rua Geraldo Marques Branquinho",
+  "bairro": null,
+  "lei_planilha": "1185/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 383,
+  "nome": "Rua Girassol",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 48,
+  "nome": "Rua Gralha Azul",
+  "bairro": "Centro",
+  "lei_planilha": "883/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 365,
+  "nome": "Rua Guido Lara",
+  "bairro": null,
+  "lei_planilha": "2397/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 73,
+   "numero": "2397",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1003678",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Guido Lara"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 222,
+  "nome": "Rua Guilherme Mariane",
+  "bairro": null,
+  "lei_planilha": "1280/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 95,
+  "nome": "Rua Guilhermina Gonçalves",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1080/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 414,
+  "nome": "Rua Guilhermina Maria da Silva",
+  "bairro": null,
+  "lei_planilha": "1892/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 20,
+   "numero": "1892",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/118774",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Guilhermina Maria da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 305,
+  "nome": "Rua Helena Barlera",
+  "bairro": null,
+  "lei_planilha": "1184/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 229,
+  "nome": "Rua Helena Regina Galoa",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1129/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 310,
+  "nome": "Rua Hercílio de Souza",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "973/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 2,
+  "nome": "Rua Hermogenes da Silva",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 391,
+  "nome": "Rua Hibisco",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 204,
+  "nome": "Rua Hidelbrando Roke Novais",
+  "bairro": null,
+  "lei_planilha": "1134/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 385,
+  "nome": "Rua Hortência",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 295,
+  "nome": "Rua Iara de Araujo Miranda",
+  "bairro": null,
+  "lei_planilha": "1325/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 166,
+  "nome": "Rua Ibirama",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "863/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 164,
+  "nome": "Rua Ida Ceni Lorenzi",
+  "bairro": null,
+  "lei_planilha": "756/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 129,
+  "nome": "Rua Ilda Clarinda Machado",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1281/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 390,
+  "nome": "Rua Ipê",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 255,
+  "nome": "Rua Irany Cervi Moritz",
+  "bairro": null,
+  "lei_planilha": "916/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 151,
+  "nome": "Rua Iricio Inácio da Silva",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1144/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 207,
+  "nome": "Rua Irine Mayer",
+  "bairro": null,
+  "lei_planilha": "1328/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 25,
+  "nome": "Rua Irineu José Moreira",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 199,
+  "nome": "Rua Itapema",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1258/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 380,
+  "nome": "Rua Ivan Pacheco",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1543/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 120,
+  "nome": "Rua Izabel Rodrigues",
+  "bairro": null,
+  "lei_planilha": "1160/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 153,
+  "nome": "Rua Izidoro Bernadinho Batista",
+  "bairro": null,
+  "lei_planilha": "884/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 5,
+  "nome": "Rua Jacob Pereira Cruz",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 400,
+  "nome": "Rua Jasmim",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 75,
+  "nome": "Rua Joaquim Domingos Inácio",
+  "bairro": "Araçá",
+  "lei_planilha": "872/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 189,
+  "nome": "Rua Joaçaba",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 119,
+  "nome": "Rua Joel Gonçalves",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1306/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 160,
+  "nome": "Rua Jorge Marcos da Silva",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1141/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 376,
+  "nome": "Rua Jorge Riboli Rodrigues",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1996/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 36,
+   "numero": "1996",
+   "ano": 2012,
+   "ementa": "Dá Denominação á Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/243557",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Jorge Riboli Rodrigues"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 162,
+  "nome": "Rua José Adão Berns",
+  "bairro": null,
+  "lei_planilha": "1467/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 206,
+  "nome": "Rua José Alexandre Rocha",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 23,
+  "nome": "Rua José Guerreiro Filho",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 30,
+  "nome": "Rua José Joaquim Amâncio",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 291,
+  "nome": "Rua José Jovino da Silveira",
+  "bairro": null,
+  "lei_planilha": "1982/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 33,
+   "numero": "1982",
+   "ano": 2012,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/219812",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão José Jovino Silveira"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 437,
+  "nome": "Rua José João da Silva",
+  "bairro": null,
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 315,
+  "nome": "Rua José Lima dos Santos",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2013/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 37,
+   "numero": "2013",
+   "ano": 2012,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/279898",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua José Lima dos Santos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 127,
+  "nome": "Rua José Ludovico Stein",
+  "bairro": null,
+  "lei_planilha": "2057/2013",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 43,
+   "numero": "2057",
+   "ano": 2013,
+   "ementa": "DÁ DENOMINAÇÃO A SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/368204",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão José Ludovico Stein"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 436,
+  "nome": "Rua José Manoel Ferreira",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 29,
+  "nome": "Rua José Manoel Serpa",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 342,
+  "nome": "Rua José Miguel Pedro",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1474/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 182,
+  "nome": "Rua José Petermann",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1099/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 24,
+  "nome": "Rua José Ponciano da Silva",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 51,
+  "nome": "Rua José Rebelo",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 333,
+  "nome": "Rua José Roberto Otto",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1215/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 37,
+  "nome": "Rua José Sancho",
+  "bairro": "Centro",
+  "lei_planilha": "897/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 107,
+  "nome": "Rua João Ailton Amâncio",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1154/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 445,
+  "nome": "Rua João Alves",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 441,
+  "nome": "Rua João Ambrósio",
+  "bairro": null,
+  "lei_planilha": "1562/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 49,
+  "nome": "Rua João Benedito Guerreiro",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 340,
+  "nome": "Rua João Camilo",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1453/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 324,
+  "nome": "Rua João Carlos",
+  "bairro": null,
+  "lei_planilha": "2789/2019",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 112,
+   "numero": "2789",
+   "ano": 2019,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2072262",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua João Carlos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 211,
+  "nome": "Rua João Carlos Abrahan",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 273,
+  "nome": "Rua João Eugênio Barreto",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1236/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 163,
+  "nome": "Rua João Jordelino da Silva",
+  "bairro": null,
+  "lei_planilha": "1719/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 240,
+  "nome": "Rua João Leicinio",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "867/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 26,
+  "nome": "Rua João Manoel Serpa",
+  "bairro": "Centro",
+  "lei_planilha": "1452/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 420,
+  "nome": "Rua João Regis Neto",
+  "bairro": "Santa Luzia",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 371,
+  "nome": "Rua João Roslindo",
+  "bairro": null,
+  "lei_planilha": "2237/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 57,
+   "numero": "2237",
+   "ano": 2014,
+   "ementa": "DA DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/619632",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão João Roslindo"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 265,
+  "nome": "Rua João Soares",
+  "bairro": null,
+  "lei_planilha": "1284/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 447,
+  "nome": "Rua João Tomaz Ambrosio",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1852/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 11,
+   "numero": "1852",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/83942",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua João Tomaz Ambrózio"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 226,
+  "nome": "Rua João Vanderlino Guerreiro",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "748/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 363,
+  "nome": "Rua João de Barro",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1100/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 408,
+  "nome": "Rua Juarez Pereira",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1107/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 193,
+  "nome": "Rua Lages",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 428,
+  "nome": "Rua Laudelino Antônio da Silva",
+  "bairro": null,
+  "lei_planilha": "1704/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 443,
+  "nome": "Rua Laurentina Garcia",
+  "bairro": null,
+  "lei_planilha": "2706/2018",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 106,
+   "numero": "2706",
+   "ano": 2018,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1834021",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Laurentina Garcia"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 56,
+  "nome": "Rua Lauro Manoel Mendonça",
+  "bairro": "Centro",
+  "lei_planilha": "951/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 356,
+  "nome": "Rua Lauro Santana",
+  "bairro": null,
+  "lei_planilha": "3207/2022",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 187,
+   "numero": "3207",
+   "ano": 2022,
+   "ementa": "DÁ DENOMINAÇÃO À RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://www.legislador.com.br/LegisladorWEB.ASP?WCI=LeiTexto&ID=337&inEspecieLei=1&nrLei=3207&aaLei=2022",
+   "pdf_origem": "Documento oficial (assinatura digital) - Câmara de Vereadores"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Lauro Santana"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 399,
+  "nome": "Rua Lavanda",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 197,
+  "nome": "Rua Leda Regina Bertemes Serpa",
+  "bairro": null,
+  "lei_planilha": "1067/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 183,
+  "nome": "Rua Leonel Rodolfo Drews",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1851/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 10,
+   "numero": "1851",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/83941",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Leonel Rodolfo Drews"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 351,
+  "nome": "Rua Leonor Baron",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "877/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 14,
+  "nome": "Rua Leopoldo José Guerreiro",
+  "bairro": "Centro",
+  "lei_planilha": "1093/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 192,
+  "nome": "Rua Leão Beli",
+  "bairro": null,
+  "lei_planilha": "1217/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 121,
+  "nome": "Rua Liberato Plácido dos Santos",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1172/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 449,
+  "nome": "Rua Lino Martins",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 90,
+  "nome": "Rua Lucio Joaquim Mendes",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1767/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 123,
+  "nome": "Rua Lucio José Airozo",
+  "bairro": "Vila Nova",
+  "lei_planilha": "547/1989",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 132,
+  "nome": "Rua Ludovico Stein",
+  "bairro": null,
+  "lei_planilha": "1132/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 178,
+  "nome": "Rua Ludovino Melo",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 128,
+  "nome": "Rua Luiz Alberto Pereira",
+  "bairro": null,
+  "lei_planilha": "821/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 41,
+  "nome": "Rua Luiz Batista",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 452,
+  "nome": "Rua Luiz Carlos Mafra",
+  "bairro": null,
+  "lei_planilha": "2954/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 135,
+   "numero": "2954",
+   "ano": 2021,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2878151",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Luiz Carlos Mafra"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 22,
+  "nome": "Rua Luiz Carlos da Silva",
+  "bairro": null,
+  "lei_planilha": "444/1985",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 450,
+  "nome": "Rua Luiz José Mafra",
+  "bairro": null,
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 116,
+  "nome": "Rua Luiz Scaburi",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1123/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 174,
+  "nome": "Rua Luiz Walendowsky",
+  "bairro": null,
+  "lei_planilha": "681/1992",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 392,
+  "nome": "Rua Lírio",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 339,
+  "nome": "Rua Madalena de Souza",
+  "bairro": null,
+  "lei_planilha": "2402/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 75,
+   "numero": "2402",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1003686",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Madalena de Souza"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 387,
+  "nome": "Rua Magnólia",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 438,
+  "nome": "Rua Manoel Amâncio",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1735/2009",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 3,
+   "numero": "1735",
+   "ano": 2009,
+   "ementa": "Dá Denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/17517",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Manoel Amâncio"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 202,
+  "nome": "Rua Manoel Bernardino Gomes",
+  "bairro": null,
+  "lei_planilha": "950/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 1,
+  "nome": "Rua Manoel Felipe da Silva",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 32,
+  "nome": "Rua Manoel Felipe da Silva Neto",
+  "bairro": "Centro",
+  "lei_planilha": "1438/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 426,
+  "nome": "Rua Manoel Irineu da Silva",
+  "bairro": "Santa Luzia",
+  "lei_planilha": "1188/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 117,
+  "nome": "Rua Manoel Machado",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1018/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 103,
+  "nome": "Rua Manoel Nunes",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1083/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 198,
+  "nome": "Rua Manoel Sebastião Gonçalves",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1308/2004",
+  "situacao": "sem_texto",
+  "lei": {
+   "id": 197,
+   "numero": "1308",
+   "ano": 2004,
+   "ementa": "Dá denominação à Rua (versão compilada)",
+   "tem_pdf": false,
+   "link": "https://leismunicipais.com.br/a/sc/p/porto-belo/lei-ordinaria/2004/131/1308/lei-ordinaria-n-1308-2004-da-denominacao-a-rua-2012-10-15-versao-compilada",
+   "pdf_origem": null
+  },
+  "presenca": null,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 289,
+  "nome": "Rua Manoel Sergio Pereira",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1576/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 131,
+  "nome": "Rua Manoel Sergio de Espíndola",
+  "bairro": null,
+  "lei_planilha": "1164/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 277,
+  "nome": "Rua Manoel de Oliveira",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1968/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 32,
+   "numero": "1968",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/182720",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Manoel de Oliveira"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 330,
+  "nome": "Rua Marcelina Torres",
+  "bairro": null,
+  "lei_planilha": "1506/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 453,
+  "nome": "Rua Marcelino Caetano",
+  "bairro": "Valongo",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 84,
+  "nome": "Rua Marcolina Maria dos Santos",
+  "bairro": null,
+  "lei_planilha": "1192/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 378,
+  "nome": "Rua Marcolino Teodoro Dias",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1439/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 276,
+  "nome": "Rua Marcos André Girard",
+  "bairro": null,
+  "lei_planilha": "1891/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 19,
+   "numero": "1891",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/118771",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Marcos André Girard"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 279,
+  "nome": "Rua Marcos M. Mazzola",
+  "bairro": null,
+  "lei_planilha": "1624/2008",
+  "situacao": "sem_texto",
+  "lei": {
+   "id": 198,
+   "numero": "1624",
+   "ano": 2008,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": false,
+   "link": "https://leismunicipais.com.br/a1/sc/p/porto-belo/lei-ordinaria/2008/163/1624/lei-ordinaria-n-1624-2008-da-denominacao-a-rua",
+   "pdf_origem": null
+  },
+  "presenca": null,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 393,
+  "nome": "Rua Margarida",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 101,
+  "nome": "Rua Maria Benta Silva Cabral",
+  "bairro": null,
+  "lei_planilha": "2014/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 38,
+   "numero": "2014",
+   "ano": 2012,
+   "ementa": "Dá denominação às Ruas",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/289364",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Milton José Serpa",
+   "Rua Neuza Gpnçalves Mendes",
+   "Rua Maria Benta da Silva Cabral",
+   "Rua Diamantina Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 87,
+  "nome": "Rua Maria Cardoso",
+  "bairro": null,
+  "lei_planilha": "1108/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 353,
+  "nome": "Rua Maria Clara de Jesus",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1764/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 448,
+  "nome": "Rua Maria Felomena Berns Agostinho",
+  "bairro": null,
+  "lei_planilha": "3236/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 191,
+   "numero": "3236",
+   "ano": 2023,
+   "ementa": "DÁ DENOMINAÇÃO Á RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://www.legislador.com.br/LegisladorWEB.ASP?WCI=LeiTexto&ID=337&inEspecieLei=1&nrLei=3236&aaLei=2023",
+   "pdf_origem": "Documento oficial (assinatura digital) - Câmara de Vereadores"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Maria Felomena Berns Agostinho"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 135,
+  "nome": "Rua Maria Ferreti Scaburi",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2435/2016",
+  "situacao": "divergente",
+  "lei": {
+   "id": 84,
+   "numero": "2435",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1072922",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 0,
+  "nomes_na_lei": [
+   "Rua Élio Giacomelli"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 375,
+  "nome": "Rua Maria Julia dos Santos Mafra",
+  "bairro": null,
+  "lei_planilha": "2701/2018",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 105,
+   "numero": "2701",
+   "ano": 2018,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1822629",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Maria Julia dos Santos Mafra"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 112,
+  "nome": "Rua Maria Luzia Nunes",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1169/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 136,
+  "nome": "Rua Maria Ramos Guerreiro",
+  "bairro": "Vila Nova",
+  "lei_planilha": "560/1989",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 297,
+  "nome": "Rua Maria de Lourdes Formento Fischer",
+  "bairro": null,
+  "lei_planilha": "2060/2013",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 45,
+   "numero": "2060",
+   "ano": 2013,
+   "ementa": "DÁ DENOMINAÇÃO A RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/374135",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Maria de Lurdes Formento Fischer"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 180,
+  "nome": "Rua Marli Maria da Silva",
+  "bairro": null,
+  "lei_planilha": "1864/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 15,
+   "numero": "1864",
+   "ano": 2010,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/89963",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Marli Maria da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 285,
+  "nome": "Rua Marçal Pereira do Nascimento",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1345/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 228,
+  "nome": "Rua Matilde Bolomini Simon",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1171/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 327,
+  "nome": "Rua Mauro João Jaques",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 9,
+  "nome": "Rua Mauro Moreira da Silva",
+  "bairro": "Centro",
+  "lei_planilha": "1426/2006",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 148,
+  "nome": "Rua Maurílio Manoel da Silva",
+  "bairro": null,
+  "lei_planilha": "1124/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 235,
+  "nome": "Rua Medianeira",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1220/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 200,
+  "nome": "Rua Meinrado Ristow",
+  "bairro": null,
+  "lei_planilha": "1070/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 299,
+  "nome": "Rua Melanie Glausch",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1113/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 195,
+  "nome": "Rua Mercina Cota de Camargo",
+  "bairro": null,
+  "lei_planilha": "1063/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 122,
+  "nome": "Rua Miguel Anastácio do Nascimento",
+  "bairro": null,
+  "lei_planilha": "1742/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 231,
+  "nome": "Rua Miguel Antonio Etur",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "888/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 126,
+  "nome": "Rua Miguel Ferreira de Almeida",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1068/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 99,
+  "nome": "Rua Milton José Serpa",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2014/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 38,
+   "numero": "2014",
+   "ano": 2012,
+   "ementa": "Dá denominação às Ruas",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/289364",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Milton José Serpa",
+   "Rua Neuza Gpnçalves Mendes",
+   "Rua Maria Benta da Silva Cabral",
+   "Rua Diamantina Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 100,
+  "nome": "Rua Milton José Serpa Filho",
+  "bairro": null,
+  "lei_planilha": "797/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 149,
+  "nome": "Rua Minervina Maria Conceição",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1143/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 331,
+  "nome": "Rua Moacir João Pedro",
+  "bairro": null,
+  "lei_planilha": "1731/2009",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 1,
+   "numero": "1731",
+   "ano": 2009,
+   "ementa": "Dá Denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/17114",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Moacir João Pedro"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 319,
+  "nome": "Rua Morada do Sol",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2772/2019",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 111,
+   "numero": "2772",
+   "ano": 2019,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2029896",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Morada do Sol"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 8,
+  "nome": "Rua Morro do Moreira",
+  "bairro": null,
+  "lei_planilha": "1924/2011",
+  "situacao": "divergente",
+  "lei": {
+   "id": 25,
+   "numero": "1924",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/158505",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 0.5,
+  "nomes_na_lei": [
+   "Rua Morro dos Anjos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 66,
+  "nome": "Rua Morro do Sol",
+  "bairro": "Centro",
+  "lei_planilha": "645/1991",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 104,
+  "nome": "Rua Mário Manoel da Silva",
+  "bairro": null,
+  "lei_planilha": "2045/2013",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 41,
+   "numero": "2045",
+   "ano": 2013,
+   "ementa": "DÁ DENOMINAÇÃO A RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/349731",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Mario Manoel da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 335,
+  "nome": "Rua Mário Padilha",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1414/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 241,
+  "nome": "Rua Mário Walendowski",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "948/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 50,
+  "nome": "Rua Nelci Maria Machado de Souza",
+  "bairro": "Centro",
+  "lei_planilha": "1499/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 58,
+  "nome": "Rua Nena Trevizan",
+  "bairro": "Centro",
+  "lei_planilha": "750/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 251,
+  "nome": "Rua Neusa Silva Migliorini",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1000/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 209,
+  "nome": "Rua Neusa Terezinha Abrahan Becker",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1259/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 102,
+  "nome": "Rua Neuza Gonçalves Mendes",
+  "bairro": null,
+  "lei_planilha": "2014/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 38,
+   "numero": "2014",
+   "ano": 2012,
+   "ementa": "Dá denominação às Ruas",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/289364",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Milton José Serpa",
+   "Rua Neuza Gpnçalves Mendes",
+   "Rua Maria Benta da Silva Cabral",
+   "Rua Diamantina Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 223,
+  "nome": "Rua Nicolau Maggi",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "817/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 412,
+  "nome": "Rua Nilo Cesar Estevão de Souza",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1283/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 145,
+  "nome": "Rua Nilta Josefa de Souza Silva",
+  "bairro": null,
+  "lei_planilha": "1044/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "2981/2021 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 243,
+  "nome": "Rua Nilvio Lino da Silva",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1779/2009",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 4,
+   "numero": "1779",
+   "ano": 2009,
+   "ementa": "Dá Denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/27999",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Nilvio Lino da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 321,
+  "nome": "Rua Olinda Peixoto",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1027/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 284,
+  "nome": "Rua Olmiro Santiago de Azevedo",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1341/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 384,
+  "nome": "Rua Orquídea",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 346,
+  "nome": "Rua Osvaldo Claudino Ramos",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1307/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 347,
+  "nome": "Rua Osvaldo Francisco Stein",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1680/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 147,
+  "nome": "Rua Osvaldo Francisco dos Santos",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1313/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 338,
+  "nome": "Rua Otavio Quinholi",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1660/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 167,
+  "nome": "Rua Para",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 118,
+  "nome": "Rua Paraná",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1158/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 181,
+  "nome": "Rua Paulo Felício Matheus",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1098/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 358,
+  "nome": "Rua Paulo Scottini",
+  "bairro": null,
+  "lei_planilha": "2409/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 78,
+   "numero": "2409",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1035840",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Paulo Scottini"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 39,
+  "nome": "Rua Pedro Benedito de Paula",
+  "bairro": "Centro",
+  "lei_planilha": "1237/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 190,
+  "nome": "Rua Pedro Claudino Ramos",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1096/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 215,
+  "nome": "Rua Pedro Estevão Bertemes",
+  "bairro": null,
+  "lei_planilha": "1233/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 139,
+  "nome": "Rua Pedro Guerreiro",
+  "bairro": null,
+  "lei_planilha": "732/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 69,
+  "nome": "Rua Pedro Jacinto Dias",
+  "bairro": null,
+  "lei_planilha": "610/1990",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 354,
+  "nome": "Rua Pedro Paulo dos Santos",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1690/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 157,
+  "nome": "Rua Pedro Reig",
+  "bairro": "Vila Nova",
+  "lei_planilha": "739/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 415,
+  "nome": "Rua Pedro Romão",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1087/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 256,
+  "nome": "Rua Pelotas",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "953/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 242,
+  "nome": "Rua Pier Luigi Como",
+  "bairro": null,
+  "lei_planilha": "2567/2017",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 98,
+   "numero": "2567",
+   "ano": 2017,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1425587",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Pier Luigi Como"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 286,
+  "nome": "Rua Plácida de Souza Fonseca",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1607/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 261,
+  "nome": "Rua Pompilio Barbosa da Silva",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "915/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "3765/2026 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 55,
+  "nome": "Rua Professora Guilhermina Moreira da Silva",
+  "bairro": null,
+  "lei_planilha": "1695/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 61,
+  "nome": "Rua Professora Maria do Espírito Santo Bayer",
+  "bairro": "Centro",
+  "lei_planilha": "1693/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 323,
+  "nome": "Rua Raynero Osvaldo Krieger",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1246/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 80,
+  "nome": "Rua Recando dos Açores",
+  "bairro": null,
+  "lei_planilha": "1661/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 328,
+  "nome": "Rua Rio Grandense",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1156/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 191,
+  "nome": "Rua Rio do Sul",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 159,
+  "nome": "Rua Rita de Cassia Feliciano Angioletti",
+  "bairro": null,
+  "lei_planilha": "2164/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 50,
+   "numero": "2164",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/523400",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Rita de Cassia Feliciano Angioletti"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 76,
+  "nome": "Rua Roberto Barroso",
+  "bairro": null,
+  "lei_planilha": "1204/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 237,
+  "nome": "Rua Rodolfo Patricinio Gonçalves",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1201/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 373,
+  "nome": "Rua Romeu da Silva",
+  "bairro": null,
+  "lei_planilha": "2938/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 132,
+   "numero": "2938",
+   "ano": 2020,
+   "ementa": "Dá denominação à Rua e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2751422",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Romeu da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 43,
+  "nome": "Rua Romualdo Luiz da Silva",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 298,
+  "nome": "Rua Ronaldo Mateus",
+  "bairro": null,
+  "lei_planilha": "1703/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 334,
+  "nome": "Rua Rosmar Godoi",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2039/2013",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 40,
+   "numero": "2039",
+   "ano": 2013,
+   "ementa": "DÁ DENOMINAÇÃO A RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/344117",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Osmar Godói"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 216,
+  "nome": "Rua Rubens Alves",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 332,
+  "nome": "Rua Rudy Arnaldo Hintz",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1224/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 316,
+  "nome": "Rua Rusalen",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2393/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 71,
+   "numero": "2393",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1003663",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Rusalen"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 46,
+  "nome": "Rua Sabiá",
+  "bairro": "Centro",
+  "lei_planilha": "881/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 268,
+  "nome": "Rua Salustiano de Novaes",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1277/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 274,
+  "nome": "Rua Santa Paulina",
+  "bairro": null,
+  "lei_planilha": "1247/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 348,
+  "nome": "Rua Santa Terezinha",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "841/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 272,
+  "nome": "Rua Santo Antonio",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1047/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 430,
+  "nome": "Rua Santos Dumont",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "2021/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 39,
+   "numero": "2021",
+   "ano": 2012,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/290539",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Santos Dumont"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 432,
+  "nome": "Rua Saturnino Antonio Gaspar",
+  "bairro": "Sertão de Santa Luzia",
+  "lei_planilha": "1276/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 350,
+  "nome": "Rua Saul Lauro de Souza",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1235/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 249,
+  "nome": "Rua Sebastian Fischer",
+  "bairro": null,
+  "lei_planilha": "1170/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 292,
+  "nome": "Rua Sebastião Felício de Melo",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1809/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 5,
+   "numero": "1809",
+   "ano": 2010,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/53023",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Sebastião Felício de Melo"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 294,
+  "nome": "Rua Sebastião Geremias das Silva",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1681/2009",
+  "situacao": "sem_texto",
+  "lei": {
+   "id": 200,
+   "numero": "1681",
+   "ano": 2009,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": false,
+   "link": "https://leismunicipais.com.br/a/sc/p/porto-belo/lei-ordinaria/2009/169/1681/lei-ordinaria-n-1681-2009-da-denominacao-a-rua",
+   "pdf_origem": null
+  },
+  "presenca": null,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 115,
+  "nome": "Rua Sebastião Gonçalves Filho",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1116/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 232,
+  "nome": "Rua Sebastião Machado",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "749/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 419,
+  "nome": "Rua Sebastião Manoel Coelho",
+  "bairro": "Santa Luzia",
+  "lei_planilha": "629/1991",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 98,
+  "nome": "Rua Sebastião Manuel Jaques",
+  "bairro": "Vila Nova",
+  "lei_planilha": "735/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 42,
+  "nome": "Rua Serafim Raulino",
+  "bairro": "Centro",
+  "lei_planilha": "1763/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 57,
+  "nome": "Rua São Bernardo",
+  "bairro": "Centro",
+  "lei_planilha": "1274/2003",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 349,
+  "nome": "Rua São Francisco de Assis",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "842/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 343,
+  "nome": "Rua São José",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "910/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 53,
+  "nome": "Rua São Luiz",
+  "bairro": "Centro",
+  "lei_planilha": "671/1992",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 245,
+  "nome": "Rua São Miguel",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "853/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 322,
+  "nome": "Rua São Paulo",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1243/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 303,
+  "nome": "Rua São Pedro",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "959/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 47,
+  "nome": "Rua Tangará",
+  "bairro": "Centro",
+  "lei_planilha": "882/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 6,
+  "nome": "Rua Teodoro Rebelo",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 93,
+  "nome": "Rua Terezinha Guerreiro Gonçalves",
+  "bairro": null,
+  "lei_planilha": "1117/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 403,
+  "nome": "Rua Theodoro Neske",
+  "bairro": null,
+  "lei_planilha": "1893/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 21,
+   "numero": "1893",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/118776",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Theodoro Neske"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 161,
+  "nome": "Rua Thomaz Aquino da Cunha",
+  "bairro": null,
+  "lei_planilha": "698/1992",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 308,
+  "nome": "Rua Tio Hugo",
+  "bairro": null,
+  "lei_planilha": "1665/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 144,
+  "nome": "Rua Tomaz Camilo",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1608/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 227,
+  "nome": "Rua Três Barras",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1001/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 397,
+  "nome": "Rua Tulipa",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 210,
+  "nome": "Rua Ulda Guerreiro",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1126/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 455,
+  "nome": "Rua Valdemar Marinho Caetano",
+  "bairro": null,
+  "lei_planilha": "1984/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 35,
+   "numero": "1984",
+   "ano": 2012,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/219816",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Valdemar Marinho Caetano"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 444,
+  "nome": "Rua Valdir Garcia",
+  "bairro": null,
+  "lei_planilha": "3747/2026",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 178,
+   "numero": "3747",
+   "ano": 2026,
+   "ementa": "DÁ DENOMINAÇÃO À RUA E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/8377674",
+   "pdf_origem": "PDF original assinado (DOM/SC)"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Valdir Garcia"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 44,
+  "nome": "Rua Valmor Guerreiro",
+  "bairro": null,
+  "lei_planilha": "952/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 170,
+  "nome": "Rua Valmor Serpa",
+  "bairro": null,
+  "lei_planilha": "1074/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 451,
+  "nome": "Rua Valmor Voltolini",
+  "bairro": null,
+  "lei_planilha": "2283/2015",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 64,
+   "numero": "2283",
+   "ano": 2015,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/770095",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Valmor Voltolini"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 221,
+  "nome": "Rua Vandelino Patricio Guerreiro",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 263,
+  "nome": "Rua Varlinda Neckel",
+  "bairro": null,
+  "lei_planilha": "2163/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 49,
+   "numero": "2163",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/525809",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Varlinda Neckel"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 19,
+  "nome": "Rua Venino Pereira Cruz",
+  "bairro": "Centro",
+  "lei_planilha": "1768/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 302,
+  "nome": "Rua Vereador Dario Pedro de Souza",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1048/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 230,
+  "nome": "Rua Vereador Gercino Angelo da Silva",
+  "bairro": null,
+  "lei_planilha": "999/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 60,
+  "nome": "Rua Vereador Marçal Manoel da Silva",
+  "bairro": "Centro",
+  "lei_planilha": "1691/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 264,
+  "nome": "Rua Vergilino de Souza",
+  "bairro": null,
+  "lei_planilha": "2205/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 53,
+   "numero": "2205",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/584762",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Vergilino de Souza"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 257,
+  "nome": "Rua Victor Fronza",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "579/1990",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 64,
+  "nome": "Rua Vila Mateus",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 337,
+  "nome": "Rua Virginia Ledra Cavilha",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "1894/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 22,
+   "numero": "1894",
+   "ano": 2011,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/119634",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Virginia Ledra Cavilha"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 62,
+  "nome": "Rua Viriato Mateus de Bittencourt",
+  "bairro": null,
+  "lei_planilha": "1694/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 130,
+  "nome": "Rua Vitor Joaquim Mendes",
+  "bairro": null,
+  "lei_planilha": "1066/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 336,
+  "nome": "Rua Waltamiro Cerario Régis",
+  "bairro": null,
+  "lei_planilha": "2225/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 55,
+   "numero": "2225",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/613350",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Waltamiro Cerario Régis"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 224,
+  "nome": "Rua Wilson Brelber",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "816/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 288,
+  "nome": "Rua da Verdade",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "1205/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 317,
+  "nome": "Rua das Flores",
+  "bairro": "Jardim Dourado",
+  "lei_planilha": "2424/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 83,
+   "numero": "2424",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À RUA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1056250",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua das Flores"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 435,
+  "nome": "Rua das Orquídeas",
+  "bairro": null,
+  "lei_planilha": "1609/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "3333/2023 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 434,
+  "nome": "Rua das Palmeiras",
+  "bairro": null,
+  "lei_planilha": "1609/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 433,
+  "nome": "Rua das Rosas",
+  "bairro": null,
+  "lei_planilha": "1609/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 34,
+  "nome": "Rua do Bosque",
+  "bairro": "Centro",
+  "lei_planilha": "889/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 105,
+  "nome": "Rua do CTG",
+  "bairro": "Vila Nova",
+  "lei_planilha": "808/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 111,
+  "nome": "Rua Élio Giacomelli",
+  "bairro": null,
+  "lei_planilha": "2930/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 130,
+   "numero": "2930",
+   "ano": 2020,
+   "ementa": "Dá denominação à Rua",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2669557",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Rua Élio Giacomelli"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 386,
+  "nome": "Rua Íris",
+  "bairro": null,
+  "lei_planilha": "3333/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 161,
+   "numero": "3333",
+   "ano": 2023,
+   "ementa": "DENOMINA AS VIAS PÚBLICAS QUE MENCIONA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/5070268",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Avenida Vereador Pedro Elias Rodrigues “Pedro da Téia”",
+   "Avenida Silvio Camargo",
+   "Rua Girassol",
+   "Rua Orquídea",
+   "Rua Hortência",
+   "Rua Íris",
+   "Rua Magnólia",
+   "Rua Bromélia",
+   "Avenida Azaleia",
+   "Rua Ipê",
+   "Rua Hibisco",
+   "Rua Lírio",
+   "Rua Margarida",
+   "Avenida Violeta",
+   "Rua Cosmos",
+   "Rua Anis",
+   "Rua Tulipa",
+   "Rua Camélia",
+   "Rua Lavanda",
+   "Rua Jasmim"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 138,
+  "nome": "Servidão Alexandrina Prado",
+  "bairro": null,
+  "lei_planilha": "1139/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 86,
+  "nome": "Servidão Almiro Gomes de Miranda",
+  "bairro": null,
+  "lei_planilha": "757/1993",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 176,
+  "nome": "Servidão Ambrósio da Silva Mafra",
+  "bairro": null,
+  "lei_planilha": "1575/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 82,
+  "nome": "Servidão Antonio Silvino de Sena",
+  "bairro": null,
+  "lei_planilha": "3012/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 141,
+   "numero": "3012",
+   "ano": 2021,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/3113115",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Antônio Silvino de Sena"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 411,
+  "nome": "Servidão Antonio Soeira",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "3234/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 189,
+   "numero": "3234",
+   "ano": 2023,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://www.legislador.com.br/LegisladorWEB.ASP?WCI=LeiTexto&ID=337&inEspecieLei=1&nrLei=3234&aaLei=2023",
+   "pdf_origem": "Documento oficial (assinatura digital) - Câmara de Vereadores"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Antônio Soeira"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 106,
+  "nome": "Servidão Antônio Inácio Futuoso",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2166/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 52,
+   "numero": "2166",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/523387",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Antônio Inacio Furtuoso"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 379,
+  "nome": "Servidão Apolinário Santos",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1983/2012",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 34,
+   "numero": "1983",
+   "ano": 2012,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/219814",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Apolinário Santos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 410,
+  "nome": "Servidão Aracides do N. Mendes",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1853/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 12,
+   "numero": "1853",
+   "ano": 2010,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/83943",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Aracides do N. Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 254,
+  "nome": "Servidão Archimedes José Consoli",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "819/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 124,
+  "nome": "Servidão Artur Vitor Mendes",
+  "bairro": null,
+  "lei_planilha": "2421/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 80,
+   "numero": "2421",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1056253",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Artur Vitor Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 417,
+  "nome": "Servidão Balduino Belmiro Rosa",
+  "bairro": null,
+  "lei_planilha": "3518/2024",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 169,
+   "numero": "3518",
+   "ano": 2024,
+   "ementa": "DÁ DENOMINAÇÃO A SERVIDÃO CONSOANTE ESPECIFICA",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/6638896",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Balduino Belmiro Rosa"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 70,
+  "nome": "Servidão Basílio Laurêncio",
+  "bairro": "Enseada Encantada",
+  "lei_planilha": "1115/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 238,
+  "nome": "Servidão Bernardino de Souza Batista",
+  "bairro": null,
+  "lei_planilha": "1720/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "1966/2011 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 36,
+  "nome": "Servidão Berto Costa",
+  "bairro": null,
+  "lei_planilha": "890/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 253,
+  "nome": "Servidão Carlos Schnaider",
+  "bairro": null,
+  "lei_planilha": "1015/1998",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 140,
+  "nome": "Servidão Clarinda Grimes Airozo",
+  "bairro": "Vila Nova",
+  "lei_planilha": "3208/2022",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 188,
+   "numero": "3208",
+   "ano": 2022,
+   "ementa": "DÁ DENOMINAÇÃO Á SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://www.legislador.com.br/LegisladorWEB.ASP?WCI=LeiTexto&ID=337&inEspecieLei=1&nrLei=3208&aaLei=2022",
+   "pdf_origem": "Documento oficial (assinatura digital) - Câmara de Vereadores"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Clarinda Grimes Airozo"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 4,
+  "nome": "Servidão Clodilde Manoel Pinheiro",
+  "bairro": "Centro",
+  "lei_planilha": "1323/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 45,
+  "nome": "Servidão Cândida Augusta Leal",
+  "bairro": null,
+  "lei_planilha": "1157/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 13,
+  "nome": "Servidão Deodato João Lourenço",
+  "bairro": null,
+  "lei_planilha": "873/1995",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 424,
+  "nome": "Servidão Edésio Emilio Batistoti",
+  "bairro": null,
+  "lei_planilha": "2422/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 81,
+   "numero": "2422",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1056252",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Edésio Emilio Batistoti"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 423,
+  "nome": "Servidão Erondino João da Silva",
+  "bairro": null,
+  "lei_planilha": "2754/2019",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 108,
+   "numero": "2754",
+   "ano": 2019,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1977582",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Erondino João da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 281,
+  "nome": "Servidão Estudante Rafaela Reinert",
+  "bairro": null,
+  "lei_planilha": "1405/2005",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 18,
+  "nome": "Servidão Francisco Martins dos Santos",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 141,
+  "nome": "Servidão Gentil Joaquim Mendes",
+  "bairro": null,
+  "lei_planilha": "1958/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 28,
+   "numero": "1958",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/174096",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Gentil Joaquim Mendes"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 168,
+  "nome": "Servidão Hans Fuhrmann",
+  "bairro": null,
+  "lei_planilha": "926/1996",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 172,
+  "nome": "Servidão Henrique Herwig",
+  "bairro": null,
+  "lei_planilha": "1606/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 125,
+  "nome": "Servidão Henrique Miguel Nunes",
+  "bairro": null,
+  "lei_planilha": "1742/2009",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 300,
+  "nome": "Servidão Isaias da Silva",
+  "bairro": null,
+  "lei_planilha": "2939/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 133,
+   "numero": "2939",
+   "ano": 2020,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2751429",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Isaias da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 360,
+  "nome": "Servidão Jorge Henrique Zasrk Godoe",
+  "bairro": null,
+  "lei_planilha": "1133/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 156,
+  "nome": "Servidão Jorge Marques da Silva",
+  "bairro": "Vila Nova",
+  "lei_planilha": "775/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 158,
+  "nome": "Servidão Jose Bernardino Bittencourt",
+  "bairro": null,
+  "lei_planilha": "1257/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 17,
+  "nome": "Servidão José Domingos Sancho",
+  "bairro": null,
+  "lei_planilha": "2875/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 117,
+   "numero": "2875",
+   "ano": 2020,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2462912",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão José Domingos Sancho"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 377,
+  "nome": "Servidão José Francisco de Lima",
+  "bairro": null,
+  "lei_planilha": "2059/2013",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 44,
+   "numero": "2059",
+   "ano": 2013,
+   "ementa": "DÁ DENOMINAÇÃO A SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/374133",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão José Francisco de Lima"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 109,
+  "nome": "Servidão José Higino Rebelo",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2035/2013",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 427,
+  "nome": "Servidão José Valner Kruscinski",
+  "bairro": null,
+  "lei_planilha": "1620/2008",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 269,
+  "nome": "Servidão João Borges",
+  "bairro": null,
+  "lei_planilha": "2398/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 74,
+   "numero": "2398",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1003680",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão João Borges"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 214,
+  "nome": "Servidão João Fernando Looz",
+  "bairro": null,
+  "lei_planilha": "1965/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 29,
+   "numero": "1965",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/182713",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão João Fernando Looz"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 314,
+  "nome": "Servidão João Igmar Wagner",
+  "bairro": null,
+  "lei_planilha": "1888/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 18,
+   "numero": "1888",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/130596",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão João Igmar Wagner"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 267,
+  "nome": "Servidão João Scottini",
+  "bairro": null,
+  "lei_planilha": "2874/2020",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 116,
+   "numero": "2874",
+   "ano": 2020,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2462904",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão João Scottini"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 94,
+  "nome": "Servidão Laudelina Rosa Oliveira",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1118/1999",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 152,
+  "nome": "Servidão Lauro Prado",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1128/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 134,
+  "nome": "Servidão Leopoldo Scaburi",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2603/2018",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 102,
+   "numero": "2603",
+   "ano": 2018,
+   "ementa": "Dá denominação à Servidão e dá outras providências",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1549955",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Leopoldo Scaburi"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 250,
+  "nome": "Servidão Luiza Passareli da Silva",
+  "bairro": null,
+  "lei_planilha": "1518/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 239,
+  "nome": "Servidão Manoel Bernardino Batista",
+  "bairro": null,
+  "lei_planilha": "1967/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 31,
+   "numero": "1967",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/182719",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Manoel Bernardino Batista"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 81,
+  "nome": "Servidão Manoel Correia",
+  "bairro": null,
+  "lei_planilha": "1234/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 65,
+  "nome": "Servidão Manoel Inácio Soares",
+  "bairro": null,
+  "lei_planilha": "1189/2001",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 446,
+  "nome": "Servidão Manoel Valdir da Silva",
+  "bairro": null,
+  "lei_planilha": "1549/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 28,
+  "nome": "Servidão Manoel Zacarias da Silva",
+  "bairro": null,
+  "lei_planilha": "1320/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 110,
+  "nome": "Servidão Maria Ilza Neri",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2277/2015",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 62,
+   "numero": "2277",
+   "ano": 2015,
+   "ementa": "Dá Denominação a Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/752670",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Maria Ilza Neri"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 422,
+  "nome": "Servidão Maria Jovita Silva",
+  "bairro": null,
+  "lei_planilha": "2512/2017",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 94,
+   "numero": "2512",
+   "ano": 2017,
+   "ementa": "Dá denominação a Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1284037",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Maria Jovita Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 73,
+  "nome": "Servidão Maria Tomasia da Silva",
+  "bairro": null,
+  "lei_planilha": "2445/2016",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 86,
+   "numero": "2445",
+   "ano": 2016,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1101090",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Maria Tomasia da Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 369,
+  "nome": "Servidão Maria Tomazi Stein",
+  "bairro": "Alto Perequê",
+  "lei_planilha": "1535/2007",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 421,
+  "nome": "Servidão Moisés Emitério dos Santos",
+  "bairro": "Santa Luzia",
+  "lei_planilha": "2511/2017",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 93,
+   "numero": "2511",
+   "ano": 2017,
+   "ementa": "Dá denominação a Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1284036",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Moiséis Emitério dos Santos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 146,
+  "nome": "Servidão Nilta Josefa de Souza e Silva",
+  "bairro": "Vila Nova",
+  "lei_planilha": "2981/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 137,
+   "numero": "2981",
+   "ano": 2021,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2980710",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Nilta Josefa de Souza e Silva"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 150,
+  "nome": "Servidão Ondina Manoela Stein da Silva",
+  "bairro": null,
+  "lei_planilha": "1127/2000",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 282,
+  "nome": "Servidão Onésio Cadore",
+  "bairro": "Balneário Perequê",
+  "lei_planilha": "779/1994",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "3144/2022 (denomina este nome)"
+  ]
+ },
+ {
+  "id": 38,
+  "nome": "Servidão Oscar Bayer",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 409,
+  "nome": "Servidão Palmeiras",
+  "bairro": null,
+  "lei_planilha": "943/1997",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 416,
+  "nome": "Servidão Rogério Brito",
+  "bairro": null,
+  "lei_planilha": "3235/2023",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 190,
+   "numero": "3235",
+   "ano": 2023,
+   "ementa": "DÁ DENOMINAÇÃO Á SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://www.legislador.com.br/LegisladorWEB.ASP?WCI=LeiTexto&ID=337&inEspecieLei=1&nrLei=3235&aaLei=2023",
+   "pdf_origem": "Documento oficial (assinatura digital) - Câmara de Vereadores"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Rogério Brito"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 425,
+  "nome": "Servidão Ruth Maria da Silva Lucinda",
+  "bairro": null,
+  "lei_planilha": "2510/2017",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 92,
+   "numero": "2510",
+   "ano": 2017,
+   "ementa": "Dá denominação a Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1284033",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Ruth Maria da Silva Lucinda"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 71,
+  "nome": "Servidão Sebastiana Antonovicz",
+  "bairro": null,
+  "lei_planilha": "2493/2017",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 89,
+   "numero": "2493",
+   "ano": 2017,
+   "ementa": "Dá denominação a Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/1231060",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Sebastiana Antonovicz"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 413,
+  "nome": "Servidão Silva",
+  "bairro": null,
+  "lei_planilha": "1319/2004",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 271,
+  "nome": "Servidão Silvio Maurina",
+  "bairro": null,
+  "lei_planilha": "1944/2011",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 27,
+   "numero": "1944",
+   "ano": 2011,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/164895",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Silvio Maurina"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 402,
+  "nome": "Servidão Terezinha Waltrick de Souza",
+  "bairro": null,
+  "lei_planilha": "2956/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 136,
+   "numero": "2956",
+   "ano": 2021,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO\" E DA OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/2907159",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Terezinha Waltrick de Souza"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 63,
+  "nome": "Servidão Tomazia Simas",
+  "bairro": "Centro",
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 72,
+  "nome": "Servidão Tomázia Pletinck",
+  "bairro": null,
+  "lei_planilha": "1253/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 213,
+  "nome": "Servidão Três Amigos",
+  "bairro": null,
+  "lei_planilha": "1810/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 6,
+   "numero": "1810",
+   "ano": 2010,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/53027",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Três Amigos"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 312,
+  "nome": "Servidão Wilson Reis Farias",
+  "bairro": null,
+  "lei_planilha": "1822/2010",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 9,
+   "numero": "1822",
+   "ano": 2010,
+   "ementa": "Dá denominação à Servidão",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/65106",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão Wilson Reis Farias"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 108,
+  "nome": "Servidão Zeferino Jerônimo da Costa",
+  "bairro": "Vila Nova",
+  "lei_planilha": "1256/2002",
+  "situacao": "nao_localizada",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": []
+ },
+ {
+  "id": 12,
+  "nome": "Servidão dos Açores",
+  "bairro": null,
+  "lei_planilha": "2165/2014",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 51,
+   "numero": "2165",
+   "ano": 2014,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/523395",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão dos Açores"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 454,
+  "nome": "Servidão dos Passaros",
+  "bairro": null,
+  "lei_planilha": "3045/2021",
+  "situacao": "confirmada",
+  "lei": {
+   "id": 145,
+   "numero": "3045",
+   "ano": 2021,
+   "ementa": "DÁ DENOMINAÇÃO À SERVIDÃO E DÁ OUTRAS PROVIDÊNCIAS",
+   "tem_pdf": true,
+   "link": "https://diariomunicipal.sc.gov.br/atos/3271549",
+   "pdf_origem": "PDF gerado a partir do arquivo original .doc publicado no DOM/SC"
+  },
+  "presenca": 1,
+  "nomes_na_lei": [
+   "Servidão dos Pássaros"
+  ],
+  "sugestoes": []
+ },
+ {
+  "id": 196,
+  "nome": "Travessa França",
+  "bairro": null,
+  "lei_planilha": null,
+  "situacao": "sem_referencia",
+  "lei": null,
+  "presenca": 0,
+  "nomes_na_lei": [],
+  "sugestoes": [
+   "3821/2026 (denomina este nome)"
+  ]
+ }
+]
