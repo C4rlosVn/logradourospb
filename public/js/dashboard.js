@@ -89,7 +89,7 @@ export function renderDashboard(el) {
             ${semBairro ? `${fmtNum(semBairro)} logradouro(s) sem bairro informado.` : ''}
             ${semCep ? `${fmtNum(semCep)} sem CEP.` : ''}
             ${cepGeral ? `${fmtNum(cepGeral)} com o CEP geral 88210-000 (não constam na base dos Correios).` : ''}
-            <a href="#/logradouros?bairro=__ni">Ver logradouros sem bairro</a></div></div>`
+            <a href="#/logradouros?cad=incompleto">Ver logradouros com dados incompletos</a></div></div>`
         : ''
     }`;
 

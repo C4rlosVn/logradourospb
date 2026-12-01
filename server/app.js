@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const express = require('express');
 const multer = require('multer');
-const { db, UPLOAD_DIR } = require('./db');
+const { db, tx, UPLOAD_DIR } = require('./db');
 const auth = require('./auth');
 const { fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA } = require('./normalize');
 const importer = require('./importer');
@@ -247,6 +247,85 @@ app.delete(
     if (!r.changes) falha('Logradouro não encontrado.', 404);
     arquivos.forEach((a) => removerArquivo(a.pdf_arquivo));
     res.json({ ok: true });
+  })
+);
+
+// Edição em massa: define bairro e/ou CEP de vários logradouros de uma vez.
+app.post(
+  '/api/logradouros/em-massa',
+  auth.exigirLogin,
+  wrap((req, res) => {
+    const b = req.body || {};
+    const ids = Array.isArray(b.ids) ? [...new Set(b.ids.map(Number).filter((n) => Number.isInteger(n) && n > 0))] : [];
+    if (!ids.length) falha('Selecione ao menos um logradouro.');
+    if (ids.length > 2000) falha('Selecione no máximo 2000 logradouros por vez.');
+    const campos = {};
+    if (clean(b.bairro)) {
+      const bairro = clean(b.bairro);
+      if (bairro.length > 100) falha('Bairro muito longo (máximo 100 caracteres).');
+      campos.bairro = bairro;
+    }
+    if (clean(b.cep)) {
+      const cep = formatCep(b.cep);
+      if (!cep) falha('CEP inválido. Informe 8 dígitos (ex.: 88210-000).');
+      campos.cep = cep;
+    }
+    if (!Object.keys(campos).length) falha('Informe o bairro e/ou o CEP a aplicar.');
+    const sets = Object.keys(campos).map((c) => `${c} = ?`).join(', ');
+    const upd = db.prepare(`UPDATE logradouros SET ${sets}, updated_at = datetime('now','localtime') WHERE id = ?`);
+    let n = 0;
+    tx(() => {
+      for (const id of ids) n += Number(upd.run(...Object.values(campos), id).changes);
+      const desc = Object.entries(campos).map(([k, v]) => `${k === 'cep' ? 'CEP' : 'bairro'} = ${v}`).join(', ');
+      db.prepare('INSERT INTO importacoes (arquivo, usuario, novos, atualizados, inalterados, ignorados) VALUES (?,?,?,?,?,?)')
+        .run(`Edição em massa: ${desc}`, req.usuario.usuario, 0, n, 0, ids.length - n);
+    });
+    res.json({ atualizados: n });
+  })
+);
+
+// Exportação da lista (filtrada na tela) em Excel ou CSV. Consulta pública, como a própria lista.
+app.post(
+  '/api/exportar',
+  wrap((req, res) => {
+    const b = req.body || {};
+    const formato = b.formato === 'csv' ? 'csv' : 'xlsx';
+    const ids = Array.isArray(b.ids) ? b.ids.map(Number).filter((n) => Number.isInteger(n) && n > 0) : [];
+    if (!ids.length) falha('Nenhum logradouro para exportar.');
+    if (ids.length > 10000) falha('Lista muito grande para exportar.');
+    const porId = new Map(listarLogradouros().map((l) => [l.id, l]));
+    const linhas = ids.map((id) => porId.get(id)).filter(Boolean).map((l) => ({
+      Logradouro: l.nome,
+      Tipo: l.tipo,
+      Bairro: l.bairro || 'Não informado',
+      CEP: l.cep || 'Não informado',
+      'Situação da lei': l.leis.length ? 'Lei cadastrada' : 'Lei pendente',
+      'Leis cadastradas': l.leis.map((x) => `${x.numero}/${x.ano}`).join('; '),
+      'Links das leis': l.leis.map((x) => x.link).filter(Boolean).join('; '),
+      'Lei indicada na planilha': l.lei_planilha || '',
+      Código: l.codigo || '',
+      Metragem: l.metragem || '',
+      Inscrição: l.inscricao || '',
+      Observações: l.observacoes || '',
+    }));
+    const hoje = new Date().toISOString().slice(0, 10);
+    const nome = `logradouros-porto-belo-${hoje}.${formato}`;
+    res.setHeader('Content-Disposition', `attachment; filename="${nome}"`);
+    if (formato === 'csv') {
+      const cab = Object.keys(linhas[0] || { Logradouro: '' });
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [cab.map(q).join(';'), ...linhas.map((r) => cab.map((c) => q(r[c])).join(';'))].join('\r\n');
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      return res.send('﻿' + csv);
+    }
+    const XLSX = require('xlsx');
+    const ws = XLSX.utils.json_to_sheet(linhas);
+    ws['!cols'] = [40, 10, 20, 11, 15, 20, 40, 18, 10, 12, 16, 60].map((w) => ({ wch: w }));
+    ws['!autofilter'] = { ref: ws['!ref'] };
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Logradouros');
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.send(XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }));
   })
 );
 

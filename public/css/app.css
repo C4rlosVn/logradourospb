@@ -164,7 +164,7 @@ h1, h2, h3 { margin: 0; }
 .busca > .icone { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texto-3); pointer-events: none; }
 .busca .campo { padding-left: 42px; height: 46px; font-size: var(--fs-lg); border-radius: var(--raio); }
 .barra-busca { padding: var(--e-4) var(--e-4) 0; }
-.filtros { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)) auto; gap: var(--e-3); padding: var(--e-3) var(--e-4) var(--e-4); align-items: end; }
+.filtros { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)) auto; gap: var(--e-3); padding: var(--e-3) var(--e-4) var(--e-4); align-items: end; }
 .campo {
   width: 100%; height: var(--altura-controle); padding: 0 var(--e-3);
   border: 1px solid var(--borda-forte); border-radius: var(--raio-sm); background: var(--superficie);
@@ -344,7 +344,7 @@ td.cep { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .progresso-leis { grid-template-columns: 1fr; gap: var(--e-3); }
   .campos { grid-template-columns: 110px 1fr; }
   .cabecalho h1 { font-size: var(--fs-xl); }
-  .tabela-logr thead { display: none; }
+  .tabela-logr thead, .tabela-logr td.c-sel, .barra-selecao { display: none !important; }
   .tabela-logr tr:not(.grupo) { display: grid; grid-template-columns: 1fr auto; padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--borda); gap: 2px var(--e-3); }
   .tabela-logr td { border: 0; padding: 0; }
   .tabela-logr td.c-nome { grid-column: 1; }
@@ -361,3 +361,39 @@ td.cep { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Lei vinculada que precisa de conferência humana */
 .selo.conferir { background: var(--aviso-fundo); color: var(--aviso); margin-left: 6px; }
 .lei-meta + .selo.conferir { margin: 6px 0 0; }
+
+/* Selo de cadastro incompleto (falta bairro e/ou CEP próprio) */
+.selo.incompleto { background: var(--pb-areia); color: #7a4d0b; padding: 1px 8px; margin-left: 4px; font-size: 11px; vertical-align: 1px; }
+.selo.incompleto .icone { width: 12px; height: 12px; }
+
+/* Seleção para edição em massa */
+th.c-sel, td.c-sel { width: 1%; padding-right: 0; }
+td.c-sel input, th.c-sel input { width: 16px; height: 16px; accent-color: var(--primaria); cursor: pointer; vertical-align: middle; }
+tr.selecionada td { background: var(--primaria-suave); }
+tbody tr.selecionada:hover td { background: var(--mar-100); }
+.barra-selecao { display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap; padding: 10px var(--e-5); background: var(--primaria-suave); border-top: 1px solid var(--mar-100); border-bottom: 1px solid var(--mar-100); font-size: var(--fs-sm); color: var(--mar-900); animation: entrar 150ms ease; }
+.barra-selecao-acoes { margin-left: auto; display: flex; gap: var(--e-2); flex-wrap: wrap; }
+
+/* Exportação */
+.exportar { display: inline-flex; align-items: center; gap: 2px; color: var(--texto-3); }
+.resumo-filtro .paginacao { margin-left: auto; }
+
+/* Ficha para impressão */
+.impressao-cab, .impressao-rodape, .so-impressao { display: none; }
+@media print {
+  @page { margin: 16mm 14mm; }
+  body { background: #fff; font-size: 12px; }
+  .app { display: block; }
+  .lateral, .topo-movel, .voltar, .cabecalho-acoes, .cartao-cab .btn, .lei-docs, .icone-btn, .toasts, #modais, .tabela-dados { display: none !important; }
+  .pagina { padding: 0; max-width: none; animation: none; }
+  .impressao-cab { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid var(--pb-mar); }
+  .impressao-cab img { height: 44px; }
+  .impressao-cab strong { display: block; font-size: 15px; }
+  .impressao-cab span { color: var(--texto-3); }
+  .impressao-rodape { display: block; margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--borda); color: var(--texto-3); font-size: 11px; }
+  .so-impressao { display: block; margin-top: 6px; word-break: break-all; }
+  .detalhe-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cartao { box-shadow: none; break-inside: avoid; }
+  .selo, .etiqueta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .vazio-bloco .btn { display: none; }
+}

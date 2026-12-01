@@ -5,19 +5,40 @@ import { importarPdfsLote } from './lote.js';
 
 const POR_PAGINA = 25;
 const CEP_GERAL = '88210-000';
-const filtros = { q: '', bairro: '', tipo: '', lei: '' };
+const FILTROS_VAZIOS = { q: '', bairro: '', tipo: '', lei: '', cad: '' };
+const filtros = { ...FILTROS_VAZIOS };
 let pagina = 1;
+const selecionados = new Set();
+let ultimaLista = '#/logradouros';
+
+/** Endereço da lista com os filtros atuais (usado no "voltar" dos detalhes). */
+export const enderecoLista = () => ultimaLista;
+
+/** O que falta no cadastro do logradouro (bairro e CEP próprio). A lei tem coluna e filtro próprios. */
+export const pendencias = (l) => [!l.bairro && 'bairro', (!l.cep || l.cep === CEP_GERAL) && 'CEP próprio'].filter(Boolean);
 
 /* ================================================================== */
 /* Lista                                                              */
 /* ================================================================== */
 
+/** Filtros e página vêm do endereço (#/logradouros?q=…&bairro=…), para que links e recarregamentos os preservem. */
+function lerEndereco(params) {
+  for (const k of Object.keys(FILTROS_VAZIOS)) filtros[k] = params.get(k) || '';
+  pagina = Math.max(1, Number(params.get('pag')) || 1);
+}
+function gravarEndereco() {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(filtros)) if (v) p.set(k, v);
+  if (pagina > 1) p.set('pag', pagina);
+  const qs = p.toString();
+  ultimaLista = '#/logradouros' + (qs ? '?' + qs : '');
+  if (location.hash !== ultimaLista) history.replaceState(null, '', ultimaLista);
+}
+
 export function renderLista(el, params) {
-  if (params.has('bairro') || params.has('lei')) {
-    Object.assign(filtros, { q: '', bairro: params.get('bairro') || '', tipo: '', lei: params.get('lei') || '' });
-    history.replaceState(null, '', '#/logradouros');
-    pagina = 1;
-  }
+  lerEndereco(params);
+  const logado = !!estado.usuario;
+  if (!logado) selecionados.clear();
   const opcBairros = bairros();
   const temNI = estado.logradouros.some((l) => !l.bairro);
   if (filtros.bairro && filtros.bairro !== '__ni' && !opcBairros.includes(filtros.bairro)) filtros.bairro = '';
@@ -57,16 +78,30 @@ export function renderLista(el, params) {
             <option value="sem">Lei pendente</option>
             <option value="conferir">Lei a conferir</option>
           </select></div>
+        <div><label class="rotulo" for="f-cad">Cadastro</label>
+          <select class="campo" id="f-cad">
+            <option value="">Todos</option>
+            <option value="incompleto">Dados incompletos</option>
+            <option value="sem_bairro">Sem bairro</option>
+            <option value="sem_cep">Sem CEP próprio</option>
+            <option value="completo">Completos</option>
+          </select></div>
         <div><button class="btn btn-fantasma" id="f-limpar">${ic('limpar')}Limpar</button></div>
       </div>
+      <div class="barra-selecao" id="t-selecao" hidden></div>
       <div class="tabela-wrap">
         <table class="tabela-logr">
-          <thead><tr><th>Logradouro</th><th>Bairro</th><th>CEP</th><th>Lei</th><th class="acoes"><span class="sr-only">Ações</span></th></tr></thead>
+          <thead><tr>
+            ${logado ? '<th class="c-sel"><input type="checkbox" id="sel-pagina" aria-label="Selecionar os logradouros desta página"></th>' : ''}
+            <th>Logradouro</th><th>Bairro</th><th>CEP</th><th>Lei</th><th class="acoes"><span class="sr-only">Ações</span></th></tr></thead>
           <tbody id="t-corpo"></tbody>
         </table>
       </div>
       <div class="resumo-filtro">
         <span id="f-resumo" aria-live="polite"></span>
+        <span class="exportar">Exportar:
+          <button class="btn btn-pequeno btn-fantasma" data-exportar="xlsx">${ic('planilha')}Excel</button>
+          <button class="btn btn-pequeno btn-fantasma" data-exportar="csv">${ic('doc')}CSV</button></span>
         <nav class="paginacao" id="t-paginas" aria-label="Paginação"></nav>
       </div>
     </div>`;
@@ -75,6 +110,7 @@ export function renderLista(el, params) {
   $('#f-bairro').value = filtros.bairro;
   $('#f-tipo').value = filtros.tipo;
   $('#f-lei').value = filtros.lei;
+  $('#f-cad').value = filtros.cad;
 
   let t;
   $('#f-q').addEventListener('input', (e) => {
@@ -85,7 +121,7 @@ export function renderLista(el, params) {
       desenharTabela(el);
     }, 120);
   });
-  for (const [id, campo] of [['#f-bairro', 'bairro'], ['#f-tipo', 'tipo'], ['#f-lei', 'lei']]) {
+  for (const [id, campo] of [['#f-bairro', 'bairro'], ['#f-tipo', 'tipo'], ['#f-lei', 'lei'], ['#f-cad', 'cad']]) {
     $(id).addEventListener('change', (e) => {
       filtros[campo] = e.target.value;
       pagina = 1;
@@ -93,8 +129,9 @@ export function renderLista(el, params) {
     });
   }
   $('#f-limpar').onclick = () => {
-    Object.assign(filtros, { q: '', bairro: '', tipo: '', lei: '' });
+    Object.assign(filtros, FILTROS_VAZIOS);
     pagina = 1;
+    gravarEndereco();
     renderLista(el, new URLSearchParams());
   };
   $('#t-paginas').addEventListener('click', (e) => {
@@ -104,10 +141,34 @@ export function renderLista(el, params) {
     desenharTabela(el);
     el.querySelector('.tabela-wrap').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
+  el.querySelectorAll('[data-exportar]').forEach((b) => b.addEventListener('click', () => exportar(b.dataset.exportar, b)));
   $('#btn-novo').onclick = () => formLogradouro();
   $('#btn-importar').onclick = () => importar();
   $('#btn-lote').onclick = () => importarPdfsLote();
 
+  // Seleção para edição em massa
+  $('#sel-pagina')?.addEventListener('change', (e) => {
+    el.querySelectorAll('#t-corpo input[data-sel]').forEach((c) => {
+      c.checked = e.target.checked;
+      e.target.checked ? selecionados.add(Number(c.dataset.sel)) : selecionados.delete(Number(c.dataset.sel));
+    });
+    desenharSelecao(el);
+  });
+  $('#t-selecao').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sel-acao]');
+    if (!b) return;
+    if (b.dataset.selAcao === 'todos') filtrar().forEach((l) => selecionados.add(l.id));
+    if (b.dataset.selAcao === 'limpar') selecionados.clear();
+    if (b.dataset.selAcao === 'editar') return editarEmMassa();
+    desenharTabela(el);
+  });
+
+  $('#t-corpo').addEventListener('change', (e) => {
+    const c = e.target.closest('input[data-sel]');
+    if (!c) return;
+    c.checked ? selecionados.add(Number(c.dataset.sel)) : selecionados.delete(Number(c.dataset.sel));
+    desenharSelecao(el);
+  });
   $('#t-corpo').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-acao]');
     if (!b) return;
@@ -130,6 +191,13 @@ function filtrar() {
     if (filtros.lei === 'com' && !temLei(l)) return false;
     if (filtros.lei === 'sem' && temLei(l)) return false;
     if (filtros.lei === 'conferir' && !aConferir(l)) return false;
+    if (filtros.cad) {
+      const p = pendencias(l);
+      if (filtros.cad === 'incompleto' && !p.length) return false;
+      if (filtros.cad === 'completo' && p.length) return false;
+      if (filtros.cad === 'sem_bairro' && l.bairro) return false;
+      if (filtros.cad === 'sem_cep' && !p.includes('CEP próprio')) return false;
+    }
     return termos.every((t) => {
       if (l._busca.includes(t)) return true;
       const dig = t.replace(/\D/g, '');
@@ -164,18 +232,44 @@ function paginas(atual, total) {
   return out;
 }
 
+function desenharSelecao(el) {
+  const barra = el.querySelector('#t-selecao');
+  if (!barra) return;
+  // Descarta seleções de registros que já não existem.
+  for (const id of selecionados) if (!estado.logradouros.some((l) => l.id === id)) selecionados.delete(id);
+  const total = filtrar().length;
+  barra.hidden = !selecionados.size;
+  barra.innerHTML = `<strong>${fmtNum(selecionados.size)}</strong> selecionado(s)
+    ${selecionados.size < total ? `<button class="btn btn-pequeno btn-fantasma" data-sel-acao="todos">Selecionar todos os ${fmtNum(total)} filtrados</button>` : ''}
+    <span class="barra-selecao-acoes">
+      <button class="btn btn-pequeno btn-primario" data-sel-acao="editar">${ic('editar')}Definir bairro / CEP</button>
+      <button class="btn btn-pequeno btn-fantasma" data-sel-acao="limpar">${ic('fechar')}Limpar seleção</button>
+    </span>`;
+  const cab = el.querySelector('#sel-pagina');
+  if (cab) {
+    const caixas = [...el.querySelectorAll('#t-corpo input[data-sel]')];
+    const marcadas = caixas.filter((c) => c.checked).length;
+    cab.checked = caixas.length > 0 && marcadas === caixas.length;
+    cab.indeterminate = marcadas > 0 && marcadas < caixas.length;
+  }
+}
+
 function desenharTabela(el) {
   const lista = filtrar();
   const corpo = el.querySelector('#t-corpo');
   const total = estado.logradouros.length;
   const nPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
   if (pagina > nPag) pagina = nPag;
+  gravarEndereco();
   const ini = (pagina - 1) * POR_PAGINA;
   const fatia = lista.slice(ini, ini + POR_PAGINA);
+  const logado = !!estado.usuario;
+  const colunas = logado ? 6 : 5;
 
   el.querySelector('#f-resumo').innerHTML = lista.length
     ? `Exibindo <strong>${fmtNum(ini + 1)}–${fmtNum(ini + fatia.length)}</strong> de <strong>${fmtNum(lista.length)}</strong>${lista.length !== total ? ` (filtrados de ${fmtNum(total)})` : ''}`
     : `Nenhum resultado`;
+  el.querySelector('.exportar').hidden = !lista.length;
   el.querySelector('#t-paginas').innerHTML =
     nPag > 1
       ? `<button data-pag="${pagina - 1}" ${pagina === 1 ? 'disabled' : ''} aria-label="Página anterior">${ic('anterior', 'icone-sm')}</button>
@@ -184,22 +278,25 @@ function desenharTabela(el) {
       : '';
 
   if (!lista.length) {
-    corpo.innerHTML = `<tr><td colspan="5" class="sem-resultados">${ic('busca')}Nenhum logradouro encontrado com os filtros atuais.</td></tr>`;
+    corpo.innerHTML = `<tr><td colspan="${colunas}" class="sem-resultados">${ic('busca')}Nenhum logradouro encontrado com os filtros atuais.</td></tr>`;
+    desenharSelecao(el);
     return;
   }
   const contagem = new Map();
   lista.forEach((l) => contagem.set(nomeBairro(l), (contagem.get(nomeBairro(l)) || 0) + 1));
-  const logado = !!estado.usuario;
   let html = '';
   let bairroAtual = null;
   fatia.forEach((l) => {
     const b = nomeBairro(l);
     if (b !== bairroAtual) {
       bairroAtual = b;
-      html += `<tr class="grupo"><td colspan="5">${esc(b)} <span class="num">· ${fmtNum(contagem.get(b))}</span></td></tr>`;
+      html += `<tr class="grupo"><td colspan="${colunas}">${esc(b)} <span class="num">· ${fmtNum(contagem.get(b))}</span></td></tr>`;
     }
-    html += `<tr data-id="${l.id}">
-      <td class="c-nome"><button class="link-logr" data-acao="ver">${esc(l.nome)}</button><div class="tipo">${esc(l.tipo)}</div></td>
+    const falta = pendencias(l);
+    html += `<tr data-id="${l.id}"${selecionados.has(l.id) ? ' class="selecionada"' : ''}>
+      ${logado ? `<td class="c-sel"><input type="checkbox" data-sel="${l.id}" ${selecionados.has(l.id) ? 'checked' : ''} aria-label="Selecionar ${esc(l.nome)}"></td>` : ''}
+      <td class="c-nome"><button class="link-logr" data-acao="ver">${esc(l.nome)}</button>
+        <div class="tipo">${esc(l.tipo)}${falta.length ? ` <span class="selo incompleto" title="Falta: ${esc(falta.join(' e '))}">${ic('alerta')}Incompleto</span>` : ''}</div></td>
       <td class="c-bairro" data-rot="Bairro">${l.bairro ? esc(l.bairro) : '<span class="vazio-celula">Não informado</span>'}</td>
       <td class="cep" data-rot="CEP">${celulaCep(l)}</td>
       <td>${seloLei(l)}</td>
@@ -210,6 +307,94 @@ function desenharTabela(el) {
       </td></tr>`;
   });
   corpo.innerHTML = html;
+  corpo.querySelectorAll('input[data-sel]').forEach((c) => c.addEventListener('change', () => c.closest('tr').classList.toggle('selecionada', c.checked)));
+  desenharSelecao(el);
+}
+
+/* ================================================================== */
+/* Exportação e edição em massa                                        */
+/* ================================================================== */
+
+async function exportar(formato, botao) {
+  const ids = filtrar().map((l) => l.id);
+  if (!ids.length) return;
+  ocupado(botao, true, 'Gerando…');
+  try {
+    const r = await fetch('/api/exportar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ ids, formato }),
+    });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || 'Falha ao exportar.');
+    const nome = /filename="([^"]+)"/.exec(r.headers.get('Content-Disposition') || '')?.[1] || `logradouros.${formato}`;
+    const url = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement('a'), { href: url, download: nome });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast(`${fmtNum(ids.length)} logradouro(s) exportado(s).`);
+  } catch (err) {
+    toast(err.message, 'erro');
+  } finally {
+    ocupado(botao, false);
+  }
+}
+
+async function editarEmMassa() {
+  if (!(await exigirLogin())) return;
+  const ids = [...selecionados];
+  const nomes = estado.logradouros.filter((l) => selecionados.has(l.id)).map((l) => l.nome);
+  abrirModal({
+    titulo: 'Definir bairro / CEP',
+    html: `<form novalidate>
+      <div class="alerta info">${ic('info')}<span>Será aplicado a <strong>${fmtNum(ids.length)}</strong> logradouro(s): ${esc(nomes.slice(0, 5).join(', '))}${nomes.length > 5 ? ` e mais ${fmtNum(nomes.length - 5)}` : ''}.</span></div>
+      <div class="campo-bloco"><label class="rotulo" for="m-bairro">Bairro <span class="opcional">(deixe vazio para não alterar)</span></label>
+        <input class="campo" id="m-bairro" name="bairro" maxlength="100" list="m-bairros" autocomplete="off">
+        <datalist id="m-bairros">${bairros().map((b) => `<option value="${esc(b)}">`).join('')}</datalist></div>
+      <div class="campo-bloco"><label class="rotulo" for="m-cep">CEP <span class="opcional">(deixe vazio para não alterar)</span></label>
+        <input class="campo num" id="m-cep" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+      <p class="ajuda">Os valores informados substituem os atuais em todos os logradouros selecionados. Leis e demais dados não são alterados.</p>
+      <button type="submit" hidden></button></form>`,
+    rodape: `<button class="btn" data-fechar>Cancelar</button><button class="btn btn-primario" id="m-ok">Aplicar</button>`,
+    aoAbrir: (m, fechar) => {
+      const form = m.querySelector('form');
+      const btn = m.querySelector('#m-ok');
+      const cep = m.querySelector('#m-cep');
+      cep.addEventListener('input', () => {
+        const d = cep.value.replace(/\D/g, '').slice(0, 8);
+        cep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+      });
+      const enviar = async (e) => {
+        e?.preventDefault();
+        const bairro = m.querySelector('#m-bairro').value.trim();
+        const c = cep.value.trim();
+        if (!bairro && !c) return mostrarErro(form, 'Informe o bairro e/ou o CEP.');
+        if (c && c.replace(/\D/g, '').length !== 8) return mostrarErro(form, 'CEP inválido. Informe 8 dígitos (ex.: 88210-000).');
+        const ok = await confirmar({
+          titulo: 'Confirmar edição em massa',
+          mensagem: `Aplicar ${[bairro && `bairro <strong>${esc(bairro)}</strong>`, c && `CEP <strong>${esc(c)}</strong>`].filter(Boolean).join(' e ')} a <strong>${fmtNum(ids.length)}</strong> logradouro(s)?`,
+          botao: 'Aplicar',
+        });
+        if (!ok) return;
+        ocupado(btn, true);
+        try {
+          const r = await api('/api/logradouros/em-massa', { method: 'POST', body: { ids, bairro, cep: c } });
+          selecionados.clear();
+          fechar();
+          await carregarDados();
+          notificar();
+          toast(`${fmtNum(r.atualizados)} logradouro(s) atualizado(s).`);
+        } catch (err) {
+          mostrarErro(form, err.message);
+          ocupado(btn, false);
+        }
+      };
+      form.addEventListener('submit', enviar);
+      btn.addEventListener('click', enviar);
+    },
+  });
 }
 
 /* ================================================================== */
@@ -219,7 +404,7 @@ function desenharTabela(el) {
 export function renderDetalhe(el, id) {
   const l = estado.logradouros.find((x) => x.id === id);
   if (!l) {
-    el.innerHTML = `<a class="voltar" href="#/logradouros">${ic('voltar')}Logradouros</a>
+    el.innerHTML = `<a class="voltar" href="${esc(enderecoLista())}">${ic('voltar')}Logradouros</a>
       <div class="cartao"><div class="sem-resultados">${ic('alerta')}Logradouro não encontrado. Ele pode ter sido excluído.</div></div>`;
     return;
   }
@@ -234,8 +419,11 @@ export function renderDetalhe(el, id) {
     ['Inscrição', l.inscricao],
   ];
 
+  const emissao = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   el.innerHTML = `
-    <a class="voltar" href="#/logradouros">${ic('voltar')}Logradouros</a>
+    <div class="impressao-cab" aria-hidden="true"><img src="img/porto-belo.svg" alt="">
+      <div><strong>Prefeitura Municipal de Porto Belo</strong><span>Portal de Logradouros · Ficha do logradouro</span></div></div>
+    <a class="voltar" href="${esc(enderecoLista())}">${ic('voltar')}Logradouros</a>
     <div class="cabecalho">
       <div><h1>${esc(l.nome)}</h1>
         <div class="etiquetas">
@@ -244,6 +432,7 @@ export function renderDetalhe(el, id) {
           ${status}
         </div></div>
       <div class="cabecalho-acoes">
+        <button class="btn" id="d-imprimir">${ic('doc')}Imprimir ficha</button>
         <button class="btn" id="d-editar">${ic('editar')}Editar</button>
         ${logado ? `<button class="btn btn-perigo" id="d-excluir">${ic('lixo')}Excluir</button>` : ''}
       </div>
@@ -281,8 +470,10 @@ export function renderDetalhe(el, id) {
             <div><button class="btn btn-primario" id="d-nova-lei">${ic('mais')}Cadastrar lei</button></div></div>`}
         </div>
       </section>
-    </div>`;
+    </div>
+    <p class="impressao-rodape">Emitido em ${esc(emissao)} pelo Portal de Logradouros da Prefeitura Municipal de Porto Belo.</p>`;
 
+  el.querySelector('#d-imprimir').onclick = () => window.print();
   el.querySelector('#d-editar').onclick = () => formLogradouro(l);
   el.querySelector('#d-obs').onclick = () => formObservacoes(l);
   el.querySelector('#d-nova-lei').onclick = () => formLei(l);
@@ -313,6 +504,7 @@ function cartaoLei(x, logado) {
         <a class="btn btn-pequeno" href="/api/leis/${x.id}/pdf?download=1" download>${ic('baixar')}Baixar <span class="lei-meta">(${fmtBytes(x.pdf_tamanho || 0)})</span></a>` : ''}
       ${x.link ? `<a class="btn btn-pequeno" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${ic('externo')}Abrir link externo</a>` : ''}
     </div>
+    <p class="so-impressao lei-meta">${x.tem_pdf ? 'PDF anexado no sistema. ' : ''}${x.link ? 'Publicação: ' + esc(x.link) : ''}</p>
   </div>`;
 }
 
