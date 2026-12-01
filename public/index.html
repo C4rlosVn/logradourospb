@@ -7,9 +7,11 @@
   <meta name="theme-color" content="#0072bc">
   <link rel="icon" href="img/porto-belo.svg" type="image/svg+xml">
   <link rel="preload" href="fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/tema.css">
   <link rel="stylesheet" href="css/app.css">
   <script src="vendor/chart.umd.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -27,6 +29,7 @@
         <div class="menu-titulo">Menu</div>
         <a href="#/dashboard" data-rota="dashboard"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-painel"/></svg>Dashboard</a>
         <a href="#/logradouros" data-rota="logradouros"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-placa"/></svg>Logradouros</a>
+        <a href="#/mapa" data-rota="mapa"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-mapa-municipal"/></svg>Mapa Municipal</a>
       </nav>
       <div class="lateral-rodape" id="area-usuario"></div>
       <img class="ondas" src="img/ondas.svg" alt="">

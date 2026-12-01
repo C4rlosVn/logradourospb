@@ -1,0 +1,208 @@
+{
+ "fonte": "OpenStreetMap (© colaboradores do OpenStreetMap, licença ODbL), consulta via Overpass API em 01/12/2026",
+ "equipamentos": [
+  {
+   "osm": "node/7761366399",
+   "nome": "Creche Primeiros Passos",
+   "categoria": "infantil",
+   "lat": -27.154264,
+   "lng": -48.59159
+  },
+  {
+   "osm": "node/7761366404",
+   "nome": "Creche Augusto Bayer",
+   "categoria": "infantil",
+   "lat": -27.171375,
+   "lng": -48.591312
+  },
+  {
+   "osm": "node/7761400705",
+   "nome": "Unidade Básica de Saúde Varlinda Neckel de Souza",
+   "categoria": "saude",
+   "lat": -27.156015,
+   "lng": -48.594286
+  },
+  {
+   "osm": "node/7761400706",
+   "nome": "Unidade Básica de Saúde Virgínia Tomazoni Dalsenter",
+   "categoria": "saude",
+   "lat": -27.16852,
+   "lng": -48.587894
+  },
+  {
+   "osm": "node/7761400707",
+   "nome": "Centro de Referência de Assistência Social Moacir João Pedro (Muka)",
+   "categoria": "social",
+   "lat": -27.150287,
+   "lng": -48.585053
+  },
+  {
+   "osm": "node/12484253972",
+   "nome": "UPA 24 Horas - Porto Belo",
+   "categoria": "saude",
+   "lat": -27.157817,
+   "lng": -48.592737
+  },
+  {
+   "osm": "way/366708606",
+   "nome": "Prefeitura Municipal de Porto Belo",
+   "categoria": "administracao",
+   "lat": -27.154681,
+   "lng": -48.542095
+  },
+  {
+   "osm": "way/425871830",
+   "nome": "Escola de Educação Básica Tiradentes",
+   "categoria": "educacao",
+   "lat": -27.156268,
+   "lng": -48.543179
+  },
+  {
+   "osm": "way/425871854",
+   "nome": "Acervo Municipal Enseada das Garoupas",
+   "categoria": "cultura",
+   "lat": -27.158946,
+   "lng": -48.551645
+  },
+  {
+   "osm": "way/476445553",
+   "nome": "Casa do Turista",
+   "categoria": "turismo",
+   "lat": -27.154791,
+   "lng": -48.542778
+  },
+  {
+   "osm": "way/867865735",
+   "nome": "Escola Catarina Benedita Guerreiros",
+   "categoria": "educacao",
+   "lat": -27.158777,
+   "lng": -48.577548
+  },
+  {
+   "osm": "way/867870752",
+   "nome": "Secretaria de Sáude",
+   "categoria": "administracao",
+   "lat": -27.154807,
+   "lng": -48.57586
+  },
+  {
+   "osm": "way/867872661",
+   "nome": "Clube dos Idosos",
+   "categoria": "social",
+   "lat": -27.159778,
+   "lng": -48.577402
+  },
+  {
+   "osm": "way/980666624",
+   "nome": "Palco das Artes Bento Irício da Silva",
+   "categoria": "cultura",
+   "lat": -27.160321,
+   "lng": -48.563664
+  },
+  {
+   "osm": "way/980666625",
+   "nome": "Biblioteca Municipal Donato Ananias d'Almeida",
+   "categoria": "cultura",
+   "lat": -27.160072,
+   "lng": -48.56335
+  },
+  {
+   "osm": "way/980666631",
+   "nome": "Escola Básica Municipal Professora Nair Rebelo dos Santos",
+   "categoria": "educacao",
+   "lat": -27.159302,
+   "lng": -48.562906
+  },
+  {
+   "osm": "way/980666637",
+   "nome": "Núcleo de Desenvolvimento Infantil Professora Eliete Sebastiana dos Santos",
+   "categoria": "infantil",
+   "lat": -27.160645,
+   "lng": -48.564742
+  },
+  {
+   "osm": "way/980666638",
+   "nome": "Unidade Básica de Saúde Mauro João Jaques",
+   "categoria": "saude",
+   "lat": -27.160898,
+   "lng": -48.564498
+  },
+  {
+   "osm": "way/980729155",
+   "nome": "Corpo de Bombeiros Militar Quartel Porto Belo",
+   "categoria": "seguranca",
+   "lat": -27.156573,
+   "lng": -48.564111
+  },
+  {
+   "osm": "way/1039741753",
+   "nome": "Unidade Básica de Saúde Central Maurílio Manoel da Silva",
+   "categoria": "saude",
+   "lat": -27.155303,
+   "lng": -48.543477
+  },
+  {
+   "osm": "way/1039741756",
+   "nome": "Centro Educacional Professoral Alda Furtado dos Santos",
+   "categoria": "infantil",
+   "lat": -27.212297,
+   "lng": -48.602459
+  },
+  {
+   "osm": "way/1039741769",
+   "nome": "Creche Antônio Manoel dos Santos",
+   "categoria": "infantil",
+   "lat": -27.136225,
+   "lng": -48.531137
+  },
+  {
+   "osm": "way/1039741770",
+   "nome": "Unidade Básica de Saúde Manoel José Domingos",
+   "categoria": "saude",
+   "lat": -27.136196,
+   "lng": -48.530998
+  },
+  {
+   "osm": "way/1039741796",
+   "nome": "Unidade Básica de Saúde João Tomaz Ambrósio",
+   "categoria": "saude",
+   "lat": -27.199095,
+   "lng": -48.63519
+  },
+  {
+   "osm": "way/1039741799",
+   "nome": "Escola Fidélis Antônio Garcia",
+   "categoria": "educacao",
+   "lat": -27.197053,
+   "lng": -48.634985
+  },
+  {
+   "osm": "way/1039741807",
+   "nome": "Creche Isa Henning Timmermans",
+   "categoria": "infantil",
+   "lat": -27.190135,
+   "lng": -48.634766
+  },
+  {
+   "osm": "way/1039741881",
+   "nome": "Escola Pedro Alemão Antônio Richarti",
+   "categoria": "educacao",
+   "lat": -27.186488,
+   "lng": -48.601418
+  },
+  {
+   "osm": "way/1039983093",
+   "nome": "Creche Estela Machado dos Santos",
+   "categoria": "infantil",
+   "lat": -27.159366,
+   "lng": -48.579315
+  },
+  {
+   "osm": "way/1039983095",
+   "nome": "Escola Olinda Peixoto",
+   "categoria": "educacao",
+   "lat": -27.151316,
+   "lng": -48.59092
+  }
+ ]
+}

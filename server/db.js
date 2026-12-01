@@ -62,6 +62,28 @@ const MIGRATIONS = [
     created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
   );
   `,
+  // 2) Mapa Municipal: equipamentos públicos.
+  `
+  CREATE TABLE equipamentos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    categoria TEXT NOT NULL,
+    lat REAL,
+    lng REAL,
+    endereco TEXT,
+    bairro TEXT,
+    cep TEXT,
+    telefone TEXT,
+    horario TEXT,
+    observacoes TEXT,
+    fonte TEXT,
+    osm_id TEXT,
+    posicao_conferida INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+  );
+  CREATE INDEX idx_equip_categoria ON equipamentos(categoria);
+  `,
 ];
 
 db.exec('CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL)');

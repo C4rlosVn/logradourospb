@@ -16,10 +16,11 @@ app.set('trust proxy', 'loopback');
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('Referrer-Policy', 'same-origin');
+  // Envia só a origem (sem o caminho) para outros sites: o OpenStreetMap exige Referer nas imagens do mapa.
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    "default-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
   );
   next();
 });
@@ -498,6 +499,9 @@ app.get(
   })
 );
 
+// Mapa Municipal: equipamentos públicos (ver server/equipamentos.js).
+require('./equipamentos').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+
 // Importação de PDFs de leis em lote (ver server/lote.js).
 require('./lote').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
 
@@ -549,6 +553,7 @@ app.get('/api/importacao/historico', auth.exigirLogin, (_req, res) => {
 /* Arquivos estáticos e erros                                          */
 /* ------------------------------------------------------------------ */
 
+app.use('/vendor/leaflet', express.static(path.join(path.dirname(require.resolve('leaflet')), '')));
 app.get('/vendor/chart.umd.js', (_req, res) => res.sendFile(path.join(path.dirname(require.resolve('chart.js')), 'chart.umd.js')));
 app.use(express.static(path.join(__dirname, '..', 'public'), { index: 'index.html' }));
 app.use('/api', (_req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));

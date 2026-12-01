@@ -19,6 +19,11 @@ if (db.prepare('SELECT COUNT(*) n FROM logradouros').get().n === 0 && fs.existsS
   previa.repetidasNoArquivo.forEach((d) => console.log(`  - Linha ${d.linha} ("${d.nome}") idêntica à linha ${d.igualA}.`));
 }
 
+// Carga inicial do Mapa Municipal (equipamentos identificados no OpenStreetMap), só com a tabela vazia.
+const equip = require('./server/equipamentos');
+const nEquip = equip.cargaInicial(equip.ARQUIVO_INICIAL);
+if (nEquip) console.log(`Mapa Municipal: ${nEquip} equipamentos carregados do OpenStreetMap.`);
+
 app.listen(PORT, HOST, () => {
   console.log(`Sistema de Logradouros em http://localhost:${PORT}`);
 });
