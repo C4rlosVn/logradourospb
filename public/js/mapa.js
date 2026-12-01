@@ -198,7 +198,7 @@ function atualizar(el, enquadrar = false) {
       marcadores.set(e.id, m);
     }
     m.setLatLng([e.lat, e.lng]).setIcon(pino(e.categoria, e.posicao_conferida ? '' : 'a-conferir'));
-    m.bindPopup(() => painel(itens.find((x) => x.id === e.id)), { maxWidth: 320, minWidth: 260 });
+    m.bindPopup(() => painel(itens.find((x) => x.id === e.id)), { maxWidth: 340, minWidth: 290 });
   }
   if (enquadrar && marcadores.size) mapa.fitBounds(window.L.featureGroup([...marcadores.values()]).getBounds().pad(0.15), { maxZoom: 16 });
 }
@@ -213,8 +213,8 @@ function painel(e) {
     <dl>${linha('Endereço', e.endereco)}${linha('Bairro', e.bairro)}${linha('CEP', e.cep)}${linha('Telefone', e.telefone)}${linha('Horário', e.horario)}${e.observacoes ? linha('Observações', e.observacoes) : ''}</dl>
     <div class="painel-acoes">
       <button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${e.id}">${ic('editar')}Editar</button>
-      <button type="button" class="btn btn-pequeno" data-pop="mover" data-id="${e.id}">${ic('mover')}Reposicionar</button>
-      ${e.posicao_conferida ? '' : `<button type="button" class="btn btn-pequeno" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar posição</button>`}
+      <button type="button" class="btn btn-pequeno" title="Reposicionar o alfinete" data-pop="mover" data-id="${e.id}">${ic('mover')}Mover</button>
+      ${e.posicao_conferida ? '' : `<button type="button" class="btn btn-pequeno" title="Confirmar que a posição está correta" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar</button>`}
     </div></div>`;
 }
 
@@ -226,13 +226,21 @@ function focar(el, id) {
   if (!m) return;
   mapa.closePopup();
   el.querySelector('#m-mapa').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  // Vai direto ao alfinete (sem animação) com uma folga acima para o painel e só então abre o painel.
-  // Abrir o painel durante uma animação fazia o mapa parar fora do ponto.
-  const zoom = Math.max(mapa.getZoom(), 17);
-  const folga = Math.min(140, mapa.getSize().y / 4);
-  const alvo = mapa.unproject(mapa.project([e.lat, e.lng], zoom).subtract([0, folga]), zoom);
-  mapa.setView(alvo, zoom, { animate: false });
+  // Põe o alfinete exatamente no centro do mapa (sem animação) e só então abre o painel.
+  // O painel não desloca o mapa quando cabe acima do alfinete; em mapas baixos (celular) ele ajusta.
+  const zoom = Math.max(mapa.getZoom(), 18);
+  mapa.setView([e.lat, e.lng], zoom, { animate: false });
+  const popup = m.getPopup();
+  if (popup) popup.options.autoPan = mapa.getSize().y < 640;
   m.openPopup();
+  // Destaque piscante para deixar claro qual é o alfinete.
+  const icone = m.getElement();
+  if (icone) {
+    icone.classList.remove('pino-destaque');
+    void icone.offsetWidth;
+    icone.classList.add('pino-destaque');
+    setTimeout(() => icone.classList.remove('pino-destaque'), 2400);
+  }
 }
 
 /* ----- modos: novo alfinete e reposicionar ----- */

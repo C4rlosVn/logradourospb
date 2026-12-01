@@ -575,3 +575,19 @@ mark { background: #fff2b3; color: inherit; border-radius: 3px; padding: 0 1px; 
 
 .mapa-aviso.erro { background: var(--perigo-fundo); color: var(--perigo); border-color: #f1c3b5; }
 .mapa-aviso.erro > .icone { color: var(--perigo); }
+
+/* Alfinete escolhido na lista: anel pulsando por alguns segundos */
+.pino-destaque { z-index: 1000 !important; }
+.pino-destaque .pino { animation: pino-pulso 0.8s ease-out 3; }
+@keyframes pino-pulso {
+  0% { box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 0 0 0 rgba(255, 203, 4, .9); }
+  100% { box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 0 0 18px rgba(255, 203, 4, 0); }
+}
+
+/* Painel do alfinete compacto, para caber acima do alfinete centralizado */
+.leaflet-popup-content { margin: 12px 14px; }
+.painel-eq h3 { font-size: var(--fs-md); margin: 4px 0 2px; }
+.painel-aviso { padding: 4px 8px; margin: 4px 0; }
+.painel-eq dl { gap: 1px 8px; margin: 6px 0 8px; font-size: 12.5px; }
+.painel-acoes { flex-wrap: nowrap; }
+.painel-acoes .btn { height: 30px; padding: 0 10px; gap: 5px; }

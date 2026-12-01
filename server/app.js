@@ -555,7 +555,8 @@ app.get('/api/importacao/historico', auth.exigirLogin, (_req, res) => {
 
 app.use('/vendor/leaflet', express.static(path.join(path.dirname(require.resolve('leaflet')), '')));
 app.get('/vendor/chart.umd.js', (_req, res) => res.sendFile(path.join(path.dirname(require.resolve('chart.js')), 'chart.umd.js')));
-app.use(express.static(path.join(__dirname, '..', 'public'), { index: 'index.html' }));
+// Arquivos da interface: o navegador sempre confere se há versão nova (evita usar JS/CSS antigos após atualizações).
+app.use(express.static(path.join(__dirname, '..', 'public'), { index: 'index.html', setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
 app.use('/api', (_req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 
 app.use((err, _req, res, _next) => {
