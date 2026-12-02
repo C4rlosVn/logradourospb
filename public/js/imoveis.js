@@ -4,6 +4,8 @@ import { esc, ic, fold, api, toast, abrirModal, mostrarErro, ocupado, fmtNum, co
 const METODOS = {
   coordenadas: { nome: 'Localização por coordenadas', curto: 'Por coordenadas', cor: '#1e8e3e' },
   endereco: { nome: 'Localização aproximada por endereço', curto: 'Aproximada por endereço', cor: '#d9a100' },
+  manual: { nome: 'Posicionados manualmente', curto: 'Posicionado manualmente', cor: '#0072bc' },
+  sem_localizacao: { nome: 'Sem localização — clique para posicionar', curto: 'Sem localização', cor: '#7a8592' },
 };
 const CENTRO = [-27.162, -48.585];
 
@@ -67,6 +69,7 @@ export async function renderImoveis(el) {
         <div class="mapa-legenda" aria-label="Legenda">
           <span><i class="ponto" style="background:${METODOS.coordenadas.cor}"></i>Por coordenadas</span>
           <span><i class="ponto" style="background:${METODOS.endereco.cor}"></i>Aproximada por endereço</span>
+          <span><i class="ponto" style="background:${METODOS.manual.cor}"></i>Posicionado manualmente</span>
         </div>
         <div id="i-mapa" class="mapa" role="region" aria-label="Mapa dos imóveis da Prefeitura"></div>
       </section>
@@ -99,12 +102,16 @@ export async function renderImoveis(el) {
   $('#i-met').addEventListener('change', (e) => ((f.metodo = e.target.value), atualizar(el, true)));
   $('#i-grupos').addEventListener('click', (e) => {
     const b = e.target.closest('[data-im]');
-    if (b) focar(el, Number(b.dataset.im));
+    if (!b) return;
+    const i = itens.find((x) => x.id === Number(b.dataset.im));
+    if (i?.lat == null) iniciarPosicionar(el, i);
+    else focar(el, i.id);
   });
   $('#i-aviso').addEventListener('click', (e) => {
     const b = e.target.closest('[data-aviso]');
     if (b?.dataset.aviso === 'salvar') salvarPosicao(el);
     if (b?.dataset.aviso === 'cancelar') cancelarMover(el);
+    if (b?.dataset.aviso === 'editar') formulario(el, itens.find((x) => x.id === movendo?.id));
   });
   mapa.on('popupopen', (ev) => ev.popup.getElement().addEventListener('click', (e) => {
     const b = e.target.closest('[data-pop]');
@@ -121,7 +128,7 @@ function atualizar(el, enquadrar = false) {
   const lista = filtrados();
   const porMet = (k) => itens.filter((i) => i.metodo === k).length;
   el.querySelector('#i-resumo').innerHTML = `<strong>${fmtNum(lista.length)}</strong> de ${fmtNum(itens.length)} imóveis ·
-    ${fmtNum(porMet('coordenadas'))} por coordenadas · ${fmtNum(porMet('endereco'))} aproximados`;
+    ${fmtNum(porMet('coordenadas'))} por coordenadas · ${fmtNum(porMet('endereco'))} aproximados${porMet('manual') ? ` · ${fmtNum(porMet('manual'))} posicionados à mão` : ''}${porMet('sem_localizacao') ? ` · <strong>${fmtNum(porMet('sem_localizacao'))} sem localização</strong>` : ''}`;
   const grupos = Object.keys(METODOS).map((k) => [k, lista.filter((i) => i.metodo === k).sort((a, b) => collator.compare(a.matricula, b.matricula))]).filter(([, l]) => l.length);
   el.querySelector('#i-grupos').innerHTML = grupos.length
     ? grupos.map(([k, l]) => `
@@ -131,7 +138,7 @@ function atualizar(el, enquadrar = false) {
             <strong>Matrícula ${esc(i.matricula)}</strong>
             <small>${i.inscricao ? 'Inscrição ' + esc(i.inscricao) : '<span class="nao-informado">Inscrição não informada</span>'}</small>
             <small>${esc(i.referencia || '')}</small>
-            ${i.posicao_ajustada ? `<span class="selo ok">${ic('ok')}Posição ajustada</span>` : ''}
+            ${i.lat == null ? `<span class="selo">${ic('mover')}Clique para posicionar no mapa</span>` : i.posicao_ajustada && i.metodo !== 'manual' ? `<span class="selo ok">${ic('ok')}Posição ajustada</span>` : ''}
           </button>`).join('')}
       </details>`).join('')
     : '<div class="sem-resultados">Nenhum imóvel encontrado.</div>';
@@ -162,16 +169,18 @@ function atualizar(el, enquadrar = false) {
 
 function painel(i) {
   const met = METODOS[i.metodo];
-  const local = i.metodo === 'coordenadas'
-    ? (i.perimetro ? 'Perímetro desenhado a partir dos vértices informados.' : 'Vértice do perímetro registrado na matrícula (UTM SIRGAS 2000, convertido). Não é o centro do terreno.')
+  const local = i.perimetro ? 'Perímetro desenhado a partir dos vértices informados.'
+    : i.metodo === 'coordenadas' ? 'Vértice do perímetro registrado na matrícula (UTM SIRGAS 2000, convertido). Não é o centro do terreno.'
+    : i.metodo === 'manual' ? 'Posicionado manualmente no mapa (a via da matrícula não foi encontrada no OpenStreetMap).'
     : `Aproximada pelo traçado da via ${esc((i.via_osm || '').replace(/\s*\(way\/\d+\)/, ''))} no OpenStreetMap. Não indica o lote.`;
   return `<div class="painel-eq">
-    <span class="painel-cat" style="--cor:${met.cor}">${ic('imovel')}${met.curto}${i.posicao_ajustada ? ' · posição ajustada' : ''}</span>
+    <span class="painel-cat" style="--cor:${met.cor}">${ic('imovel')}${met.curto}${i.posicao_ajustada && i.metodo !== 'manual' ? ' · posição ajustada' : ''}</span>
     <h3>Matrícula ${esc(i.matricula)}</h3>
     <dl>
       <dt>Inscrição</dt><dd>${i.inscricao ? esc(i.inscricao) : '<span class="nao-informado">Não informada</span>'}</dd>
       <dt>Referência</dt><dd>${esc(i.referencia || '')}</dd>
       <dt>Localização</dt><dd>${local}</dd>
+      ${i.obs_relatorio ? `<dt>Relatório</dt><dd>${esc(i.obs_relatorio)}</dd>` : ''}
       ${i.observacoes ? `<dt>Observações</dt><dd>${esc(i.observacoes)}</dd>` : ''}
     </dl>
     <div class="painel-acoes">
@@ -218,8 +227,33 @@ function iniciarMover(el, i) {
   aviso(el, `${ic('mover')}<span>Arraste o alfinete da <strong>matrícula ${esc(i.matricula)}</strong> até o local correto.</span>
     <button class="btn btn-pequeno btn-primario" data-aviso="salvar">Salvar posição</button><button class="btn btn-pequeno" data-aviso="cancelar">Cancelar</button>`);
 }
+/** Imóvel sem localização: clique no mapa para colocar o alfinete, ajuste arrastando e salve. */
+function iniciarPosicionar(el, i) {
+  cancelarMover(el);
+  movendo = { id: i.id, novo: true, marcador: null };
+  movendo.aoClicar = (e) => {
+    if (!movendo?.novo) return;
+    if (!movendo.marcador) {
+      movendo.marcador = window.L.marker(e.latlng, { icon: pino('manual'), draggable: true, title: 'Matrícula ' + i.matricula }).addTo(mapa);
+      el.querySelector('[data-aviso="salvar"]').disabled = false;
+    } else movendo.marcador.setLatLng(e.latlng);
+  };
+  mapa.on('click', movendo.aoClicar);
+  mapa.getContainer().classList.add('posicionando');
+  el.querySelector('#i-mapa').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  aviso(el, `${ic('mover')}<span><strong>Matrícula ${esc(i.matricula)}</strong> (${esc(i.referencia || '')}): clique no mapa no local do imóvel; depois arraste para ajustar.</span>
+    <button class="btn btn-pequeno btn-primario" data-aviso="salvar" disabled>Salvar posição</button><button class="btn btn-pequeno" data-aviso="editar">Editar dados</button><button class="btn btn-pequeno" data-aviso="cancelar">Cancelar</button>`);
+}
 function encerrarMover(el) {
   if (!movendo) return;
+  if (movendo.novo) {
+    mapa.off('click', movendo.aoClicar);
+    mapa.getContainer().classList.remove('posicionando');
+    if (movendo.marcador) mapa.removeLayer(movendo.marcador);
+    movendo = null;
+    aviso(el, '');
+    return;
+  }
   const m = marcadores.get(movendo.id);
   m?.dragging.disable();
   m?.getElement()?.classList.remove('arrastando');
@@ -227,12 +261,14 @@ function encerrarMover(el) {
   aviso(el, '');
 }
 function cancelarMover(el) {
-  if (movendo) marcadores.get(movendo.id)?.setLatLng(movendo.original);
+  if (movendo && !movendo.novo) marcadores.get(movendo.id)?.setLatLng(movendo.original);
   encerrarMover(el);
 }
 async function salvarPosicao(el) {
   const { id } = movendo;
-  const p = marcadores.get(id).getLatLng();
+  const m = movendo.novo ? movendo.marcador : marcadores.get(id);
+  if (!m) return;
+  const p = m.getLatLng();
   encerrarMover(el);
   await salvar(el, id, { lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) }, 'Posição salva.').catch(() => {});
 }

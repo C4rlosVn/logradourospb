@@ -8,9 +8,9 @@ const { lerVertices, dentroDePortoBelo } = require('./utm');
 
 const ARQUIVO_INICIAL = path.join(__dirname, '..', 'planilha-inicial', 'imoveis-matriculas.json');
 
-/** Carga inicial: só com a tabela vazia. Matrícula é única (não duplica). */
+/** Carga inicial: acrescenta só matrículas novas (matrícula é única; nada já cadastrado é alterado). */
 function cargaInicial(arquivo = ARQUIVO_INICIAL) {
-  if (db.prepare('SELECT COUNT(*) n FROM imoveis').get().n > 0 || !fs.existsSync(arquivo)) return 0;
+  if (!fs.existsSync(arquivo)) return 0;
   const { imoveis } = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
   const ins = db.prepare(`INSERT OR IGNORE INTO imoveis (matricula, referencia, documento, metodo, lat, lng, coordenada_registrada, via_osm, obs_relatorio)
     VALUES (?,?,?,?,?,?,?,?,?)`);
@@ -35,11 +35,12 @@ function registrar(app, { exigirLogin, wrap, falha }) {
     if (inscricao && inscricao.length > 60) falha('Inscrição imobiliária muito longa.');
     const observacoes = clean(b.observacoes) ? String(b.observacoes).trim().slice(0, 2000) : null;
 
-    let { lat, lng, posicao_ajustada: ajustada, perimetro } = atual;
+    let { lat, lng, posicao_ajustada: ajustada, perimetro, metodo } = atual;
     if (b.lat !== undefined && b.lng !== undefined) {
       const p = { lat: Number(b.lat), lng: Number(b.lng) };
       if (!dentroDePortoBelo(p)) falha('A posição está fora de Porto Belo.');
       if (p.lat !== lat || p.lng !== lng) ajustada = 1;
+      if (metodo === 'sem_localizacao') metodo = 'manual'; // posicionado à mão no mapa
       ({ lat, lng } = p);
     }
     // Perímetro informado como vértices UTM (SIRGAS 2000, fuso 22S), um par por linha.
@@ -52,8 +53,8 @@ function registrar(app, { exigirLogin, wrap, falha }) {
         perimetro = JSON.stringify(r.pontos);
       }
     }
-    db.prepare(`UPDATE imoveis SET inscricao=?, observacoes=?, lat=?, lng=?, posicao_ajustada=?, perimetro=?, updated_at=datetime('now','localtime') WHERE id=?`)
-      .run(inscricao, observacoes, lat, lng, ajustada, perimetro, id);
+    db.prepare(`UPDATE imoveis SET inscricao=?, observacoes=?, lat=?, lng=?, posicao_ajustada=?, perimetro=?, metodo=?, updated_at=datetime('now','localtime') WHERE id=?`)
+      .run(inscricao, observacoes, lat, lng, ajustada, perimetro, metodo, id);
     res.json(publico(db.prepare('SELECT * FROM imoveis WHERE id = ?').get(id)));
   }));
 }

@@ -143,6 +143,17 @@
    "via_osm": "Rua Capitão Gualberto Leal Nunes (way/83865881)"
   },
   {
+   "matricula": "1.541",
+   "referencia": "Rua da República — Porto Belo",
+   "documento": "https://drive.google.com/file/d/1FdlGbpmn1kMN7QdFAaGh1rRViSyJ4fkr/view?usp=drivesdk",
+   "obs_relatorio": "",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
    "matricula": "6.602",
    "referencia": "Av. Governador Celso Ramos — Porto Belo",
    "documento": "https://drive.google.com/file/d/1b2EtJdO9Z6a-y-bWZly6mWDBDlh0ypvy/view?usp=drivesdk",
@@ -231,6 +242,28 @@
    "via_osm": "Rua Mário Padilha (way/308643104)"
   },
   {
+   "matricula": "13.749",
+   "referencia": "Rua Moreira César / Rua Lauro Müller — Centro",
+   "documento": "https://drive.google.com/file/d/1ULszADCcG9uAiWu3wGXDdpSMdG6nHfCD/view?usp=drivesdk",
+   "obs_relatorio": "",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
+   "matricula": "13.860",
+   "referencia": "Rua Lauro Müller — Centro",
+   "documento": "https://drive.google.com/file/d/1s3TLZfFD9ccDa81dOUcky9ickPQiU9Fn/view?usp=drivesdk",
+   "obs_relatorio": "",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
    "matricula": "13.888",
    "referencia": "Av. Francisco Severiano dos Santos / Rua das Samaquaias — Eldorado, Vila Nova",
    "documento": "https://drive.google.com/file/d/1ypx82qUNYOs2P0KWvNct83fgbK90CAA9/view?usp=drivesdk",
@@ -240,6 +273,39 @@
    "lat": -27.161567,
    "lng": -48.564031,
    "via_osm": "Avenida Francisco Severiano dos Santos (way/258717880)"
+  },
+  {
+   "matricula": "13.941",
+   "referencia": "Rua Manoel João Jaques — Eldorado, Vila Nova",
+   "documento": "https://drive.google.com/file/d/1S5c5GRd8HJ2uc_a0SUg4HfWe6ytSw1RL/view?usp=drivesdk",
+   "obs_relatorio": "Área verde.",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
+   "matricula": "13.942",
+   "referencia": "Rua das Samaquaias — Eldorado, Vila Nova",
+   "documento": "https://drive.google.com/file/d/1xpXfKBhqKGYzyNOIzPSpN87bx2Rqdast/view?usp=drivesdk",
+   "obs_relatorio": "Área verde; conferir grafia do logradouro.",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
+   "matricula": "13.945",
+   "referencia": "Rua Manoel João Jaques (antiga Rua 9) — Eldorado, Vila Nova",
+   "documento": "https://drive.google.com/file/d/1FYPNKsmtZ-XZ66lZ4d013PmzD7nlclZU/view?usp=drivesdk",
+   "obs_relatorio": "",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
   },
   {
    "matricula": "13.946",
@@ -330,6 +396,17 @@
    "via_osm": "Rua José Manoel Serpa (way/156175787) — nome com grafia diferente do relatório, conferir"
   },
   {
+   "matricula": "17.295",
+   "referencia": "Rua Projetada 03 / Rua Casal Luxo — Village Baleia Branca, Centro",
+   "documento": "https://drive.google.com/file/d/1IFJdN4socPoJ5NJMJEglteJumiy8Tfdq/view?usp=drivesdk",
+   "obs_relatorio": "Área de praça.",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
+  },
+  {
    "matricula": "17.296",
    "referencia": "Rua Vereador Marçal Manoel da Silva, 64 — Centro",
    "documento": "https://drive.google.com/file/d/1z0MpTIKnSJGjwz23yh0uNw2m6KToALd5/view?usp=drivesdk",
@@ -339,6 +416,17 @@
    "lat": -27.158296,
    "lng": -48.547018,
    "via_osm": "Rua Vereador Marçal Manoel da Silva (way/258717866)"
+  },
+  {
+   "matricula": "17.301",
+   "referencia": "Rua Casal Luxo — Village Baleia Branca, Centro",
+   "documento": "https://drive.google.com/file/d/1LDrZgQP9sCB0m2iV5hRgKpUTj1e-_Frs/view?usp=drivesdk",
+   "obs_relatorio": "",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
   },
   {
    "matricula": "17.673",
@@ -416,6 +504,17 @@
    "lat": -27.157111,
    "lng": -48.586953,
    "via_osm": "Avenida Governador Celso Ramos (way/463880645)"
+  },
+  {
+   "matricula": "29.077",
+   "referencia": "Estrada Estadual Itajaí–Florianópolis — Jardim Regina, Perequê",
+   "documento": "https://drive.google.com/file/d/1kKL_18XJ8Hbkr7Bih0AoMkzjYY9MFmie/view?usp=drivesdk",
+   "obs_relatorio": "Denominação histórica; lote 06, quadra B.",
+   "coordenada_registrada": null,
+   "metodo": "sem_localizacao",
+   "lat": null,
+   "lng": null,
+   "via_osm": null
   },
   {
    "matricula": "29.383",

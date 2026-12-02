@@ -2,6 +2,7 @@
 // Gera planilha-inicial/imoveis-matriculas.json a partir do relatório de matrículas (HTML) e das vias do OpenStreetMap.
 // - Seção 1 (com coordenadas): converte o vértice UTM (SIRGAS 2000, fuso 22S) em latitude/longitude.
 // - Seção 2 (logradouro identificado): posição aproximada sobre o traçado da via no OpenStreetMap.
+// - Via não encontrada no OpenStreetMap: entra sem localização, para posicionar à mão.
 // - Referências genéricas e "somente localidade" não são importadas. Matrículas repetidas entram uma vez.
 // Uso: node scripts/gerar-imoveis.js <relatorio.html> <vias-osm.json>
 const fs = require('node:fs');
@@ -103,7 +104,13 @@ for (const r of [...comCoord.filter((x) => rel.coordenadaInconsistente.includes(
     }
   }
   if (!v) {
+    // Via não encontrada no mapa: entra sem localização (posicionamento manual), nunca com coordenada inventada.
     rel.viaNaoEncontrada.push(`${r.matricula}: ${nome}`);
+    imoveis.set(r.matricula, {
+      matricula: r.matricula, referencia: r.ref, documento: r.doc, obs_relatorio: r.obs,
+      coordenada_registrada: r.coord && !/Não identificadas/.test(r.coord) ? r.coord : null,
+      metodo: 'sem_localizacao', lat: null, lng: null, via_osm: null,
+    });
     continue;
   }
   const p = pontoDaVia(v);

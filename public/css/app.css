@@ -551,6 +551,7 @@ mark { background: #fff2b3; color: inherit; border-radius: 3px; padding: 0 1px; 
 .pino .icone { width: 17px; height: 17px; transform: rotate(45deg); }
 .pino.a-conferir { outline: 2px dashed var(--pb-sol); outline-offset: 2px; }
 .arrastando .pino { box-shadow: 0 8px 18px rgba(0, 0, 0, .4); transform: rotate(-45deg) scale(1.15); }
+.mapa.posicionando, .mapa.posicionando .leaflet-interactive { cursor: crosshair; }
 .pino-mini { width: 24px; height: 24px; border-width: 1.5px; box-shadow: none; flex: none; }
 .pino-mini .icone { width: 13px; height: 13px; }
 /* Painel do alfinete */
