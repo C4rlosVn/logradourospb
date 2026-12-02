@@ -4,7 +4,7 @@ import { esc, ic, api, toast, abrirModal, mostrarErro, ocupado } from './util.js
 // Conjuntos prontos, para não marcar uma a uma.
 const MODELOS = {
   'Só consulta': [],
-  'Edição': ['logradouros', 'leis', 'mapa', 'imoveis', 'exportar', 'historico'],
+  'Edição': ['logradouros', 'leis', 'mapa', 'imoveis', 'exportar'],
   'Tudo': null,
 };
 let dados = { permissoes: {}, usuarios: [] };

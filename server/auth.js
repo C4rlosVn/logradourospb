@@ -15,7 +15,6 @@ const PERMISSOES = {
   importar: 'Importar planilhas e PDFs em lote',
   exportar: 'Exportar para Excel e CSV',
   excluir: 'Excluir logradouros, leis e estabelecimentos',
-  historico: 'Ver o histórico de alterações',
 };
 function lerPermissoes(u) {
   if (u.admin) return Object.keys(PERMISSOES);

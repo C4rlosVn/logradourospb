@@ -825,23 +825,39 @@ a.indicador:hover, .pendencia:hover { box-shadow: var(--sombra-elevada); }
 @media (max-width: 640px) { .us-item { flex-direction: column; align-items: stretch; } }
 
 /* Clima de Natal (dezembro a 6 de janeiro): cores institucionais, sem atrapalhar os cliques */
-.natal-luzes { position: absolute; top: 0; left: 0; right: 0; height: 16px; display: flex; justify-content: space-between; padding: 0 10px; overflow: hidden; pointer-events: none; z-index: 1; border-top: 2px solid rgba(0, 61, 102, .55); }
-.natal-luzes i { flex: none; width: 7px; height: 10px; margin-top: 1px; border-radius: 40% 40% 50% 50%; background: var(--luz); box-shadow: 0 0 7px var(--luz); animation: natal-pisca 2.4s ease-in-out infinite; --luz: var(--pb-sol); }
-.natal-luzes i:nth-child(2n) { margin-top: 3px; }
-.natal-luzes i:nth-child(4n+2) { --luz: var(--pb-cultura); animation-delay: -.6s; }
-.natal-luzes i:nth-child(4n+3) { --luz: var(--pb-natureza); animation-delay: -1.2s; }
-.natal-luzes i:nth-child(4n) { --luz: var(--pb-pesca); animation-delay: -1.8s; }
-@keyframes natal-pisca { 50% { opacity: .35; box-shadow: none; } }
+.natal-luzes { position: absolute; top: 0; left: 0; right: 0; height: 36px; display: flex; overflow: hidden; pointer-events: none; z-index: 1; }
+.natal-luzes svg { flex: none; width: 120px; height: 36px; overflow: visible; }
+.natal-l ellipse { fill: var(--luz); filter: drop-shadow(0 0 4px var(--luz)); animation: natal-pisca 2.4s ease-in-out infinite; animation-delay: var(--a, 0s); }
+.natal-l0 { --luz: var(--pb-sol); } .natal-l1 { --luz: var(--pb-cultura); --a: -.6s; } .natal-l2 { --luz: #14d6a4; --a: -1.2s; } .natal-l3 { --luz: var(--pb-pesca); --a: -1.8s; }
+@keyframes natal-pisca { 50% { opacity: .4; filter: none; } }
 .natal-neve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
-.natal-neve i { position: absolute; top: -8px; width: var(--t); height: var(--t); border-radius: 50%; background: #fff; opacity: .55; animation: natal-cai var(--d) linear var(--a) infinite; }
-@keyframes natal-cai { 50% { transform: translate(14px, 50cqh); } to { transform: translate(-6px, calc(100cqh + 16px)); } }
+.natal-neve i { position: absolute; top: -20px; width: var(--t); height: var(--t); border-radius: 50%; background: #fff; opacity: .5; animation: natal-cai var(--d) linear var(--a) infinite; }
+.natal-neve i.floco { background: none; opacity: .6; }
+.natal-neve i .icone { display: block; width: 100%; height: 100%; color: #fff; }
+@keyframes natal-cai { 50% { transform: translate(14px, 50cqh) rotate(90deg); } to { transform: translate(-6px, calc(100cqh + 40px)) rotate(180deg); } }
+.natal-cena { position: absolute; right: 36px; bottom: 16px; height: calc(100% - 52px); max-height: 168px; pointer-events: none; }
+.boas-vindas:has(.natal-cena) { padding-top: 46px; padding-right: 250px; min-height: 200px; }
+.natal-bola { animation: natal-brilho 2.2s ease-in-out infinite; animation-delay: var(--a); }
+.natal-estrela { filter: drop-shadow(0 0 6px rgba(255, 203, 4, .9)); animation: natal-brilho 1.8s ease-in-out infinite; }
+@keyframes natal-brilho { 50% { opacity: .6; } }
+.natal-pendentes { position: absolute; top: 0; right: 40px; display: flex; gap: 22px; pointer-events: none; }
+.natal-pendentes span { width: 38px; height: calc(var(--h) + 44px); transform-origin: top center; animation: natal-balanca 4s ease-in-out infinite; animation-delay: var(--a); background: linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, .6)) top center / 1.5px var(--h) no-repeat; }
+.natal-pendentes svg { display: block; width: 38px; margin-top: calc(var(--h) - 4px); }
+@keyframes natal-balanca { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.lateral:has(> .natal-luzes) .lateral-marca { padding-top: 44px; }
+.login-marca:has(> .natal-luzes) { padding-top: 64px; }
 .natal-msg { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); font-size: var(--fs-sm); font-weight: 600; }
 .natal-msg .icone { width: 16px; height: 16px; color: var(--pb-sol); }
-.lateral > .natal-luzes { position: absolute; }
 .menu-natal { display: flex; align-items: center; gap: var(--e-2); margin: 0 var(--e-4) var(--e-2); padding: 8px var(--e-3); border: 0; border-radius: var(--raio-sm); background: none; color: rgba(255, 255, 255, .78); font-size: var(--fs-xs); text-align: left; cursor: pointer; }
 .menu-natal[hidden] { display: none; }
 .menu-natal:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 .menu-natal .icone { width: 16px; height: 16px; color: var(--pb-sol); }
-@media (max-width: 640px) { .natal-luzes i:nth-child(n+15) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .natal-neve { display: none; } .natal-luzes i { animation: none; } }
-@media print { .natal-luzes, .natal-neve, .natal-msg { display: none !important; } }
+@media (max-width: 1100px) { .natal-pendentes { right: 16px; gap: 10px; } .natal-pendentes span:nth-child(n+4) { display: none; } }
+@media (max-width: 900px) {
+  .natal-pendentes { display: none; }
+  .natal-cena { height: 84px; right: 12px; bottom: 22px; }
+  .boas-vindas:has(.natal-cena) { padding: 44px 20px 118px; min-height: 0; }
+  .login-marca:has(> .natal-luzes) { padding-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .natal-neve { display: none; } .natal-l ellipse, .natal-bola, .natal-estrela, .natal-pendentes span { animation: none; } }
+@media print { .natal-luzes, .natal-neve, .natal-msg, .natal-cena, .natal-pendentes { display: none !important; } }

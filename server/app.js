@@ -555,7 +555,7 @@ app.get(
 );
 
 // Histórico: registro de auditoria (ver server/auditoria.js).
-auditoria.registrar(app, { exigir: auth.exigir, wrap, falha });
+auditoria.registrar(app, { exigirAdmin: auth.exigirAdmin, wrap, falha });
 
 // Usuários e permissões: só o administrador (ver server/usuarios.js).
 require('./usuarios').registrar(app, { wrap, falha });

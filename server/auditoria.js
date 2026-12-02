@@ -54,15 +54,14 @@ function usuario(quem, acao, u, campos, origem) {
   gravar(quem, acao, 'usuario', u.id, { nome: `${u.nome} (${u.usuario})`, campos, origem });
 }
 
-function registrar(app, { exigir, wrap, falha }) {
-  app.get('/api/auditoria', exigir('historico'), wrap((req, res) => {
+function registrar(app, { exigirAdmin, wrap, falha }) {
+  app.get('/api/auditoria', exigirAdmin, wrap((req, res) => {
     const q = req.query;
     const texto = (v) => (typeof v === 'string' ? v.trim() : '');
     const cond = [];
     const par = [];
     const onde = (sql, ...v) => (cond.push(sql), par.push(...v));
     const entidade = texto(q.entidade);
-    if (!req.usuario.admin) onde("entidade <> 'usuario'"); // mudanças de usuários e permissões: só o administrador vê
     if (entidade) {
       if (!TABELAS[entidade] && entidade !== 'usuario') falha('Tipo de registro inválido.');
       const id = Number(q.id);

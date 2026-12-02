@@ -1,6 +1,6 @@
 // Mapa Municipal: equipamentos públicos de Porto Belo sobre o OpenStreetMap (Leaflet).
 import { esc, ic, fold, irPara, api, toast, abrirModal, confirmar, mostrarErro, ocupado, fmtNum, collator, NAO_INFORMADO } from './util.js';
-import { pode, bairros as bairrosLogradouros } from './estado.js';
+import { estado, pode, bairros as bairrosLogradouros } from './estado.js';
 import { METODOS as METODOS_IMOVEL, abrirImovel } from './imoveis.js';
 
 export const CATEGORIAS = {
@@ -435,7 +435,7 @@ function painel(e) {
     <div class="painel-acoes">
       ${pode('mapa') ? `<button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${e.id}">${ic('editar')}Editar</button>
       <button type="button" class="btn btn-pequeno" title="Reposicionar o alfinete" data-pop="mover" data-id="${e.id}">${ic('mover')}Mover</button>` : ''}
-      ${pode('historico') ? `<a class="btn btn-pequeno" href="#/historico?entidade=equipamento&id=${e.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>` : ''}
+      ${estado.usuario?.admin ? `<a class="btn btn-pequeno" href="#/historico?entidade=equipamento&id=${e.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>` : ''}
       ${e.posicao_conferida || !pode('mapa') ? '' : `<button type="button" class="btn btn-pequeno" title="Confirmar que a posição está correta" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar</button>`}
     </div></div>`;
 }

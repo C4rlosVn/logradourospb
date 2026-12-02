@@ -106,7 +106,7 @@ Baseada no Manual de Identidade Visual de Porto Belo.
 
 ## Usuários e permissões
 
-O primeiro usuário do sistema é o **administrador**, e só há um. Só ele vê a aba **Usuários**, onde cria pessoas, libera permissões, desativa o acesso e redefine senhas (provisórias: a pessoa escolhe a própria no primeiro acesso). Consultar é de todos; o resto é por permissão, conferida no servidor em cada pedido: logradouros, leis, estabelecimentos, imóveis, importar, exportar, excluir e ver o histórico. Usuário criado pelo terminal (`npm.cmd run criar-usuario`) começa só com consulta. Se o administrador esquecer a senha, use `npm.cmd run redefinir-senha`.
+O primeiro usuário do sistema é o **administrador**, e só há um. Só ele vê a aba **Usuários**, onde cria pessoas, libera permissões, desativa o acesso e redefine senhas (provisórias: a pessoa escolhe a própria no primeiro acesso). Consultar é de todos; o resto é por permissão, conferida no servidor em cada pedido: logradouros, leis, estabelecimentos, imóveis, importar, exportar e excluir. O Histórico é só do administrador. Usuário criado pelo terminal (`npm.cmd run criar-usuario`) começa só com consulta. Se o administrador esquecer a senha, use `npm.cmd run redefinir-senha`.
 
 ## Histórico (auditoria)
 

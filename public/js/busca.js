@@ -1,6 +1,6 @@
 // Busca rápida (Ctrl+K): encontra páginas, logradouros, estabelecimentos e terrenos de qualquer tela.
 import { esc, ic, fold, api } from './util.js';
-import { estado, pode, temLei, nomeBairro } from './estado.js';
+import { estado, temLei, nomeBairro } from './estado.js';
 import { abrirImovel } from './imoveis.js';
 import { abrirNoMapa, CATEGORIAS } from './mapa.js';
 
@@ -11,7 +11,7 @@ const PAGINAS = [
   { t: 'Mapa Municipal', s: 'Equipamentos públicos e terrenos', icone: 'mapa-municipal', href: '#/mapa' },
   { t: 'Imóveis da Prefeitura', s: 'Matrículas do patrimônio municipal', icone: 'casa', href: '#/imoveis' },
   { t: 'Usuários', s: 'Pessoas e permissões de acesso', icone: 'usuario', href: '#/usuarios', ver: () => estado.usuario?.admin },
-  { t: 'Histórico', s: 'Quem alterou o quê, e quando', icone: 'historico', href: '#/historico', ver: () => pode('historico') },
+  { t: 'Histórico', s: 'Quem alterou o quê, e quando', icone: 'historico', href: '#/historico', ver: () => estado.usuario?.admin },
   { t: 'Atualizações', s: 'O que mudou no sistema', icone: 'novidades', href: '#/atualizacoes' },
 ];
 const LIMITE = 6;

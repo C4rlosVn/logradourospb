@@ -571,7 +571,7 @@ export function renderDetalhe(el, id) {
             ${l.observacoes ? `<p class="observacoes-texto">${esc(l.observacoes)}</p>` : '<p class="observacoes-texto nao-informado">Nenhuma observação registrada.</p>'}
           </div>
         </section>
-        ${pode('historico') ? `<section class="cartao cartao-historico">
+        ${estado.usuario?.admin ? `<section class="cartao cartao-historico">
           <div class="cartao-cab"><h2>${ic('historico')}Histórico</h2></div>
           <div class="cartao-corpo" id="d-historico"><p class="hist-nota">Carregando…</p></div>
         </section>` : ''}
@@ -589,7 +589,7 @@ export function renderDetalhe(el, id) {
     </div>
     <p class="impressao-rodape">Emitido em ${esc(emissao)} pelo Portal de Logradouros da Prefeitura Municipal de Porto Belo.</p>`;
 
-  if (pode('historico')) historicoResumo(el.querySelector('#d-historico'), 'logradouro', l.id);
+  if (estado.usuario?.admin) historicoResumo(el.querySelector('#d-historico'), 'logradouro', l.id);
   el.querySelector('#d-imprimir').onclick = () => window.print();
   el.querySelector('#d-editar')?.addEventListener('click', () => formLogradouro(l));
   el.querySelector('#d-obs')?.addEventListener('click', () => formObservacoes(l));

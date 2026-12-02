@@ -1,5 +1,5 @@
 import { esc, fecharModais } from './util.js';
-import { estado, pode, carregarSessao, carregarDados, aoMudar } from './estado.js';
+import { estado, carregarSessao, carregarDados, aoMudar } from './estado.js';
 import { renderUsuario, mostrarLogin, mostrarTrocaSenha, definirAoEntrar } from './sessao.js';
 import { iniciarNatal } from './natal.js';
 import { renderUsuarios } from './usuarios.js';
@@ -45,7 +45,7 @@ function render(trocouRota = true) {
   } else if (secao === 'usuarios' && estado.usuario.admin) {
     renderUsuarios(pagina);
     document.title = 'Usuários — Portal de Logradouros';
-  } else if (secao === 'historico' && pode('historico')) {
+  } else if (secao === 'historico' && estado.usuario?.admin) {
     renderHistorico(pagina, params);
     document.title = 'Histórico — Portal de Logradouros';
   } else if (secao === 'atualizacoes') {
@@ -79,7 +79,7 @@ async function entrarNoSistema() {
     return;
   }
   renderUsuario();
-  document.querySelector('.menu [data-rota="historico"]').hidden = !pode('historico');
+  document.querySelector('.menu [data-rota="historico"]').hidden = !estado.usuario.admin;
   document.querySelector('.menu [data-rota="usuarios"]').hidden = !estado.usuario.admin;
   if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/dashboard');
   if (!rotasLigadas) {

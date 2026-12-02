@@ -1,6 +1,5 @@
 // Histórico: registro de auditoria (quem criou, alterou ou excluiu o quê, com antes e depois).
 import { esc, ic, api, fmtNum, fmtBytes } from './util.js';
-import { estado } from './estado.js';
 import { CATEGORIAS } from './mapa.js';
 import { METODOS } from './imoveis.js';
 
@@ -75,7 +74,7 @@ export async function renderHistorico(el, params) {
         <div class="busca">${ic('busca')}<input class="campo" id="h-q" type="search" placeholder="Pesquisar por registro ou pessoa" value="${esc(f.q)}" autocomplete="off"></div></div>
       <div class="filtros">
         <div><label class="rotulo" for="h-usuario">Quem</label><select class="campo" id="h-usuario"><option value="">Todos</option></select></div>
-        <div><label class="rotulo" for="h-entidade">Registro</label><select class="campo" id="h-entidade"><option value="">Todos</option>${Object.entries(ENTIDADES).filter(([k]) => k !== 'usuario' || estado.usuario.admin).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
+        <div><label class="rotulo" for="h-entidade">Registro</label><select class="campo" id="h-entidade"><option value="">Todos</option>${Object.entries(ENTIDADES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
         <div><label class="rotulo" for="h-acao">Ação</label><select class="campo" id="h-acao"><option value="">Todas</option>${Object.entries(ACOES).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
         <div><label class="rotulo" for="h-de">De</label><input class="campo" id="h-de" type="date" value="${esc(f.de)}"></div>
         <div><label class="rotulo" for="h-ate">Até</label><input class="campo" id="h-ate" type="date" value="${esc(f.ate)}"></div>
