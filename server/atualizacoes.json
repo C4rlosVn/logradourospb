@@ -1,5 +1,14 @@
 [
   {
+    "id": 10,
+    "data": "2026-12-02",
+    "titulo": "Mais 55 leis, a conferir",
+    "itens": [
+      { "tipo": "novo", "texto": "57 ruas receberam a lei, com link do leis.org e PDF de transcrição (não é o documento original)." },
+      { "tipo": "novo", "texto": "Essas leis estão marcadas como \"A conferir\": use o filtro Lei a conferir em Logradouros. O motivo está na observação de cada uma." }
+    ]
+  },
+  {
     "id": 9,
     "data": "2026-12-02",
     "titulo": "Aba de atualizações e correções",
