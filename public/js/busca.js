@@ -10,6 +10,7 @@ const PAGINAS = [
   { t: 'Leis pendentes', s: 'Logradouros sem lei cadastrada', icone: 'lei', href: '#/logradouros?lei=sem' },
   { t: 'Mapa Municipal', s: 'Equipamentos públicos e terrenos', icone: 'mapa-municipal', href: '#/mapa' },
   { t: 'Imóveis da Prefeitura', s: 'Matrículas do patrimônio municipal', icone: 'casa', href: '#/imoveis' },
+  { t: 'Atualizações', s: 'O que mudou no sistema', icone: 'novidades', href: '#/atualizacoes' },
 ];
 const LIMITE = 6;
 
@@ -55,7 +56,7 @@ function procurar(q) {
       titulo: 'Estabelecimentos', total: eqs.length,
       itens: eqs.slice(0, LIMITE).map((e) => ({
         t: e.nome, s: [CATEGORIAS[e.categoria]?.curto, e.bairro].filter(Boolean).join(' · '), icone: 'eq-' + e.categoria, cor: CATEGORIAS[e.categoria]?.cor,
-        abrir: () => abrirNoMapa(e.nome),
+        abrir: () => abrirNoMapa(e),
       })),
     });
     const ims = extras.imoveis.filter((i) => casa(`matricula ${i.matricula} ${i.inscricao || ''} ${i.referencia || ''}`, [i.matricula, i.inscricao]));
@@ -102,6 +103,7 @@ export function abrirBusca() {
     aberto = null;
     [raizHtml.style.overflow, document.body.style.overflow] = overflowAntes;
     document.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('hashchange', fechar);
     anterior?.focus?.();
   };
   const marcar = (i) => {
@@ -154,6 +156,7 @@ export function abrirBusca() {
     else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
   };
   document.addEventListener('keydown', onKey, true);
+  window.addEventListener('hashchange', fechar); // botão Voltar do navegador fecha a busca
   input.addEventListener('input', desenhar);
   lista.addEventListener('mousemove', (e) => {
     const o = e.target.closest('[data-i]');

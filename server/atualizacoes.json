@@ -1,0 +1,85 @@
+[
+  {
+    "id": 9,
+    "data": "2026-12-02",
+    "titulo": "Aba de atualizações e correções",
+    "itens": [
+      { "tipo": "novo", "texto": "Esta aba Atualizações, com um aviso na tela quando o sistema é atualizado." },
+      { "tipo": "melhoria", "texto": "Importar PDFs de leis: o original entra no lugar da transcrição ou na lei que só tem link, sem trocar uma a uma." },
+      { "tipo": "melhoria", "texto": "Pesquisa encontra lei escrita com ponto (1.253) e nomes com apóstrofo (D'Aquino)." },
+      { "tipo": "melhoria", "texto": "Se a sessão expirar com um formulário aberto, ele volta preenchido depois que você entra de novo." },
+      { "tipo": "melhoria", "texto": "Alterar a senha encerra as suas sessões em outros computadores." },
+      { "tipo": "correcao", "texto": "Busca rápida abre o estabelecimento ou terreno mesmo se você já estiver no mapa, e liga a camada que estiver oculta." },
+      { "tipo": "correcao", "texto": "Painel Camadas não fica mais por cima das janelas, e o botão Voltar do navegador fecha a janela aberta." }
+    ]
+  },
+  {
+    "id": 8,
+    "data": "2026-12-02",
+    "titulo": "Bairros preenchidos",
+    "itens": [
+      { "tipo": "novo", "texto": "Bairro preenchido em 60 logradouros e 4 estabelecimentos, com a origem nas observações. 13 logradouros ficaram para definir." }
+    ]
+  },
+  {
+    "id": 7,
+    "data": "2026-12-02",
+    "titulo": "Endereços e telefones no Mapa Municipal",
+    "itens": [
+      { "tipo": "novo", "texto": "Endereço, telefone e horário de 29 estabelecimentos, com a fonte registrada em cada um." }
+    ]
+  },
+  {
+    "id": 6,
+    "data": "2026-12-02",
+    "titulo": "222 leis cadastradas",
+    "itens": [
+      { "tipo": "novo", "texto": "222 logradouros receberam a lei de denominação, com link do leis.org e PDF de transcrição (não é o documento original)." }
+    ]
+  },
+  {
+    "id": 5,
+    "data": "2026-12-02",
+    "titulo": "Visual novo, busca rápida e backup diário",
+    "itens": [
+      { "tipo": "novo", "texto": "Busca rápida (Ctrl+K): ruas, estabelecimentos, terrenos e páginas em um só lugar." },
+      { "tipo": "melhoria", "texto": "Interface modernizada, com as cores e a identidade de Porto Belo." },
+      { "tipo": "novo", "texto": "Backup automático todos os dias às 12h." }
+    ]
+  },
+  {
+    "id": 4,
+    "data": "2026-12-02",
+    "titulo": "Imóveis da Prefeitura",
+    "itens": [
+      { "tipo": "novo", "texto": "81 matrículas do patrimônio municipal no mapa, com a precisão da localização de cada uma." },
+      { "tipo": "novo", "texto": "Terrenos também no Mapa Municipal, com painel para ligar e desligar camadas." }
+    ]
+  },
+  {
+    "id": 3,
+    "data": "2026-12-01",
+    "titulo": "Mapa Municipal",
+    "itens": [
+      { "tipo": "novo", "texto": "Mapa com os equipamentos públicos: escolas, creches, saúde, cultura e outros." }
+    ]
+  },
+  {
+    "id": 2,
+    "data": "2026-12-01",
+    "titulo": "Login, painel e lista",
+    "itens": [
+      { "tipo": "novo", "texto": "Acesso com usuário e senha em todo o sistema." },
+      { "tipo": "melhoria", "texto": "Painel com pendências e progresso das leis por bairro." },
+      { "tipo": "melhoria", "texto": "Lista com ordenação por coluna, edição em massa e exportação para Excel e CSV." }
+    ]
+  },
+  {
+    "id": 1,
+    "data": "2026-12-01",
+    "titulo": "Primeira versão",
+    "itens": [
+      { "tipo": "novo", "texto": "Portal de Logradouros com o cadastro das ruas, bairros, CEPs e leis de Porto Belo." }
+    ]
+  }
+]

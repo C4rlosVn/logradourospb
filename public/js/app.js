@@ -1,4 +1,4 @@
-import { esc } from './util.js';
+import { esc, fecharModais } from './util.js';
 import { estado, carregarSessao, carregarDados, aoMudar } from './estado.js';
 import { renderUsuario, mostrarLogin, definirAoEntrar } from './sessao.js';
 import { renderDashboard, destruirDashboard } from './dashboard.js';
@@ -6,6 +6,7 @@ import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
 import { renderImoveis, destruirImoveis } from './imoveis.js';
 import { ligarBusca } from './busca.js';
+import { renderAtualizacoes, iniciarAtualizacoes } from './atualizacoes.js';
 
 const pagina = document.getElementById('pagina');
 const app = document.getElementById('app');
@@ -38,6 +39,9 @@ function render(trocouRota = true) {
   } else if (secao === 'mapa') {
     renderMapa(pagina);
     document.title = 'Mapa Municipal — Portal de Logradouros';
+  } else if (secao === 'atualizacoes') {
+    renderAtualizacoes(pagina);
+    document.title = 'Atualizações — Portal de Logradouros';
   } else if (secao === 'logradouros') {
     renderLista(pagina, params);
     document.title = 'Logradouros — Portal de Logradouros';
@@ -70,11 +74,16 @@ async function entrarNoSistema() {
   if (!rotasLigadas) {
     rotasLigadas = true;
     ligarBusca();
-    window.addEventListener('hashchange', () => estado.usuario && render(true));
+    window.addEventListener('hashchange', () => {
+      if (!estado.usuario) return;
+      fecharModais();
+      render(true);
+    });
     // Alterações nos dados redesenham a página atual mantendo a posição.
     aoMudar(() => estado.usuario && render(false));
   }
   render(true);
+  iniciarAtualizacoes();
 }
 
 async function iniciar() {

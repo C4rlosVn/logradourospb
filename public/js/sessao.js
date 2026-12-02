@@ -1,4 +1,4 @@
-import { api, esc, ic, abrirModal, mostrarErro, ocupado, toast } from './util.js';
+import { api, esc, ic, abrirModal, fecharModais, guardarModais, mostrarErro, ocupado, toast } from './util.js';
 import { estado } from './estado.js';
 
 /* ------------------------------------------------------------------ */
@@ -8,6 +8,7 @@ import { estado } from './estado.js';
 const telaLogin = document.getElementById('tela-login');
 const app = document.getElementById('app');
 let aoEntrar = () => {};
+let guardado = null; // formulários abertos quando a sessão expirou: { usuarioId, restaurar }
 
 /** Define o que fazer depois de um login bem-sucedido (carregar dados e abrir o sistema). */
 export const definirAoEntrar = (fn) => (aoEntrar = fn);
@@ -15,7 +16,7 @@ export const definirAoEntrar = (fn) => (aoEntrar = fn);
 /** Mostra a página de login no lugar do sistema. `aviso` aparece acima do formulário (ex.: sessão expirada). */
 export function mostrarLogin(aviso = '') {
   const inicial = estado.precisaConfigurar;
-  document.getElementById('modais').innerHTML = '';
+  if (!guardado) fecharModais();
   document.body.style.overflow = '';
   app.hidden = true;
   // Não deixa dados da sessão anterior no HTML escondido.
@@ -105,6 +106,13 @@ export function mostrarLogin(aviso = '') {
       telaLogin.innerHTML = '';
       app.hidden = false;
       await aoEntrar();
+      // Mesmo usuário de volta: devolve o formulário que estava aberto, com o que foi digitado.
+      if (guardado) {
+        const g = guardado;
+        guardado = null;
+        g.restaurar();
+        if (g.usuarioId !== estado.usuario.id) fecharModais();
+      }
       toast(`Bem-vindo(a), ${estado.usuario.nome}.`);
     } catch (err) {
       ocupado(btn, false);
@@ -150,6 +158,8 @@ export async function exigirLogin() {
 
 async function sair() {
   await api('/api/logout', { method: 'POST' }).catch(() => {});
+  guardado = null;
+  fecharModais();
   estado.usuario = null;
   estado.logradouros = [];
   location.hash = '';
@@ -196,6 +206,8 @@ function trocarSenha() {
 // Qualquer resposta 401 da API (sessão expirada ou encerrada) leva à página de login.
 document.addEventListener('sessao-expirada', () => {
   if (!telaLogin.hidden) return;
+  const restaurar = guardarModais();
+  guardado = restaurar && estado.usuario ? { usuarioId: estado.usuario.id, restaurar } : null;
   estado.usuario = null;
   mostrarLogin('Sua sessão expirou. Entre novamente.');
 });

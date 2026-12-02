@@ -1,5 +1,5 @@
 // Mapa Municipal: equipamentos públicos de Porto Belo sobre o OpenStreetMap (Leaflet).
-import { esc, ic, fold, api, toast, abrirModal, confirmar, mostrarErro, ocupado, fmtNum, collator, NAO_INFORMADO } from './util.js';
+import { esc, ic, fold, irPara, api, toast, abrirModal, confirmar, mostrarErro, ocupado, fmtNum, collator, NAO_INFORMADO } from './util.js';
 import { bairros as bairrosLogradouros } from './estado.js';
 import { METODOS as METODOS_IMOVEL, abrirImovel } from './imoveis.js';
 
@@ -33,11 +33,14 @@ if (ocultas.delete('terrenos')) PRECISOES.forEach((m) => ocultas.add('t-' + m));
 const gruposFechados = new Set(); // grupos recolhidos no painel (só nesta visita)
 const TERRENOS = { curto: 'Terrenos da Prefeitura', cor: '#1e8e3e' };
 
-/** Abre o Mapa Municipal já pesquisando um estabelecimento (usado pela busca rápida). */
-export function abrirNoMapa(texto) {
-  f.q = texto;
+/** Abre o Mapa Municipal num estabelecimento, ligando a camada dele se estiver oculta (usado pela busca rápida). */
+let focarAoAbrir = null;
+export function abrirNoMapa(e) {
+  f.q = e.nome;
   f.bairro = '';
-  location.hash = '#/mapa';
+  if (ocultas.delete(e.categoria)) gravarOcultas();
+  focarAoAbrir = e.id;
+  irPara('#/mapa');
 }
 
 export function destruirMapa() {
@@ -227,6 +230,11 @@ export async function renderMapa(el) {
 
   atualizar(el, true);
   carregarImoveis(el);
+  if (focarAoAbrir != null) {
+    const id = focarAoAbrir;
+    focarAoAbrir = null;
+    if (marcadores.has(id)) focar(el, id);
+  }
 }
 
 /** Camadas disponíveis, por grupo: categorias com estabelecimentos e terrenos por precisão. */

@@ -54,7 +54,7 @@ export async function importarPdfsLote() {
       <ul class="dicas">
         <li>Arraste vários PDFs ou uma pasta inteira. Cada arquivo deve ter o <strong>número e o ano da lei no nome</strong>, ex.: <code>1323-2004.pdf</code> ou <code>Lei 1.323 de 2004.pdf</code>.</li>
         <li>Cada PDF é anexado às ruas cuja <strong>lei indicada na planilha</strong> tem o mesmo número/ano. Uma lei de várias ruas é anexada a todas.</li>
-        <li>Nada é gravado antes da sua confirmação. Leis já anexadas a uma rua não são duplicadas.</li>
+        <li>Nada é gravado antes da sua confirmação. Leis já anexadas a uma rua não são duplicadas; se a lei só tem link ou a transcrição do Portal, o PDF enviado entra no lugar.</li>
       </ul>
       <div class="dropzone" id="lt-zona">
         <span class="dropzone-icone">${ic('arquivo-up')}</span>
@@ -106,9 +106,9 @@ export async function importarPdfsLote() {
             mostrarErro(corpo, err.message);
           }
         });
-        const vinc = previa.arquivos.reduce((s, a) => s + a.ruas.length, 0);
+        const vinc = previa.arquivos.reduce((s, a) => s + a.ruas.length + a.substituir.length, 0);
         btn.disabled = !vinc;
-        btn.textContent = vinc ? `Anexar ${fmtNum(vinc)} lei(s)` : 'Nada a anexar';
+        btn.textContent = vinc ? `Anexar ${fmtNum(vinc)} PDF(s)` : 'Nada a anexar';
       };
 
       btn.addEventListener('click', async () => {
@@ -136,7 +136,7 @@ export async function importarPdfsLote() {
           fechar();
           await carregarDados();
           notificar();
-          toast(`${fmtNum(r.vinculos)} lei(s) anexada(s) a partir de ${fmtNum(r.arquivosUsados)} PDF(s).`);
+          toast(`${fmtNum(r.vinculos)} lei(s) nova(s) e ${fmtNum(r.substituidas)} PDF(s) incluído(s) em leis já cadastradas.`);
         } catch (err) {
           ocupado(btn, false);
           mostrarErro(corpo, err.message);
@@ -149,9 +149,11 @@ export async function importarPdfsLote() {
 function htmlPrevia(p) {
   const A = p.arquivos;
   const ok = A.filter((a) => !a.erro && a.ruas.length);
-  const semRua = A.filter((a) => !a.erro && !a.ruas.length);
+  const troca = A.filter((a) => !a.erro && a.substituir.length);
+  const semRua = A.filter((a) => !a.erro && !a.ruas.length && !a.substituir.length);
   const erro = A.filter((a) => a.erro);
   const vinc = ok.reduce((s, a) => s + a.ruas.length, 0);
+  const nTroca = troca.reduce((s, a) => s + a.substituir.length, 0);
   const ja = A.reduce((s, a) => s + a.jaVinculadas.length, 0);
   const item = (n, r) => `<div class="item"><div class="num">${fmtNum(n)}</div><div class="rot">${r}</div></div>`;
   const lei = (a) => `Lei ${esc(a.numero)}/${a.ano}`;
@@ -160,6 +162,7 @@ function htmlPrevia(p) {
     <div class="resumo-import">
       ${item(A.length, 'PDFs enviados')}
       ${item(vinc, 'Vínculos a criar')}
+      ${item(nTroca, 'PDFs em leis já cadastradas')}
       ${item(ja, 'Já anexadas')}
       ${item(semRua.length, 'Sem rua correspondente')}
       ${item(erro.length, 'Não reconhecidos')}
@@ -172,6 +175,8 @@ function htmlPrevia(p) {
     ${bloco('Serão anexadas', ok.length, ok.map((a) => `<div class="linha"><strong>${lei(a)}</strong> <span class="det">· ${esc(a.nome)}</span>
         <div class="mud">→ ${a.ruas.map((r) => `${esc(r.nome)}${r.bairro ? ' (' + esc(r.bairro) + ')' : ''}`).join(', ')}</div>
         ${a.jaVinculadas.length ? `<div class="det">Já anexada em: ${a.jaVinculadas.map((r) => esc(r.nome)).join(', ')}</div>` : ''}</div>`).join(''), true)}
+    ${bloco('Entram em leis já cadastradas (no lugar da transcrição ou em lei só com link)', troca.length, troca.map((a) => `<div class="linha"><strong>${lei(a)}</strong> <span class="det">· ${esc(a.nome)}</span>
+        <div class="mud">→ ${a.substituir.map((r) => `${esc(r.nome)} (${r.transcricao ? 'substitui a transcrição' : 'só tinha link'})`).join(', ')}</div></div>`).join(''), true)}
     ${bloco('Sem rua correspondente (nenhuma rua indica esta lei, ou todas já a têm)', semRua.length, semRua.map((a) => `<div class="linha"><strong>${lei(a)}</strong> <span class="det">· ${esc(a.nome)}</span>
         ${a.jaVinculadas.length ? `<div class="det">Já anexada em: ${a.jaVinculadas.map((r) => esc(r.nome)).join(', ')}</div>` : '<div class="det">Nenhuma rua tem esta lei indicada na planilha. Use “Cadastrar lei” na rua desejada.</div>'}</div>`).join(''))}`;
 }

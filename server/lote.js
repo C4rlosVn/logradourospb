@@ -42,6 +42,9 @@ setInterval(() => {
 // Restos de execuções anteriores.
 for (const d of fs.readdirSync(TMP)) fs.rm(path.join(TMP, d), { recursive: true, force: true }, () => {});
 
+/** PDF de transcrição gerado pelo Portal (scripts/anexar-transcricoes-leisorg.js), a ser trocado pelo original. */
+const ehTranscricao = (l) => / - transcricao\.pdf$/i.test(l.pdf_nome || '') && /PDF: transcri/i.test(l.observacoes || '');
+
 /** Calcula os vínculos de cada arquivo (sem gravar). */
 function calcular(arquivos) {
   const logrs = db.prepare('SELECT id, nome, bairro, lei_planilha FROM logradouros').all();
@@ -54,14 +57,18 @@ function calcular(arquivos) {
     porLei.get(k).push(l);
   }
   // Compara o número sem pontuação ("1.323" = "1323") para não duplicar leis cadastradas à mão.
-  const jaTem = db.prepare("SELECT 1 FROM leis WHERE logradouro_id = ? AND replace(replace(numero, '.', ''), ' ', '') = ? AND ano = ?");
+  const jaTem = db.prepare("SELECT id, pdf_arquivo, pdf_nome, observacoes FROM leis WHERE logradouro_id = ? AND replace(replace(numero, '.', ''), ' ', '') = ? AND ano = ?");
   return arquivos.map((a) => {
-    const r = { id: a.id, nome: a.nome, tamanho: a.tamanho, numero: a.numero, ano: a.ano, erro: a.erro || null, ruas: [], jaVinculadas: [] };
+    const r = { id: a.id, nome: a.nome, tamanho: a.tamanho, numero: a.numero, ano: a.ano, erro: a.erro || null, ruas: [], substituir: [], jaVinculadas: [] };
     if (r.erro || !r.numero) return r;
     for (const l of porLei.get(chave(r.numero, r.ano)) || []) {
       const item = { id: l.id, nome: l.nome, bairro: l.bairro };
-      if (jaTem.get(l.id, r.numero, r.ano)) r.jaVinculadas.push(item);
-      else r.ruas.push(item);
+      // Lei já cadastrada só com link ou com a transcrição do Portal: o PDF enviado é anexado a ela.
+      const leis = jaTem.all(l.id, r.numero, r.ano);
+      const troca = leis.every((x) => !x.pdf_arquivo || ehTranscricao(x)) ? leis[0] : null;
+      if (!leis.length) r.ruas.push(item);
+      else if (troca) r.substituir.push({ ...item, leiId: troca.id, transcricao: !!troca.pdf_arquivo });
+      else r.jaVinculadas.push(item);
     }
     return r;
   });
@@ -142,33 +149,60 @@ function registrar(app, { exigirLogin, wrap, falha }) {
       const hoje = new Date().toLocaleDateString('pt-BR');
       const ins = db.prepare(`INSERT INTO leis (logradouro_id, numero, ano, link, pdf_arquivo, pdf_nome, pdf_tamanho, observacoes)
                               VALUES (?,?,?,?,?,?,?,?)`);
+      const trocar = db.prepare(`UPDATE leis SET pdf_arquivo=?, pdf_nome=?, pdf_tamanho=?, observacoes=?, updated_at=datetime('now','localtime') WHERE id=?`);
       const criados = [];
+      const antigos = [];
+      const feitos = new Set(); // dois arquivos da mesma lei no envio: vale o primeiro
       let vinculos = 0;
+      let substituidas = 0;
+      const usado = (c) => !c.erro && c.ruas.length + c.substituir.length > 0;
       try {
         tx(() => {
           for (const c of calc) {
-            if (c.erro || !c.ruas.length) continue;
+            if (!usado(c)) continue;
             const a = l.arquivos.find((x) => x.id === c.id);
             const buf = fs.readFileSync(a.caminho);
-            for (const r of c.ruas) {
+            const copiar = () => {
               const nomeArq = crypto.randomBytes(16).toString('hex') + '.pdf';
-              fs.writeFileSync(path.join(UPLOAD_DIR, nomeArq), buf);
               criados.push(nomeArq);
+              fs.writeFileSync(path.join(UPLOAD_DIR, nomeArq), buf);
+              return nomeArq;
+            };
+            const repetido = (r) => {
+              const k = `${r.id}|${chave(c.numero, c.ano)}`;
+              if (feitos.has(k)) return true;
+              feitos.add(k);
+              return false;
+            };
+            for (const r of c.substituir) {
+              if (repetido(r)) continue;
+              const lei = db.prepare('SELECT * FROM leis WHERE id = ?').get(r.leiId);
+              const nota = `PDF anexado por importação em lote em ${hoje} (arquivo "${c.nome}"). O texto do PDF não foi conferido automaticamente.`;
+              const obs = (lei.observacoes || '').split('\n').filter((x) => x && !/^(PDF: transcri|Sem PDF:)/i.test(x));
+              trocar.run(copiar(), c.nome, c.tamanho, [...obs, nota].join('\n'), lei.id);
+              if (lei.pdf_arquivo) antigos.push(lei.pdf_arquivo);
+              substituidas++;
+            }
+            for (const r of c.ruas) {
+              if (repetido(r)) continue;
+              const nomeArq = copiar();
               ins.run(r.id, c.numero, c.ano, null, nomeArq, c.nome, c.tamanho,
                 `Anexada por importação em lote em ${hoje} (arquivo "${c.nome}"), pelo número/ano da lei indicada na planilha. O texto do PDF não foi conferido automaticamente.`);
               vinculos++;
             }
           }
           db.prepare('INSERT INTO importacoes (arquivo, usuario, novos, atualizados, inalterados, ignorados) VALUES (?,?,?,?,?,?)').run(
-            `PDFs de leis em lote (${l.arquivos.length} arquivos)`, req.usuario.usuario, vinculos, 0,
-            calc.reduce((s, c) => s + c.jaVinculadas.length, 0), calc.filter((c) => c.erro || !c.ruas.length).length);
+            `PDFs de leis em lote (${l.arquivos.length} arquivos)`, req.usuario.usuario, vinculos, substituidas,
+            calc.reduce((s, c) => s + c.jaVinculadas.length, 0), calc.filter((c) => !usado(c)).length);
         });
       } catch (e) {
         criados.forEach((f) => fs.rmSync(path.join(UPLOAD_DIR, f), { force: true }));
         throw e;
       }
+      // Só depois de gravar: apaga as transcrições substituídas.
+      antigos.forEach((f) => fs.rm(path.join(UPLOAD_DIR, f), { force: true }, () => {}));
       limparLote(req.params.token);
-      res.json({ vinculos, arquivosUsados: calc.filter((c) => !c.erro && c.ruas.length).length, ignorados: calc.filter((c) => c.erro || !c.ruas.length).length });
+      res.json({ vinculos, substituidas, arquivosUsados: calc.filter(usado).length, ignorados: calc.filter((c) => !usado(c)).length });
     })
   );
 

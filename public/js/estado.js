@@ -36,7 +36,7 @@ export const nomeBairro = (l) => l.bairro || NAO_INFORMADO;
 function preparar(l) {
   const leis = l.leis.flatMap((x) => [`${x.numero}/${x.ano}`, x.numero, `lei ${x.numero}`, String(x.ano)]);
   const cepDig = (l.cep || '').replace(/\D/g, '');
-  l._busca = fold([l.nome, l.tipo, l.bairro || NAO_INFORMADO, l.cep, cepDig, l.lei_planilha, ...leis].join(' | '));
+  l._busca = fold([l.nome, l.tipo, l.bairro || NAO_INFORMADO, l.cep, cepDig, l.lei_planilha, l.lei_planilha && `lei ${l.lei_planilha}`, ...leis].join(' | '));
   l._cep = cepDig;
   return l;
 }

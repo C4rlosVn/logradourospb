@@ -5,14 +5,21 @@ export const esc = (s) =>
 
 export const ic = (nome, extra = '') => `<svg class="icone ${extra}" aria-hidden="true"><use href="img/icones.svg#i-${nome}"/></svg>`;
 
-/** Remove acentos e caixa para buscas. */
+/** Remove acentos, caixa e pontuação (ponto, aspas, apóstrofo, crase) para buscas: "1.253" = "1253", "D'Aquino" = "D`Aquino". */
 export const fold = (s) =>
   String(s ?? '')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    .replace(/["'`´“”‘’.]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+/** Abre uma tela pelo endereço; se já estiver nela, redesenha. */
+export function irPara(hash) {
+  if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange'));
+  else location.hash = hash;
+}
 
 export const NAO_INFORMADO = 'Não informado';
 export const ni = (v) => (v ? esc(v) : `<span class="nao-informado">${NAO_INFORMADO}</span>`);
@@ -58,6 +65,22 @@ export function toast(msg, tipo = '') {
   setTimeout(() => el.remove(), tipo === 'erro' ? 6000 : 3500);
 }
 
+// Janelas abertas, na ordem em que foram abertas.
+const abertos = [];
+/** Fecha todas as janelas (ao mudar de tela, ex.: botão Voltar do navegador). */
+export const fecharModais = () => [...abertos].reverse().forEach((fechar) => fechar());
+/** Tira as janelas da página sem fechá-las (sessão expirada). Devolve a função que as põe de volta. */
+export function guardarModais() {
+  const raiz = document.getElementById('modais');
+  const nos = [...raiz.children];
+  if (!nos.length) return null;
+  nos.forEach((n) => n.remove());
+  return () => {
+    nos.forEach((n) => raiz.appendChild(n));
+    document.body.style.overflow = 'hidden';
+  };
+}
+
 /**
  * Abre um modal. `render(corpo, fechar)` preenche o conteúdo.
  * Retorna a função de fechar.
@@ -77,6 +100,8 @@ export function abrirModal({ titulo, classe = '', html, rodape = '', aoAbrir, ao
   raiz.appendChild(fundo);
   document.body.style.overflow = 'hidden';
   const fechar = () => {
+    if (!abertos.includes(fechar)) return;
+    abertos.splice(abertos.indexOf(fechar), 1);
     fundo.remove();
     document.removeEventListener('keydown', onKey);
     if (!raiz.children.length) document.body.style.overflow = '';
@@ -97,6 +122,7 @@ export function abrirModal({ titulo, classe = '', html, rodape = '', aoAbrir, ao
       else if (!fundo.contains(document.activeElement)) { e.preventDefault(); primeiro.focus(); }
     }
   };
+  abertos.push(fechar);
   document.addEventListener('keydown', onKey);
   fundo.addEventListener('mousedown', (e) => {
     if (e.target === fundo) fundo.dataset.clicouFora = '1';

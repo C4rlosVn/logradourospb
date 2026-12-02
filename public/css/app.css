@@ -540,7 +540,7 @@ mark { background: #fff2b3; color: inherit; border-radius: 3px; padding: 0 1px; 
 .mapa-item strong { display: block; font-size: var(--fs-sm); font-weight: 550; line-height: 1.35; }
 .mapa-item small { display: block; font-size: var(--fs-xs); color: var(--texto-3); }
 .mapa-item .selo { margin: 4px 0 0; font-size: 11px; padding: 1px 8px; }
-.mapa-area { position: relative; overflow: hidden; min-height: 0; }
+.mapa-area { position: relative; overflow: hidden; min-height: 0; isolation: isolate; /* camadas e avisos do mapa não passam por cima das janelas */ }
 .mapa { position: absolute; inset: 0; border-radius: var(--raio-lg); z-index: 0; }
 .mapa.modo-mira, .mapa.modo-mira .leaflet-interactive { cursor: crosshair; }
 .mapa-aviso { position: absolute; z-index: 500; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--e-2); background: var(--superficie); border: 1px solid var(--borda); box-shadow: var(--sombra-modal); border-radius: var(--raio); padding: 8px 8px 8px 14px; font-size: var(--fs-sm); max-width: calc(100% - 24px); }
@@ -769,3 +769,20 @@ a.indicador:hover, .pendencia:hover { box-shadow: var(--sombra-elevada); }
 }
 @media print { .boas-vindas, .busca-rapida-fundo { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .carregando::before { animation: none; } }
+
+/* Atualizações do sistema: aba, pop-up e aviso no menu */
+.menu-ponto { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: var(--pb-sol); flex: none; }
+.atu-lista { display: flex; flex-direction: column; gap: var(--e-4); max-width: 860px; }
+.atu-itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.atu-itens li { display: flex; align-items: flex-start; gap: var(--e-3); line-height: 1.5; }
+.atu-tipo { flex: none; min-width: 72px; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--mar-50); color: var(--mar-700); }
+.atu-tipo.melhoria { background: var(--lei-ok-fundo); color: var(--lei-ok); }
+.atu-tipo.correcao { background: var(--pb-areia); color: #7a4d0b; }
+.atu-intro { display: flex; align-items: center; gap: var(--e-3); margin: 0; }
+.atu-intro .icone { width: 24px; height: 24px; color: var(--pb-mar); flex: none; }
+.atu-modal .modal-cab { background: var(--gradiente-mar); border-radius: var(--raio-lg) var(--raio-lg) 0 0; }
+.atu-modal .modal-cab h2, .atu-modal .modal-cab .icone-btn { color: #fff; }
+.atu-modal .modal-cab .icone-btn:hover { background: rgba(255, 255, 255, .16); }
+.atu-bloco { margin-top: var(--e-4); padding-top: var(--e-4); border-top: 1px solid var(--borda); }
+.atu-bloco h3 { margin: 0 0 10px; font-size: var(--fs-md); font-weight: 600; }
+.atu-bloco h3 small { font-weight: 400; color: var(--texto-3); margin-left: 4px; }

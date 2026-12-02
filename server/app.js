@@ -115,6 +115,7 @@ app.post('/api/logout', (req, res) => {
 app.post(
   '/api/senha',
   auth.exigirLogin,
+  auth.limiteSenha,
   wrap((req, res) => {
     const { atual, nova } = req.body || {};
     const u = db.prepare('SELECT * FROM usuarios WHERE id = ?').get(req.usuario.id);
@@ -122,6 +123,8 @@ app.post(
     const erro = auth.validaSenha(nova);
     if (erro) falha(erro);
     db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(auth.hashSenha(nova), u.id);
+    auth.encerrarOutrasSessoes(req);
+    req.limparTentativas();
     res.json({ ok: true });
   })
 );
@@ -499,6 +502,16 @@ app.get(
   })
 );
 
+// Atualizações do sistema (aba e pop-up): lidas do arquivo a cada pedido, sem precisar reiniciar.
+app.get(
+  '/api/atualizacoes',
+  auth.exigirLogin,
+  wrap((_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(JSON.parse(fs.readFileSync(path.join(__dirname, 'atualizacoes.json'), 'utf8')));
+  })
+);
+
 // Imóveis da Prefeitura (ver server/imoveis.js).
 require('./imoveis').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
 
@@ -565,6 +578,9 @@ app.use('/api', (_req, res) => res.status(404).json({ erro: 'Rota não encontrad
 app.use((err, _req, res, _next) => {
   if (err instanceof ErroValidacao) return res.status(err.status).json({ erro: err.message, ...(err.extra || {}) });
   if (err && err.code === 'LIMIT_FILE_SIZE') return res.status(400).json({ erro: 'Arquivo excede o tamanho permitido.' });
+  // Corpo da requisição inválido ou grande demais (express.json): erro de quem enviou, não do servidor.
+  if (err && err.type === 'entity.too.large') return res.status(413).json({ erro: 'Os dados enviados excedem o tamanho permitido.' });
+  if (err && err.status >= 400 && err.status < 500) return res.status(err.status).json({ erro: 'Requisição inválida.' });
   console.error(err);
   res.status(500).json({ erro: 'Erro interno. Tente novamente.' });
 });

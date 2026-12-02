@@ -40,7 +40,13 @@ function lerCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    const valor = part.slice(i + 1).trim();
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(valor);
+    } catch {
+      // Cookie malformado (de outro sistema no mesmo endereço, por exemplo): ignora em vez de falhar.
+    }
   }
   return out;
 }
@@ -57,6 +63,11 @@ function encerrarSessao(req, res) {
   const token = lerCookies(req)[COOKIE];
   if (token) db.prepare('DELETE FROM sessoes WHERE token = ?').run(token);
   res.setHeader('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);
+}
+
+/** Encerra as outras sessões do usuário, mantendo a desta requisição (usado ao trocar a senha). */
+function encerrarOutrasSessoes(req) {
+  db.prepare('DELETE FROM sessoes WHERE usuario_id = ? AND token <> ?').run(req.usuario.id, lerCookies(req)[COOKIE] || '');
 }
 
 /** Middleware: anexa req.usuario quando houver sessão válida. */
@@ -79,26 +90,27 @@ function exigirLogin(req, res, next) {
   next();
 }
 
-// Limite simples de tentativas de login por IP.
+// Limite simples de tentativas: login por IP e troca de senha por usuário.
 const tentativas = new Map();
 setInterval(() => {
   const limite = Date.now() - 15 * 60 * 1000;
   for (const [ip, t] of tentativas) if (t.desde < limite) tentativas.delete(ip);
 }, 10 * 60 * 1000).unref();
-function limiteLogin(req, res, next) {
-  const ip = req.ip;
+function limitar(chave, req, res, next) {
   const agora = Date.now();
-  const t = tentativas.get(ip) || { n: 0, desde: agora };
+  const t = tentativas.get(chave) || { n: 0, desde: agora };
   if (agora - t.desde > 15 * 60 * 1000) {
     t.n = 0;
     t.desde = agora;
   }
   if (t.n >= 10) return res.status(429).json({ erro: 'Muitas tentativas. Aguarde alguns minutos e tente novamente.' });
   t.n++;
-  tentativas.set(ip, t);
-  req.limparTentativas = () => tentativas.delete(ip);
+  tentativas.set(chave, t);
+  req.limparTentativas = () => tentativas.delete(chave);
   next();
 }
+const limiteLogin = (req, res, next) => limitar(req.ip, req, res, next);
+const limiteSenha = (req, res, next) => limitar('senha:' + req.usuario.id, req, res, next);
 
 module.exports = {
   hashSenha,
@@ -108,7 +120,9 @@ module.exports = {
   totalUsuarios,
   abrirSessao,
   encerrarSessao,
+  encerrarOutrasSessoes,
   carregarUsuario,
   exigirLogin,
   limiteLogin,
+  limiteSenha,
 };

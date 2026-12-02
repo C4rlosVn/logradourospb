@@ -29,7 +29,7 @@ npm.cmd run criar-usuario -- maria "Maria da Silva"
 npm.cmd run redefinir-senha -- maria
 ```
 
-A senha é digitada no terminal, duas vezes, sem aparecer na tela. Redefinir a senha encerra as sessões abertas do usuário. Cada usuário também pode alterar a própria senha pelo menu lateral.
+A senha é digitada no terminal, duas vezes, sem aparecer na tela. Redefinir a senha encerra as sessões abertas do usuário. Cada usuário também pode alterar a própria senha pelo menu lateral; isso encerra as sessões dele em outros computadores. Depois de 10 tentativas erradas, a troca de senha fica bloqueada por 15 minutos.
 
 ## Dados
 
@@ -87,7 +87,7 @@ Página Logradouros → **Importar PDFs de leis**:
 1. Arraste vários PDFs ou uma pasta inteira. O nome de cada arquivo deve conter o número e o ano da lei (ex.: `1323-2004.pdf`, `Lei 1.323 de 2004.pdf`).
 2. A prévia mostra, para cada PDF, as ruas cuja "lei indicada na planilha" tem o mesmo número/ano. Leis de várias ruas são anexadas a todas.
 3. Arquivos não reconhecidos podem receber o número/ano manualmente (ex.: `1323/2004`).
-4. Nada é gravado antes da confirmação. Leis já anexadas a uma rua não são duplicadas.
+4. Nada é gravado antes da confirmação. Leis já anexadas a uma rua não são duplicadas. Se a lei só tem link ou a transcrição gerada pelo Portal, o PDF enviado entra no lugar.
 
 A lista das leis que ainda faltam obter está em `analise-leis/leis-faltantes.csv`.
 
@@ -103,6 +103,10 @@ Baseada no Manual de Identidade Visual de Porto Belo.
 - **Marcas** (extraídas do PDF, sem redesenho): `public/img/governo-porto-belo-branco.png` (marca Governo de Porto Belo, versão branca), `porto-belo.svg` e `porto-belo-branco.svg` (marca artística, em vetor) `ondas.svg` (faixa de ondas) e `ilustra-*.svg` (sol, tucano, igreja, barco e camarão, da página "Elementos ganham vida"), usadas na página de login.
 - **Fonte:** Inter, servida localmente em `public/fontes/` (licença OFL).
 - **Ícones:** Lucide. Para incluir um ícone, acrescente-o em `scripts/gerar-icones.js` e rode `node scripts/gerar-icones.js`.
+
+## Atualizações do sistema
+
+A aba **Atualizações** e o pop-up de novidades leem `server/atualizacoes.json`. Ao mudar o sistema, acrescente um item no começo da lista com um `id` maior que o anterior, a data (`AAAA-MM-DD`), o título e os itens (`novo`, `melhoria` ou `correcao`). Não é preciso reiniciar: quem está com o sistema aberto recebe o aviso para recarregar em até 5 minutos, e cada usuário vê o pop-up das novidades que ainda não viu naquele navegador.
 
 ## Estrutura
 
