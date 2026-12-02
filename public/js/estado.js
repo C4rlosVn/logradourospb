@@ -34,6 +34,8 @@ export const temLei = (l) => l.leis.length > 0;
 /** Lei marcada para conferência: observação começa com "ATENÇÃO — conferir". Some ao editar a observação da lei. */
 export const leiAConferir = (lei) => /ATEN[ÇC][ÃA]O\s*[—-]\s*conferir/i.test(lei.observacoes || '');
 export const aConferir = (l) => l.leis.some(leiAConferir);
+/** Logradouro cuja lei só tem a transcrição gerada pelo Portal, sem o PDF original. */
+export const soTranscricao = (l) => l.leis.some((x) => x.transcricao);
 export const nomeBairro = (l) => l.bairro || NAO_INFORMADO;
 
 function preparar(l) {

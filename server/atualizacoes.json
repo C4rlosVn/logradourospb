@@ -1,5 +1,15 @@
 [
   {
+    "id": 14,
+    "data": "2026-12-02",
+    "titulo": "Conferir leis",
+    "itens": [
+      { "tipo": "novo", "texto": "Tela Conferir leis: o nome da rua ao lado do que a lei diz e do PDF, uma a uma, para confirmar ou corrigir." },
+      { "tipo": "novo", "texto": "Selo e filtro Transcrição, para saber quais leis ainda esperam o PDF original." },
+      { "tipo": "melhoria", "texto": "Aviso ao cadastrar a mesma lei duas vezes na mesma rua." }
+    ]
+  },
+  {
     "id": 13,
     "data": "2026-12-02",
     "titulo": "Clima de Natal",

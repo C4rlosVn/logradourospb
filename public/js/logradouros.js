@@ -1,5 +1,5 @@
 import { esc, ic, fold, ni, fmtNum, fmtBytes, api, toast, abrirModal, confirmar, mostrarErro, ocupado, collator, NAO_INFORMADO } from './util.js';
-import { estado, pode, categoria, temLei, aConferir, leiAConferir, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
+import { estado, pode, categoria, temLei, aConferir, leiAConferir, soTranscricao, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
 import { exigirLogin } from './sessao.js';
 import { importarPdfsLote } from './lote.js';
 import { historicoResumo } from './historico.js';
@@ -91,6 +91,7 @@ export function renderLista(el, params) {
             <option value="com">Lei cadastrada</option>
             <option value="sem">Lei pendente</option>
             <option value="conferir">Lei a conferir</option>
+            <option value="transcricao">Só transcrição (sem PDF original)</option>
           </select></div>
         <div><label class="rotulo" for="f-cad">Cadastro</label>
           <select class="campo" id="f-cad">
@@ -295,6 +296,7 @@ function filtrar() {
     if (filtros.lei === 'com' && !temLei(l)) return false;
     if (filtros.lei === 'sem' && temLei(l)) return false;
     if (filtros.lei === 'conferir' && !aConferir(l)) return false;
+    if (filtros.lei === 'transcricao' && !soTranscricao(l)) return false;
     if (filtros.cad) {
       const p = pendencias(l);
       if (filtros.cad === 'incompleto' && !p.length) return false;
@@ -315,7 +317,7 @@ function seloLei(l) {
     const txt = l.leis.map((x) => `Lei ${esc(x.numero)}/${x.ano}`).join(', ');
     return `<span class="selo ok" title="Lei cadastrada">${ic('ok')}${txt}</span>${
       aConferir(l) ? `<span class="selo conferir" title="Vínculo a conferir: veja a observação da lei">${ic('alerta')}A conferir</span>` : ''
-    }`;
+    }${soTranscricao(l) ? '<span class="selo transcricao" title="O PDF é uma transcrição; falta o documento original">Transcrição</span>' : ''}`;
   }
   return `<span class="selo pendente" title="Lei pendente de cadastro">${ic('pendente')}Pendente</span>
     ${l.lei_planilha ? `<span class="ref-planilha">Ref. planilha: ${esc(l.lei_planilha)}</span>` : ''}`;
@@ -611,7 +613,7 @@ function cartaoLei(x) {
       <div class="lei-titulo"><span class="lei-icone">${ic('lei')}</span>
         <div><div class="lei-nome">Lei nº ${esc(x.numero)}/${x.ano}</div>
         <div class="lei-meta">Atualizada em ${esc(formatarData(x.updated_at))}</div>
-        ${leiAConferir(x) ? `<span class="selo conferir">${ic('alerta')}A conferir</span>` : ''}</div></div>
+        ${leiAConferir(x) ? `<span class="selo conferir">${ic('alerta')}A conferir</span>` : ''}${x.transcricao ? '<span class="selo transcricao" title="Falta o documento original">Transcrição</span>' : ''}</div></div>
       <div>${pode('leis') ? `<button class="icone-btn" data-lei="${x.id}" data-acao="editar" title="Editar lei" aria-label="Editar lei">${ic('editar')}</button>` : ''}
         ${pode('excluir') ? `<button class="icone-btn perigo" data-lei="${x.id}" data-acao="excluir" title="Excluir lei" aria-label="Excluir lei">${ic('lixo')}</button>` : ''}</div>
     </div>
@@ -681,7 +683,7 @@ async function formObservacoes(l) {
   });
 }
 
-async function formLogradouro(l) {
+export async function formLogradouro(l) {
   if (!(await exigirLogin())) return;
   const editar = !!l;
   const v = l || {};
@@ -848,7 +850,7 @@ function montarDropzone(zona, lista, { validar, aoMudar } = {}) {
 /* Leis (cadastro manual)                                              */
 /* ================================================================== */
 
-async function formLei(l, lei) {
+export async function formLei(l, lei) {
   if (!(await exigirLogin())) return;
   const editar = !!lei;
   let numero = lei?.numero || '';
@@ -909,7 +911,7 @@ async function formLei(l, lei) {
           }
         },
       });
-      const enviar = async (e) => {
+      const enviar = async (e, confirmarRepetida = false) => {
         e?.preventDefault();
         form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
         const erro = (campo, msg) => {
@@ -929,6 +931,7 @@ async function formLei(l, lei) {
         if (!pdfFinal && !link) return erro('#lei-zona', 'Anexe o PDF da lei, informe o link externo ou ambos.');
         const fd = new FormData(form);
         if (arq) fd.set('pdf', arq, arq.name);
+        if (confirmarRepetida) fd.set('confirmar_repetida', '1');
         ocupado(btn, true);
         try {
           await api(editar ? `/api/leis/${lei.id}` : `/api/logradouros/${l.id}/leis`, { method: editar ? 'PUT' : 'POST', form: fd });
@@ -937,17 +940,22 @@ async function formLei(l, lei) {
           atualizarLocal(atual);
           toast(editar ? 'Lei atualizada.' : 'Lei cadastrada. Situação atualizada para "Lei cadastrada".');
         } catch (err) {
-          mostrarErro(form, err.message);
           ocupado(btn, false);
+          if (err.status === 409 && err.dados?.repetida) {
+            const ok = await confirmar({ titulo: 'Lei repetida', mensagem: `${esc(err.message)} Deseja salvar mesmo assim?`, botao: 'Salvar mesmo assim' });
+            if (ok) enviar(null, true);
+            return;
+          }
+          mostrarErro(form, err.message);
         }
       };
-      form.addEventListener('submit', enviar);
-      btn.addEventListener('click', enviar);
+      form.addEventListener('submit', (e) => enviar(e));
+      btn.addEventListener('click', (e) => enviar(e));
     },
   });
 }
 
-async function excluirLei(l, lei) {
+export async function excluirLei(l, lei) {
   if (!(await exigirLogin())) return;
   const ok = await confirmar({
     titulo: 'Excluir lei',

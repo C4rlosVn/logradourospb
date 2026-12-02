@@ -21,7 +21,7 @@ const neve = (n) => `<div class="natal-neve" aria-hidden="true">${Array.from({ l
 
 // Pinheiro com presentes, sobre as ondas da faixa de boas-vindas.
 const BOLAS = [[84, 52, 'f15a30'], [104, 46, 'ffcb04'], [76, 82, '00bfd7'], [98, 80, 'f15a30'], [116, 84, 'ffcb04'], [64, 112, 'ffcb04'], [86, 113, 'f15a30'], [108, 110, '00bfd7'], [125, 115, 'f15a30']];
-const cena = () => `<svg class="natal-cena" viewBox="0 0 190 150" aria-hidden="true">
+const cena = (classe = 'natal-cena') => `<svg class="${classe}" viewBox="0 0 190 150" aria-hidden="true">
   <ellipse cx="95" cy="142" rx="92" ry="8" fill="#003d66" opacity=".18"/>
   <rect x="86" y="118" width="16" height="24" rx="2" fill="#7a4d0b"/>
   <path d="M94 62 L142 122 Q94 134 46 122 Z" fill="#008463"/><path d="M94 40 L132 92 Q94 103 56 92 Z" fill="#00966f"/><path d="M94 20 L122 63 Q94 72 66 63 Z" fill="#00a77e"/>
@@ -58,8 +58,11 @@ export function iniciarNatal(aoTrocar) {
   const lateral = document.querySelector('.lateral');
   const botao = document.getElementById('menu-natal');
   const aplicar = () => {
-    lateral.querySelectorAll(':scope > .natal-luzes, :scope > .natal-neve').forEach((e) => e.remove());
-    if (ligado()) lateral.insertAdjacentHTML('afterbegin', luzes(4) + neve(16));
+    lateral.querySelectorAll(':scope > .natal-luzes, :scope > .natal-neve, :scope > .natal-menu').forEach((e) => e.remove());
+    if (ligado()) {
+      lateral.insertAdjacentHTML('afterbegin', luzes(4) + neve(16));
+      document.getElementById('area-usuario').insertAdjacentHTML('beforebegin', cena('natal-menu'));
+    }
     botao.hidden = !naEpoca();
     botao.setAttribute('aria-pressed', String(ligado()));
     botao.querySelector('span').textContent = ligado() ? 'Desligar o clima de Natal' : 'Ligar o clima de Natal';

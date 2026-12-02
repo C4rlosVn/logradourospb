@@ -59,4 +59,7 @@ function formatCep(v) {
   return d.slice(0, 5) + '-' + d.slice(5);
 }
 
-module.exports = { fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA };
+/** PDF de transcrição gerado pelo Portal (scripts/anexar-transcricoes-leisorg.js), a ser trocado pelo original. */
+const ehTranscricao = (lei) => / - transcricao\.pdf$/i.test(lei.pdf_nome || '') && /PDF: transcri/i.test(lei.observacoes || '');
+
+module.exports = { ehTranscricao, fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA };

@@ -6,7 +6,7 @@ const express = require('express');
 const multer = require('multer');
 const { db, tx, UPLOAD_DIR } = require('./db');
 const auth = require('./auth');
-const { fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA } = require('./normalize');
+const { ehTranscricao, fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA } = require('./normalize');
 const importer = require('./importer');
 const auditoria = require('./auditoria');
 
@@ -153,6 +153,7 @@ function leiPublica(l) {
     ano: l.ano,
     link: l.link,
     tem_pdf: !!l.pdf_arquivo,
+    transcricao: ehTranscricao(l),
     pdf_nome: l.pdf_nome,
     pdf_tamanho: l.pdf_tamanho,
     observacoes: l.observacoes,
@@ -430,6 +431,14 @@ function validarLei(body, temPdfFinal) {
   return { numero, ano, link, observacoes: obs };
 }
 
+// Mesma lei (número sem pontuação e ano) já cadastrada neste logradouro: só grava se a pessoa confirmar.
+function checarLeiRepetida(d, logradouroId, ignorarId, confirmado) {
+  if (confirmado === '1') return;
+  const so = (n) => String(n).replace(/\D/g, '').replace(/^0+/, '');
+  const igual = db.prepare('SELECT id, numero FROM leis WHERE logradouro_id = ? AND ano = ? AND id <> ?').all(logradouroId, d.ano, ignorarId || 0).find((x) => so(x.numero) === so(d.numero));
+  if (igual) falha(`A Lei ${igual.numero}/${d.ano} já está cadastrada neste logradouro.`, 409, { repetida: true });
+}
+
 // Executa o upload e garante que o arquivo enviado é realmente um PDF.
 function receberPdf(req, res) {
   return new Promise((resolve, reject) => {
@@ -456,6 +465,7 @@ app.post(
       const id = Number(req.params.id);
       if (!db.prepare('SELECT id FROM logradouros WHERE id = ?').get(id)) falha('Logradouro não encontrado.', 404);
       const d = validarLei(req.body, !!req.file);
+      checarLeiRepetida(d, id, null, req.body.confirmar_repetida);
       const leiId = tx(() => {
         const r = db
           .prepare(
@@ -491,6 +501,9 @@ app.put(
       const removerPdf = req.body.remover_pdf === '1' || req.body.remover_pdf === 'true';
       const temPdfFinal = !!req.file || (!!lei.pdf_arquivo && !removerPdf);
       const d = validarLei(req.body, temPdfFinal);
+      checarLeiRepetida(d, lei.logradouro_id, lei.id, req.body.confirmar_repetida);
+      // Trocou ou removeu a transcrição: a observação deixa de dizer que o PDF é uma.
+      if ((req.file || removerPdf) && ehTranscricao(lei) && d.observacoes) d.observacoes = d.observacoes.split(/\r?\n/).filter((x) => !/^PDF: transcri/i.test(x)).join('\n') || null;
       let pdf = { arquivo: lei.pdf_arquivo, nome: lei.pdf_nome, tamanho: lei.pdf_tamanho };
       if (req.file) pdf = { arquivo: req.file.filename, nome: nomeOriginal(req.file), tamanho: req.file.size };
       else if (removerPdf) pdf = { arquivo: null, nome: null, tamanho: null };
@@ -508,6 +521,24 @@ app.put(
       if (req.file) removerArquivo(req.file.filename);
       throw e;
     }
+  })
+);
+
+// Conferência: tira a marca "ATENÇÃO — conferir" e registra quem conferiu.
+app.post(
+  '/api/leis/:id/conferir',
+  auth.exigir('leis'),
+  wrap((req, res) => {
+    const lei = db.prepare('SELECT * FROM leis WHERE id = ?').get(Number(req.params.id));
+    if (!lei) falha('Lei não encontrada.', 404);
+    const marca = /ATEN[ÇC][ÃA]O\s*[—-]\s*conferir/gi;
+    if (!marca.test(lei.observacoes || '')) falha('Esta lei já foi conferida.', 409);
+    const obs = lei.observacoes.replace(marca, `Conferida em ${new Date().toLocaleDateString('pt-BR')} por ${req.usuario.nome}. Motivo da conferência`);
+    tx(() => {
+      db.prepare("UPDATE leis SET observacoes = ?, updated_at = datetime('now','localtime') WHERE id = ?").run(obs, lei.id);
+      auditoria.alterou(req.usuario, 'lei', lei, 'Conferência');
+    });
+    res.json(leiPublica(db.prepare('SELECT * FROM leis WHERE id = ?').get(lei.id)));
   })
 );
 

@@ -1,6 +1,6 @@
 // Busca rápida (Ctrl+K): encontra páginas, logradouros, estabelecimentos e terrenos de qualquer tela.
 import { esc, ic, fold, api } from './util.js';
-import { estado, temLei, nomeBairro } from './estado.js';
+import { estado, pode, temLei, nomeBairro } from './estado.js';
 import { abrirImovel } from './imoveis.js';
 import { abrirNoMapa, CATEGORIAS } from './mapa.js';
 
@@ -8,6 +8,7 @@ const PAGINAS = [
   { t: 'Visão geral', s: 'Indicadores e pendências do cadastro', icone: 'painel', href: '#/dashboard' },
   { t: 'Logradouros', s: 'Ruas, bairros, CEPs e leis', icone: 'placa', href: '#/logradouros' },
   { t: 'Leis pendentes', s: 'Logradouros sem lei cadastrada', icone: 'lei', href: '#/logradouros?lei=sem' },
+  { t: 'Conferir leis', s: 'Leis marcadas para conferência, uma a uma', icone: 'conferir', href: '#/conferir', ver: () => pode('leis') },
   { t: 'Mapa Municipal', s: 'Equipamentos públicos e terrenos', icone: 'mapa-municipal', href: '#/mapa' },
   { t: 'Imóveis da Prefeitura', s: 'Matrículas do patrimônio municipal', icone: 'casa', href: '#/imoveis' },
   { t: 'Usuários', s: 'Pessoas e permissões de acesso', icone: 'usuario', href: '#/usuarios', ver: () => estado.usuario?.admin },

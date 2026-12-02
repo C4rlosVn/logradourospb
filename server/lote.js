@@ -9,6 +9,7 @@ const crypto = require('node:crypto');
 const multer = require('multer');
 const { db, tx, DATA_DIR, UPLOAD_DIR } = require('./db');
 const auditoria = require('./auditoria');
+const { ehTranscricao } = require('./normalize');
 
 const TMP = path.join(DATA_DIR, 'tmp-lote');
 fs.mkdirSync(TMP, { recursive: true });
@@ -42,9 +43,6 @@ setInterval(() => {
 }, 10 * 60 * 1000).unref();
 // Restos de execuções anteriores.
 for (const d of fs.readdirSync(TMP)) fs.rm(path.join(TMP, d), { recursive: true, force: true }, () => {});
-
-/** PDF de transcrição gerado pelo Portal (scripts/anexar-transcricoes-leisorg.js), a ser trocado pelo original. */
-const ehTranscricao = (l) => / - transcricao\.pdf$/i.test(l.pdf_nome || '') && /PDF: transcri/i.test(l.observacoes || '');
 
 /** Calcula os vínculos de cada arquivo (sem gravar). */
 function calcular(arquivos) {

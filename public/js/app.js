@@ -1,5 +1,5 @@
 import { esc, fecharModais } from './util.js';
-import { estado, carregarSessao, carregarDados, aoMudar } from './estado.js';
+import { estado, pode, carregarSessao, carregarDados, aoMudar } from './estado.js';
 import { renderUsuario, mostrarLogin, mostrarTrocaSenha, definirAoEntrar } from './sessao.js';
 import { iniciarNatal } from './natal.js';
 import { renderUsuarios } from './usuarios.js';
@@ -8,6 +8,7 @@ import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
 import { renderImoveis, destruirImoveis } from './imoveis.js';
 import { ligarBusca } from './busca.js';
+import { renderConferir, pendentesConferir } from './conferir.js';
 import { renderHistorico } from './historico.js';
 import { renderAtualizacoes, iniciarAtualizacoes } from './atualizacoes.js';
 
@@ -28,6 +29,9 @@ function render(trocouRota = true) {
     else a.removeAttribute('aria-current');
   });
   app.classList.remove('menu-aberto');
+  const nConferir = pode('leis') ? pendentesConferir().length : 0;
+  document.querySelector('.menu [data-rota="conferir"]').hidden = !nConferir;
+  document.getElementById('menu-conferir-n').textContent = nConferir;
   destruirDashboard();
   destruirMapa();
   destruirImoveis();
@@ -42,6 +46,9 @@ function render(trocouRota = true) {
   } else if (secao === 'mapa') {
     renderMapa(pagina);
     document.title = 'Mapa Municipal — Portal de Logradouros';
+  } else if (secao === 'conferir' && pode('leis')) {
+    renderConferir(pagina, params);
+    document.title = 'Conferir leis — Portal de Logradouros';
   } else if (secao === 'usuarios' && estado.usuario.admin) {
     renderUsuarios(pagina);
     document.title = 'Usuários — Portal de Logradouros';

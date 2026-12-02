@@ -1,6 +1,6 @@
 import { esc, ic, fmtNum, collator, NAO_INFORMADO } from './util.js';
 import { natalFaixa, natalMensagem } from './natal.js';
-import { estado, categoria, temLei, aConferir, nomeBairro } from './estado.js';
+import { estado, pode, categoria, temLei, aConferir, nomeBairro } from './estado.js';
 
 let graficos = [];
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -93,7 +93,7 @@ export function renderDashboard(el) {
             <div class="legenda">
               <span><i class="ponto ok"></i>Lei cadastrada <b>${fmtNum(comLei)}</b></span>
               <span><i class="ponto pendente"></i>Lei pendente <b>${fmtNum(semLei)}</b></span>
-              ${conferir ? `<a href="#/logradouros?lei=conferir" class="selo conferir" style="margin:0;text-decoration:none">${ic('alerta')}${fmtNum(conferir)} a conferir</a>` : ''}
+              ${conferir ? `<a href="${pode('leis') ? '#/conferir' : '#/logradouros?lei=conferir'}" class="selo conferir" style="margin:0;text-decoration:none">${ic('alerta')}${fmtNum(conferir)} a conferir</a>` : ''}
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function renderDashboard(el) {
             ${pend('pin', 'Sem bairro', 'Logradouros sem bairro informado', semBairro, '#/logradouros?cad=sem_bairro', 'tom-aviso')}
             ${pend('mapa', 'Sem CEP próprio', 'Sem CEP ou com o CEP geral 88210-000', semCepProprio, '#/logradouros?cad=sem_cep', 'tom-aviso')}
             ${pend('pendente', 'Lei pendente', 'Sem lei de denominação cadastrada', semLei, '#/logradouros?lei=sem', 'tom-neutro')}
-            ${pend('alerta', 'Lei a conferir', 'Vínculo marcado para conferência', conferir, '#/logradouros?lei=conferir', 'tom-aviso')}
+            ${pend('alerta', 'Lei a conferir', 'Vínculo marcado para conferência', conferir, pode('leis') ? '#/conferir' : '#/logradouros?lei=conferir', 'tom-aviso')}
           </div>
         </div>
       </div>

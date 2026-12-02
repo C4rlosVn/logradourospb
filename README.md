@@ -80,6 +80,10 @@ Antes de gravar, é exibida a prévia: novos, atualizados (com o antes/depois de
 
 Cadastro manual por logradouro: número, ano, PDF (até 25 MB), link externo e observações. É obrigatório informar o PDF, o link ou ambos. É possível vincular várias leis ao mesmo logradouro, visualizar o PDF no sistema, baixá-lo, substituí-lo ou removê-lo. O status fica **verde (Lei cadastrada)** assim que houver ao menos uma lei, e **cinza (Lei pendente)** caso contrário.
 
+### Conferir leis
+
+Quem tem a permissão de leis vê **Conferir leis** no menu enquanto houver leis com "ATENÇÃO — conferir" na observação. A tela mostra o nome da rua no cadastro, a ementa, o trecho achado automaticamente (pode ser de outra rua da mesma lei: o PDF é quem vale) e o motivo. **Confirmar** troca a marca por "Conferida em … por …" e vai para o Histórico. O selo e o filtro **Transcrição** mostram as leis sem o PDF original. Cadastrar a mesma lei duas vezes na mesma rua pede confirmação.
+
 ### Importar PDFs de leis em lote
 
 Página Logradouros → **Importar PDFs de leis**:
