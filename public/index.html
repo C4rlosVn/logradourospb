@@ -25,10 +25,14 @@
           <span>Prefeitura Municipal de Porto Belo</span>
         </div>
       </a>
+      <button type="button" class="menu-busca" data-abrir-busca aria-label="Busca rápida (Ctrl+K)">
+        <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-busca"/></svg><span>Buscar…</span><kbd>Ctrl K</kbd>
+      </button>
       <nav class="menu" aria-label="Páginas">
-        <div class="menu-titulo">Menu</div>
-        <a href="#/dashboard" data-rota="dashboard"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-painel"/></svg>Dashboard</a>
+        <div class="menu-titulo">Cadastro</div>
+        <a href="#/dashboard" data-rota="dashboard"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-painel"/></svg>Visão geral</a>
         <a href="#/logradouros" data-rota="logradouros"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-placa"/></svg>Logradouros</a>
+        <div class="menu-titulo">Território</div>
         <a href="#/mapa" data-rota="mapa"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-mapa-municipal"/></svg>Mapa Municipal</a>
         <a href="#/imoveis" data-rota="imoveis"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-casa"/></svg>Imóveis da Prefeitura</a>
       </nav>
@@ -39,6 +43,7 @@
       <div class="topo-movel">
         <button class="icone-btn" id="abrir-menu" aria-label="Abrir menu"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-menu"/></svg></button>
         <a href="#/dashboard" class="topo-marca" aria-label="Ir para a Visão geral"><img src="img/governo-porto-belo-branco.png" alt="Governo de Porto Belo"></a>
+        <button class="icone-btn topo-busca" data-abrir-busca aria-label="Busca rápida"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-busca"/></svg></button>
       </div>
       <main id="pagina" class="pagina" tabindex="-1"></main>
     </div>

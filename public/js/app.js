@@ -5,6 +5,7 @@ import { renderDashboard, destruirDashboard } from './dashboard.js';
 import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
 import { renderImoveis, destruirImoveis } from './imoveis.js';
+import { ligarBusca } from './busca.js';
 
 const pagina = document.getElementById('pagina');
 const app = document.getElementById('app');
@@ -68,6 +69,7 @@ async function entrarNoSistema() {
   if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/dashboard');
   if (!rotasLigadas) {
     rotasLigadas = true;
+    ligarBusca();
     window.addEventListener('hashchange', () => estado.usuario && render(true));
     // Alterações nos dados redesenham a página atual mantendo a posição.
     aoMudar(() => estado.usuario && render(false));

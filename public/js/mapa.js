@@ -33,6 +33,13 @@ if (ocultas.delete('terrenos')) PRECISOES.forEach((m) => ocultas.add('t-' + m));
 const gruposFechados = new Set(); // grupos recolhidos no painel (só nesta visita)
 const TERRENOS = { curto: 'Terrenos da Prefeitura', cor: '#1e8e3e' };
 
+/** Abre o Mapa Municipal já pesquisando um estabelecimento (usado pela busca rápida). */
+export function abrirNoMapa(texto) {
+  f.q = texto;
+  f.bairro = '';
+  location.hash = '#/mapa';
+}
+
 export function destruirMapa() {
   if (mapa) mapa.remove();
   mapa = null;

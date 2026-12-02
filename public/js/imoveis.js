@@ -18,9 +18,11 @@ const f = { q: '', metodo: '' };
 let movendo = null;
 
 /** Abre a aba Imóveis da Prefeitura já pesquisando uma matrícula (usado pelo Mapa Municipal). */
+let focarAoAbrir = null;
 export function abrirImovel(matricula) {
   f.q = matricula;
   f.metodo = '';
+  focarAoAbrir = matricula;
   location.hash = '#/imoveis';
 }
 
@@ -131,6 +133,11 @@ export async function renderImoveis(el) {
     if (b.dataset.pop === 'mover') iniciarMover(el, im);
   }));
   atualizar(el, true);
+  if (focarAoAbrir) {
+    const alvo = itens.find((i) => i.matricula === focarAoAbrir && i.lat != null);
+    focarAoAbrir = null;
+    if (alvo) focar(el, alvo.id);
+  }
 }
 
 function atualizar(el, enquadrar = false) {

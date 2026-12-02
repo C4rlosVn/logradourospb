@@ -118,4 +118,8 @@
   --altura-controle: 40px;
   --largura-menu: 256px;
   --transicao: 150ms ease;
+  --curva: cubic-bezier(.2, .8, .2, 1);          /* animações de entrada (suaves, sem exagero) */
+  --sombra-elevada: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(0, 60, 110, .10);
+  --gradiente-mar: linear-gradient(160deg, #0a7fca 0%, var(--pb-mar) 45%, var(--mar-700) 100%);
+  --vidro: rgba(255, 255, 255, .86);              /* painéis flutuantes sobre o mapa */
 }

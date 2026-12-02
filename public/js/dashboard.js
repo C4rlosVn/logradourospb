@@ -9,6 +9,11 @@ export function destruirDashboard() {
   graficos = [];
 }
 
+const saudacao = () => {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+};
+
 export function renderDashboard(el) {
   destruirDashboard();
   const L = estado.logradouros;
@@ -51,9 +56,19 @@ export function renderDashboard(el) {
     </a>`;
 
   el.innerHTML = `
-    <div class="cabecalho">
-      <div><h1>Visão geral</h1><p>Gestão dos logradouros municipais de Porto Belo</p></div>
-    </div>
+    <section class="boas-vindas" aria-label="Boas-vindas">
+      <div class="boas-vindas-txt">
+        <span class="sobretitulo">Prefeitura Municipal de Porto Belo</span>
+        <h1>${saudacao()}, ${esc((estado.usuario?.nome || '').split(/\s+/)[0])}</h1>
+        <p>Visão geral do cadastro de logradouros · ${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
+      </div>
+      <div class="boas-vindas-acoes">
+        <button type="button" class="btn btn-claro" data-abrir-busca>${ic('busca')}Buscar<kbd>Ctrl K</kbd></button>
+        <a class="btn btn-claro" href="#/logradouros?lei=sem">${ic('lei')}Leis pendentes</a>
+        <a class="btn btn-claro" href="#/mapa">${ic('mapa-municipal')}Mapa Municipal</a>
+      </div>
+      <img class="boas-vindas-ondas" src="img/ondas.svg" alt="">
+    </section>
     <section class="indicadores" aria-label="Indicadores">
       ${card('Total de logradouros', total, 'total', `${fmtNum(porBairro.size - (porBairro.has(NAO_INFORMADO) ? 1 : 0))} bairros identificados`, '#/logradouros', 'principal')}
       ${card('Ruas', porCat.Rua, 'ruas', pct(porCat.Rua) + '% do total', '#/logradouros?tipo=Rua')}

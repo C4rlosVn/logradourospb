@@ -36,6 +36,7 @@ A senha é digitada no terminal, duas vezes, sem aparecer na tela. Redefinir a s
 - **Carga inicial:** na primeira execução (base vazia), `planilha-inicial/logradouros.xlsx` é importada automaticamente.
 - **Persistência:** banco em `dados/logradouros.db` e PDFs em `dados/pdfs/`.
 - **Backup:** `npm run backup` gera em `backups/` uma cópia do banco e dos PDFs, e pode ser rodado com o sistema ligado. `npm run backup -- D:\copias` grava em outra pasta. Para restaurar, pare o sistema e copie `logradouros.db` e `pdfs/` para `dados/`.
+- **Backup automático:** a tarefa agendada do Windows "Portal de Logradouros - Backup diario" roda `scripts/backup-diario.cmd` todo dia às 12h (ou assim que o computador ligar, se estava desligado). Cada cópia é conferida (integridade e contagem de registros), as 30 mais recentes são mantidas e o resultado fica em `backups/backup.log`. Para criar a tarefa em outro computador, ajuste o caminho no `.cmd` e registre-a no Agendador de Tarefas.
 - **Windows:** dê dois cliques em `iniciar.bat` para iniciar o sistema e abrir o navegador. Mantenha a janela aberta enquanto usar o sistema.
 - **Acesso:** todo o sistema exige login. Sem sessão válida, abre a página de login, e a API responde 401.
 
