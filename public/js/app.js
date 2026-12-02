@@ -4,6 +4,7 @@ import { renderUsuario, mostrarLogin, definirAoEntrar } from './sessao.js';
 import { renderDashboard, destruirDashboard } from './dashboard.js';
 import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
+import { renderImoveis, destruirImoveis } from './imoveis.js';
 
 const pagina = document.getElementById('pagina');
 const app = document.getElementById('app');
@@ -24,11 +25,15 @@ function render(trocouRota = true) {
   app.classList.remove('menu-aberto');
   destruirDashboard();
   destruirMapa();
+  destruirImoveis();
   const scroll = window.scrollY;
 
   if (secao === 'logradouros' && partes[1]) {
     renderDetalhe(pagina, Number(partes[1]));
     document.title = 'Logradouro — Portal de Logradouros';
+  } else if (secao === 'imoveis') {
+    renderImoveis(pagina);
+    document.title = 'Imóveis da Prefeitura — Portal de Logradouros';
   } else if (secao === 'mapa') {
     renderMapa(pagina);
     document.title = 'Mapa Municipal — Portal de Logradouros';

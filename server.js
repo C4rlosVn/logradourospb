@@ -24,6 +24,10 @@ const equip = require('./server/equipamentos');
 const nEquip = equip.cargaInicial(equip.ARQUIVO_INICIAL);
 if (nEquip) console.log(`Mapa Municipal: ${nEquip} equipamentos carregados do OpenStreetMap.`);
 
+// Carga inicial dos Imóveis da Prefeitura (relatório de matrículas), só com a tabela vazia.
+const nImoveis = require('./server/imoveis').cargaInicial();
+if (nImoveis) console.log(`Imóveis da Prefeitura: ${nImoveis} matrículas carregadas.`);
+
 app.listen(PORT, HOST, () => {
   console.log(`Sistema de Logradouros em http://localhost:${PORT}`);
 });

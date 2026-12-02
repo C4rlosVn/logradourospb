@@ -82,6 +82,11 @@ export async function renderMapa(el) {
     return;
   }
   mapa = window.L.map(el.querySelector('#m-mapa'), { zoomControl: true }).setView(CENTRO, 13);
+  // Recalcula o tamanho quando a área do mapa muda (ex.: a lista lateral termina de carregar),
+  // senão o centro calculado pelo Leaflet fica deslocado.
+  const ro = new ResizeObserver(() => mapa?.invalidateSize({ pan: false }));
+  ro.observe(mapa.getContainer());
+  mapa.on('unload', () => ro.disconnect());
   const creditoOsm = '&copy; colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
   const osm = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,

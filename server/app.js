@@ -499,6 +499,9 @@ app.get(
   })
 );
 
+// Imóveis da Prefeitura (ver server/imoveis.js).
+require('./imoveis').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+
 // Mapa Municipal: equipamentos públicos (ver server/equipamentos.js).
 require('./equipamentos').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
 

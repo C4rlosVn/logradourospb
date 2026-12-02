@@ -1,0 +1,61 @@
+'use strict';
+// Imóveis da Prefeitura: matrículas do patrimônio municipal no mapa.
+const fs = require('node:fs');
+const path = require('node:path');
+const { db } = require('./db');
+const { clean } = require('./normalize');
+const { lerVertices, dentroDePortoBelo } = require('./utm');
+
+const ARQUIVO_INICIAL = path.join(__dirname, '..', 'planilha-inicial', 'imoveis-matriculas.json');
+
+/** Carga inicial: só com a tabela vazia. Matrícula é única (não duplica). */
+function cargaInicial(arquivo = ARQUIVO_INICIAL) {
+  if (db.prepare('SELECT COUNT(*) n FROM imoveis').get().n > 0 || !fs.existsSync(arquivo)) return 0;
+  const { imoveis } = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+  const ins = db.prepare(`INSERT OR IGNORE INTO imoveis (matricula, referencia, documento, metodo, lat, lng, coordenada_registrada, via_osm, obs_relatorio)
+    VALUES (?,?,?,?,?,?,?,?,?)`);
+  let n = 0;
+  db.exec('BEGIN');
+  for (const i of imoveis) n += Number(ins.run(i.matricula, i.referencia, i.documento, i.metodo, i.lat, i.lng, i.coordenada_registrada || null, i.via_osm || null, i.obs_relatorio || null).changes);
+  db.exec('COMMIT');
+  return n;
+}
+
+const publico = (r) => ({ ...r, perimetro: r.perimetro ? JSON.parse(r.perimetro) : null });
+
+function registrar(app, { exigirLogin, wrap, falha }) {
+  app.get('/api/imoveis', (_req, res) => res.json(db.prepare('SELECT * FROM imoveis ORDER BY matricula').all().map(publico)));
+
+  app.put('/api/imoveis/:id', exigirLogin, wrap((req, res) => {
+    const id = Number(req.params.id);
+    const atual = db.prepare('SELECT * FROM imoveis WHERE id = ?').get(id);
+    if (!atual) falha('Imóvel não encontrado.', 404);
+    const b = req.body || {};
+    const inscricao = clean(b.inscricao);
+    if (inscricao && inscricao.length > 60) falha('Inscrição imobiliária muito longa.');
+    const observacoes = clean(b.observacoes) ? String(b.observacoes).trim().slice(0, 2000) : null;
+
+    let { lat, lng, posicao_ajustada: ajustada, perimetro } = atual;
+    if (b.lat !== undefined && b.lng !== undefined) {
+      const p = { lat: Number(b.lat), lng: Number(b.lng) };
+      if (!dentroDePortoBelo(p)) falha('A posição está fora de Porto Belo.');
+      if (p.lat !== lat || p.lng !== lng) ajustada = 1;
+      ({ lat, lng } = p);
+    }
+    // Perímetro informado como vértices UTM (SIRGAS 2000, fuso 22S), um par por linha.
+    if (b.vertices !== undefined) {
+      if (!clean(b.vertices)) perimetro = null;
+      else {
+        const r = lerVertices(b.vertices);
+        if (r.erro) falha(r.erro);
+        if (r.pontos.length < 3) falha('Informe pelo menos 3 vértices para formar o perímetro.');
+        perimetro = JSON.stringify(r.pontos);
+      }
+    }
+    db.prepare(`UPDATE imoveis SET inscricao=?, observacoes=?, lat=?, lng=?, posicao_ajustada=?, perimetro=?, updated_at=datetime('now','localtime') WHERE id=?`)
+      .run(inscricao, observacoes, lat, lng, ajustada, perimetro, id);
+    res.json(publico(db.prepare('SELECT * FROM imoveis WHERE id = ?').get(id)));
+  }));
+}
+
+module.exports = { registrar, cargaInicial };

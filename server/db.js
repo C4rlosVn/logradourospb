@@ -84,6 +84,27 @@ const MIGRATIONS = [
   );
   CREATE INDEX idx_equip_categoria ON equipamentos(categoria);
   `,
+  // 3) Imóveis da Prefeitura (matrículas do patrimônio municipal).
+  `
+  CREATE TABLE imoveis (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    matricula TEXT NOT NULL UNIQUE,
+    inscricao TEXT,
+    referencia TEXT,
+    documento TEXT,
+    metodo TEXT NOT NULL,
+    lat REAL,
+    lng REAL,
+    perimetro TEXT,
+    coordenada_registrada TEXT,
+    via_osm TEXT,
+    obs_relatorio TEXT,
+    observacoes TEXT,
+    posicao_ajustada INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+  );
+  `,
 ];
 
 db.exec('CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL)');
