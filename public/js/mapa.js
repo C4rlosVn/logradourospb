@@ -1,32 +1,45 @@
 // Mapa Municipal: equipamentos públicos de Porto Belo sobre o OpenStreetMap (Leaflet).
 import { esc, ic, fold, api, toast, abrirModal, confirmar, mostrarErro, ocupado, fmtNum, collator, NAO_INFORMADO } from './util.js';
 import { bairros as bairrosLogradouros } from './estado.js';
+import { METODOS as METODOS_IMOVEL, abrirImovel } from './imoveis.js';
 
 export const CATEGORIAS = {
-  administracao: { nome: 'Prefeitura e secretarias', cor: '#0072bc' },
-  educacao: { nome: 'Escolas', cor: '#00875f' },
-  infantil: { nome: 'Creches e educação infantil', cor: '#c98a00' },
-  saude: { nome: 'Saúde (UBS e UPA)', cor: '#d64525' },
-  social: { nome: 'Assistência social', cor: '#0097ab' },
-  cultura: { nome: 'Cultura', cor: '#7a4fb8' },
-  turismo: { nome: 'Turismo', cor: '#e0712b' },
-  seguranca: { nome: 'Segurança e Defesa Civil', cor: '#a1281b' },
-  fundacoes: { nome: 'Fundações (FAMAP e outras)', cor: '#3f6e3a' },
-  outros: { nome: 'Outros', cor: '#5b6570' },
+  administracao: { curto: 'Prefeitura', nome: 'Prefeitura e secretarias', cor: '#0072bc' },
+  educacao: { curto: 'Escolas', nome: 'Escolas', cor: '#00875f' },
+  infantil: { curto: 'Creches', nome: 'Creches e educação infantil', cor: '#c98a00' },
+  saude: { curto: 'Saúde', nome: 'Saúde (UBS e UPA)', cor: '#d64525' },
+  social: { curto: 'Assistência social', nome: 'Assistência social', cor: '#0097ab' },
+  cultura: { curto: 'Cultura', nome: 'Cultura', cor: '#7a4fb8' },
+  turismo: { curto: 'Turismo', nome: 'Turismo', cor: '#e0712b' },
+  seguranca: { curto: 'Segurança', nome: 'Segurança e Defesa Civil', cor: '#a1281b' },
+  fundacoes: { curto: 'Fundações', nome: 'Fundações (FAMAP e outras)', cor: '#3f6e3a' },
+  outros: { curto: 'Outros', nome: 'Outros', cor: '#5b6570' },
 };
 const CENTRO = [-27.162, -48.575];
 
 let mapa = null;
 let itens = [];
 const marcadores = new Map();
-const f = { q: '', cat: '', bairro: '' };
+const f = { q: '', bairro: '' };
 let modo = null; // { tipo: 'novo' } | { tipo: 'mover', id, original }
+let camadaImoveis = null; // terrenos da Prefeitura (aba Imóveis da Prefeitura)
+let imoveis = [];
+const marcadoresImoveis = new Map();
+// Camadas desligadas pelo usuário (lembradas neste navegador). Guarda as ocultas: camada nova já nasce visível.
+const ocultas = new Set((() => { try { return JSON.parse(localStorage.getItem('mapa-camadas-ocultas')) || []; } catch { return []; } })());
+const gravarOcultas = () => { try { localStorage.setItem('mapa-camadas-ocultas', JSON.stringify([...ocultas])); } catch {} };
+const PRECISOES = ['coordenadas', 'endereco', 'bairro', 'manual'];
+if (ocultas.delete('terrenos')) PRECISOES.forEach((m) => ocultas.add('t-' + m));
+const gruposFechados = new Set(); // grupos recolhidos no painel (só nesta visita)
+const TERRENOS = { curto: 'Terrenos da Prefeitura', cor: '#1e8e3e' };
 
 export function destruirMapa() {
   if (mapa) mapa.remove();
   mapa = null;
   marcadores.clear();
   modo = null;
+  camadaImoveis = null;
+  marcadoresImoveis.clear();
 }
 
 const pino = (cat, extra = '') =>
@@ -41,10 +54,10 @@ const pino = (cat, extra = '') =>
 const temPos = (e) => e.lat != null && e.lng != null;
 const nomeBairro = (e) => e.bairro || NAO_INFORMADO;
 
-function filtrados() {
+function filtrados(todasCamadas = false) {
   const termos = fold(f.q).split(' ').filter(Boolean);
   return itens.filter((e) => {
-    if (f.cat && e.categoria !== f.cat) return false;
+    if (!todasCamadas && ocultas.has(e.categoria)) return false;
     if (f.bairro && nomeBairro(e) !== f.bairro) return false;
     const alvo = fold([e.nome, e.endereco, e.bairro, CATEGORIAS[e.categoria]?.nome].join(' '));
     return termos.every((t) => alvo.includes(t));
@@ -61,18 +74,26 @@ export async function renderMapa(el) {
     <div class="mapa-layout">
       <aside class="cartao mapa-lista" aria-label="Lista de estabelecimentos">
         <div class="mapa-filtros">
-          <div class="busca">${ic('busca')}<input class="campo" id="m-q" type="search" placeholder="Pesquisar estabelecimento" aria-label="Pesquisar estabelecimento"></div>
-          <div class="mapa-filtros-linha">
-            <select class="campo" id="m-cat" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>
-              ${Object.entries(CATEGORIAS).map(([k, c]) => `<option value="${k}">${c.nome}</option>`).join('')}</select>
-            <select class="campo" id="m-bairro" aria-label="Filtrar por bairro"></select>
-          </div>
+          <div class="busca">${ic('busca')}<input class="campo" id="m-q" type="search" placeholder="Estabelecimento ou matrícula do terreno" aria-label="Pesquisar estabelecimento ou matrícula do terreno"></div>
+          <select class="campo" id="m-bairro" aria-label="Filtrar por bairro"></select>
           <div class="mapa-resumo" id="m-resumo"></div>
         </div>
         <div class="mapa-grupos" id="m-grupos"><div class="carregando">Carregando…</div></div>
       </aside>
       <section class="cartao mapa-area">
         <div class="mapa-aviso" id="m-aviso" hidden></div>
+        <div class="camadas" id="m-camadas">
+          <button type="button" class="camadas-cab" id="m-camadas-btn" aria-expanded="true" aria-controls="m-camadas-corpo">
+            ${ic('camadas')}<span>Camadas</span><span class="camadas-cont" id="m-camadas-cont"></span>${ic('seta-baixo')}
+          </button>
+          <div class="camadas-corpo" id="m-camadas-corpo">
+            <div class="camadas-lista" id="m-camadas-lista"></div>
+            <div class="camadas-rodape">
+              <button type="button" class="camadas-acao" data-todas="1">Mostrar todas</button>
+              <button type="button" class="camadas-acao" data-todas="0">Ocultar todas</button>
+            </div>
+          </div>
+        </div>
         <div id="m-mapa" class="mapa" role="region" aria-label="Mapa de Porto Belo"></div>
       </section>
     </div>`;
@@ -136,14 +157,14 @@ export async function renderMapa(el) {
 
   const $ = (s) => el.querySelector(s);
   $('#m-q').addEventListener('input', (e) => ((f.q = e.target.value), atualizar(el)));
-  $('#m-cat').addEventListener('change', (e) => ((f.cat = e.target.value), atualizar(el, true)));
   $('#m-bairro').addEventListener('change', (e) => ((f.bairro = e.target.value), atualizar(el, true)));
-  $('#m-cat').value = f.cat;
   $('#m-q').value = f.q;
   $('#m-novo').onclick = () => entrarModoNovo(el);
   $('#m-grupos').addEventListener('click', (e) => {
     const b = e.target.closest('[data-eq]');
     if (b) focar(el, Number(b.dataset.eq));
+    const t = e.target.closest('[data-terreno]');
+    if (t) focarImovel(el, Number(t.dataset.terreno));
   });
   $('#m-aviso').addEventListener('click', (e) => {
     const b = e.target.closest('[data-aviso]');
@@ -159,10 +180,186 @@ export async function renderMapa(el) {
     if (b.dataset.pop === 'editar') formulario(eq);
     if (b.dataset.pop === 'mover') entrarModoMover(el, eq);
     if (b.dataset.pop === 'editar') mapa.closePopup();
+    if (b.dataset.pop === 'imovel') abrirImovel(b.dataset.mat);
     if (b.dataset.pop === 'conferir') salvar({ ...eq, posicao_conferida: 1 }, 'Posição confirmada.').catch(() => {});
   }));
 
+  // Painel de camadas: interruptores, grupos, "só esta", mostrar/ocultar todas e recolher.
+  const mudar = (chaves, ligar) => {
+    for (const k of chaves) ligar ? ocultas.delete(k) : ocultas.add(k);
+    gravarOcultas();
+    atualizar(el);
+  };
+  $('#m-camadas-lista').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.camada) mudar([t.dataset.camada], t.checked);
+    if (t.dataset.grupo) mudar(chavesCamadas()[t.dataset.grupo], t.checked);
+  });
+  $('#m-camadas').addEventListener('click', (e) => {
+    const todas = e.target.closest('[data-todas]');
+    if (todas) mudar(todasChaves(), todas.dataset.todas === '1');
+    const so = e.target.closest('[data-so]');
+    if (so) {
+      e.preventDefault();
+      todasChaves().forEach((k) => ocultas.add(k));
+      mudar([so.dataset.so], true);
+    }
+    const exp = e.target.closest('[data-expandir]');
+    if (exp) {
+      const g = exp.dataset.expandir;
+      gruposFechados.has(g) ? gruposFechados.delete(g) : gruposFechados.add(g);
+      desenharCamadas(el);
+    }
+  });
+  const recolher = (fechar) => {
+    $('#m-camadas').classList.toggle('recolhido', fechar);
+    $('#m-camadas-btn').setAttribute('aria-expanded', String(!fechar));
+  };
+  $('#m-camadas-btn').addEventListener('click', () => recolher(!$('#m-camadas').classList.contains('recolhido')));
+  recolher(window.innerWidth < 900);
+
   atualizar(el, true);
+  carregarImoveis(el);
+}
+
+/** Camadas disponíveis, por grupo: categorias com estabelecimentos e terrenos por precisão. */
+function chavesCamadas() {
+  return {
+    equip: Object.keys(CATEGORIAS).filter((k) => itens.some((e) => e.categoria === k)),
+    terr: camadaImoveis ? PRECISOES.filter((m) => imoveis.some((i) => i.metodo === m)).map((m) => 't-' + m) : [],
+  };
+}
+const todasChaves = () => Object.values(chavesCamadas()).flat();
+
+function desenharCamadas(el) {
+  const box = el.querySelector('#m-camadas-lista');
+  const foco = document.activeElement && box.contains(document.activeElement)
+    ? ['data-camada', 'data-grupo', 'data-expandir', 'data-so'].map((a) => document.activeElement.getAttribute(a) && `[${a}="${document.activeElement.getAttribute(a)}"]`).find(Boolean)
+    : null;
+  const { equip, terr } = chavesCamadas();
+  // Contagens respeitam a pesquisa e o bairro (não as camadas), para mostrar o que aparece ao ligar.
+  const eqVis = filtrados(true);
+  const tVis = imoveisFiltrados(true);
+  const n = (k) => (k.startsWith('t-') ? tVis.filter((i) => i.metodo === k.slice(2)).length : eqVis.filter((e) => e.categoria === k).length);
+  const linha = (k) => {
+    const terreno = k.startsWith('t-');
+    const c = terreno ? { curto: METODOS_IMOVEL[k.slice(2)].curto, cor: METODOS_IMOVEL[k.slice(2)].cor } : CATEGORIAS[k];
+    const ativa = !ocultas.has(k);
+    const qtd = n(k);
+    return `<label class="camada ${ativa ? '' : 'desligada'} ${qtd ? '' : 'vazia'}" style="--cor:${c.cor}">
+      <span class="camada-ic ${terreno ? 'camada-ic-terreno' : ''}">${ic(terreno ? 'imovel' : 'eq-' + k)}</span>
+      <span class="camada-nome">${c.curto}</span>
+      <button type="button" class="camada-so" data-so="${k}" title="Mostrar só esta camada">só esta</button>
+      <span class="camada-n">${fmtNum(qtd)}</span>
+      <input type="checkbox" class="interruptor" data-camada="${k}" ${ativa ? 'checked' : ''} aria-label="Mostrar ${c.curto}">
+    </label>`;
+  };
+  const grupo = (g, titulo, icone, chaves) => {
+    if (!chaves.length) return '';
+    const ligadas = chaves.filter((k) => !ocultas.has(k)).length;
+    const total = chaves.reduce((t, k) => t + n(k), 0);
+    const aberto = !gruposFechados.has(g);
+    return `<section class="camadas-grupo ${aberto ? '' : 'fechado'}">
+      <div class="camadas-grupo-cab">
+        <button type="button" class="camadas-expandir" data-expandir="${g}" aria-expanded="${aberto}">${ic('seta-baixo')}${ic(icone)}<span>${titulo}</span></button>
+        <span class="camada-n">${fmtNum(total)}</span>
+        <input type="checkbox" class="interruptor interruptor-grupo" data-grupo="${g}" ${ligadas === chaves.length ? 'checked' : ''} aria-label="Mostrar ${titulo}">
+      </div>
+      <div class="camadas-grupo-itens">${chaves.map(linha).join('')}</div>
+    </section>`;
+  };
+  box.innerHTML = grupo('equip', 'Equipamentos públicos', 'mapa-municipal', equip) + grupo('terr', 'Terrenos da Prefeitura', 'casa', terr);
+  // Grupo parcialmente ligado: interruptor em estado intermediário.
+  for (const [g, chaves] of [['equip', equip], ['terr', terr]]) {
+    const sw = box.querySelector(`[data-grupo="${g}"]`);
+    const ligadas = chaves.filter((k) => !ocultas.has(k)).length;
+    if (sw) sw.indeterminate = ligadas > 0 && ligadas < chaves.length;
+  }
+  const todas = [...equip, ...terr];
+  el.querySelector('#m-camadas-cont').textContent = `${todas.filter((k) => !ocultas.has(k)).length}/${todas.length}`;
+  if (foco) box.querySelector(foco)?.focus();
+}
+
+/** Terrenos da Prefeitura (aba Imóveis da Prefeitura) juntos no mesmo mapa; liga e desliga pela caixa da lista. */
+async function carregarImoveis(el) {
+  try {
+    imoveis = (await api('/api/imoveis')).filter((i) => i.lat != null);
+  } catch {
+    return; // sem terrenos: o mapa segue só com os estabelecimentos
+  }
+  if (!mapa) return;
+  camadaImoveis = window.L.layerGroup().addTo(mapa);
+  atualizar(el);
+}
+
+const digitos = (s) => String(s || '').replace(/\D/g, '');
+const mostrarTerrenos = () => !!camadaImoveis && PRECISOES.some((m) => !ocultas.has('t-' + m));
+
+function imoveisFiltrados(todasCamadas = false) {
+  if (!camadaImoveis) return [];
+  const dq = digitos(f.q);
+  const termos = fold(f.q).split(' ').filter(Boolean);
+  const bairro = f.bairro && f.bairro !== NAO_INFORMADO ? fold(f.bairro) : '';
+  return imoveis.filter((i) => {
+    const alvo = fold(['matricula', i.matricula, i.inscricao, i.referencia, 'terreno prefeitura'].join(' '));
+    if (!todasCamadas && ocultas.has('t-' + i.metodo)) return false;
+    if (bairro && !alvo.includes(bairro)) return false;
+    if (dq.length >= 2 && (digitos(i.matricula).includes(dq) || digitos(i.inscricao).includes(dq))) return true;
+    return termos.every((t) => alvo.includes(t));
+  });
+}
+
+function painelImovel(i) {
+  const met = METODOS_IMOVEL[i.metodo] || METODOS_IMOVEL.endereco;
+  return `<div class="painel-eq">
+    <span class="painel-cat" style="--cor:${met.cor}">${ic('imovel')}Terreno da Prefeitura · ${met.curto.toLowerCase()}</span>
+    <h3>Matrícula ${esc(i.matricula)}</h3>
+    <dl><dt>Inscrição</dt><dd>${i.inscricao ? esc(i.inscricao) : '<span class="nao-informado">Não informada</span>'}</dd>
+      <dt>Referência</dt><dd>${esc(i.referencia || '')}</dd></dl>
+    <div class="painel-acoes">
+      <button type="button" class="btn btn-pequeno btn-primario" data-pop="imovel" data-mat="${esc(i.matricula)}">${ic('editar')}Editar / mover</button>
+      ${i.documento ? `<a class="btn btn-pequeno" href="${esc(i.documento)}" target="_blank" rel="noopener noreferrer">${ic('doc')}PDF</a>` : ''}
+    </div></div>`;
+}
+
+/** Redesenha os terrenos filtrados e devolve o grupo da lista lateral. */
+function desenharImoveis(el, lista) {
+  marcadoresImoveis.clear();
+  if (!camadaImoveis) return '';
+  camadaImoveis.clearLayers();
+  for (const i of lista) {
+    const met = METODOS_IMOVEL[i.metodo] || METODOS_IMOVEL.endereco;
+    const icone = window.L.divIcon({
+      className: 'pino-wrap',
+      html: `<span class="pino pino-terreno" style="--cor:${met.cor}">${ic('imovel')}</span>`,
+      iconSize: [26, 32], iconAnchor: [13, 30], popupAnchor: [0, -27],
+    });
+    const m = window.L.marker([i.lat, i.lng], { icon: icone, title: 'Terreno da Prefeitura — matrícula ' + i.matricula, zIndexOffset: -500 })
+      .bindPopup(() => painelImovel(i), { maxWidth: 340, minWidth: 280 }).addTo(camadaImoveis);
+    marcadoresImoveis.set(i.id, m);
+    if (i.perimetro?.length >= 3) window.L.polygon(i.perimetro, { color: met.cor, weight: 2, fillOpacity: 0.15 }).bindPopup(() => painelImovel(i)).addTo(camadaImoveis);
+  }
+  if (!lista.length) return '';
+  const ord = [...lista].sort((a, b) => collator.compare(a.matricula, b.matricula));
+  return `<details class="mapa-grupo" ${f.q || !itens.some((e) => !ocultas.has(e.categoria)) ? 'open' : ''}>
+    <summary><span class="pino pino-mini" style="--cor:${METODOS_IMOVEL.coordenadas.cor}">${ic('imovel')}</span>Terrenos da Prefeitura<span class="num">${lista.length}</span></summary>
+    ${ord.map((i) => `<button type="button" class="mapa-item" data-terreno="${i.id}">
+        <strong><i class="ponto" style="background:${(METODOS_IMOVEL[i.metodo] || METODOS_IMOVEL.endereco).cor}"></i> Matrícula ${esc(i.matricula)}</strong>
+        <small>${i.inscricao ? 'Inscrição ' + esc(i.inscricao) + ' · ' : ''}${esc(i.referencia || '')}</small>
+      </button>`).join('')}
+  </details>`;
+}
+
+function focarImovel(el, id) {
+  const i = imoveis.find((x) => x.id === id);
+  const m = marcadoresImoveis.get(id);
+  if (!i || !m) return;
+  mapa.closePopup();
+  el.querySelector('#m-mapa').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  mapa.setView([i.lat, i.lng], Math.max(mapa.getZoom(), 18), { animate: false });
+  const p = m.getPopup();
+  if (p) p.options.autoPan = mapa.getSize().y < 640;
+  m.openPopup();
 }
 
 /** Redesenha lista e alfinetes conforme os filtros. */
@@ -172,16 +369,20 @@ function atualizar(el, enquadrar = false) {
   if (f.bairro && !listaBairros.includes(f.bairro)) f.bairro = '';
   sel.innerHTML = `<option value="">Todos os bairros</option>${listaBairros.map((b) => `<option ${b === f.bairro ? 'selected' : ''}>${esc(b)}</option>`).join('')}`;
 
+  desenharCamadas(el);
   const lista = filtrados();
+  const terrenos = imoveisFiltrados();
+  const grupoTerrenos = desenharImoveis(el, terrenos);
   const semPos = lista.filter((e) => !temPos(e)).length;
   const conferir = lista.filter((e) => temPos(e) && !e.posicao_conferida).length;
   el.querySelector('#m-resumo').innerHTML = `<strong>${fmtNum(lista.length)}</strong> de ${fmtNum(itens.length)} estabelecimentos
     ${conferir ? `· <span class="txt-aviso">${fmtNum(conferir)} com posição a conferir</span>` : ''}
-    ${semPos ? `· <span class="txt-aviso">${fmtNum(semPos)} sem localização</span>` : ''}`;
+    ${semPos ? `· <span class="txt-aviso">${fmtNum(semPos)} sem localização</span>` : ''}
+    ${mostrarTerrenos() ? `· ${fmtNum(terrenos.length)} ${terrenos.length === 1 ? 'terreno' : 'terrenos'} da Prefeitura` : ''}`;
 
   const grupos = Object.keys(CATEGORIAS).map((k) => [k, lista.filter((e) => e.categoria === k).sort((a, b) => collator.compare(a.nome, b.nome))]).filter(([, l]) => l.length);
-  el.querySelector('#m-grupos').innerHTML = grupos.length
-    ? grupos.map(([k, l]) => `
+  el.querySelector('#m-grupos').innerHTML = grupos.length || grupoTerrenos
+    ? grupoTerrenos + grupos.map(([k, l]) => `
       <details class="mapa-grupo" open>
         <summary><span class="pino pino-mini" style="--cor:${CATEGORIAS[k].cor}">${ic('eq-' + k)}</span>${CATEGORIAS[k].nome}<span class="num">${l.length}</span></summary>
         ${l.map((e) => `<button type="button" class="mapa-item" data-eq="${e.id}">
@@ -190,7 +391,7 @@ function atualizar(el, enquadrar = false) {
             ${!temPos(e) ? `<span class="selo incompleto">${ic('alerta')}Sem localização</span>` : !e.posicao_conferida ? `<span class="selo conferir">${ic('alerta')}Posição a conferir</span>` : ''}
           </button>`).join('')}
       </details>`).join('')
-    : '<div class="sem-resultados">Nenhum estabelecimento encontrado.</div>';
+    : '<div class="sem-resultados">Nenhum resultado encontrado.</div>';
 
   // Alfinetes
   const ids = new Set(lista.map((e) => e.id));

@@ -1,7 +1,7 @@
 // Imóveis da Prefeitura: matrículas do patrimônio municipal no mapa (Leaflet + OpenStreetMap).
 import { esc, ic, fold, api, toast, abrirModal, mostrarErro, ocupado, fmtNum, collator } from './util.js';
 
-const METODOS = {
+export const METODOS = {
   coordenadas: { nome: 'Localização por coordenadas', curto: 'Por coordenadas', cor: '#1e8e3e' },
   endereco: { nome: 'Localização aproximada por endereço', curto: 'Aproximada por endereço', cor: '#d9a100' },
   bairro: { nome: 'Aproximada pelo bairro (muito imprecisa)', curto: 'Aproximada pelo bairro', cor: '#8e5bb5' },
@@ -16,6 +16,13 @@ const marcadores = new Map();
 const poligonos = new Map();
 const f = { q: '', metodo: '' };
 let movendo = null;
+
+/** Abre a aba Imóveis da Prefeitura já pesquisando uma matrícula (usado pelo Mapa Municipal). */
+export function abrirImovel(matricula) {
+  f.q = matricula;
+  f.metodo = '';
+  location.hash = '#/imoveis';
+}
 
 export function destruirImoveis() {
   if (mapa) mapa.remove();
