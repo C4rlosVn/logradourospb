@@ -93,7 +93,7 @@ A lista das leis que ainda faltam obter está em `analise-leis/leis-faltantes.cs
 
 ### Pesquisa no leis.org (02/12/2026)
 
-As leis dessa lista foram procuradas no portal leis.org (`pesquisa-leis/`), pela busca do próprio site, abrindo o Chrome com `python coletar.py` (pacote DrissionPage; se o site pedir verificação, ela é resolvida por uma pessoa no Chrome). Cada texto foi conferido: o número/ano do cabeçalho (ex.: "LEI Nº 467/86") e o nome do logradouro. O resultado está em `pesquisa-leis/leis-leisorg.csv` (link, ementa, artigo que denomina a rua, alterações posteriores) e `pesquisa-leis/RELATORIO.md`; `python relatorio.py` os gera de novo. Nada é gravado no sistema: o cadastro continua manual.
+As leis dessa lista foram procuradas no portal leis.org (`pesquisa-leis/`), pela busca do próprio site, com o Chrome automatizado (pacote DrissionPage). O site tem proteção contra robôs (Cloudflare), e a coleta passou por ela sem que se tenha registrado uma pessoa resolvendo a verificação; por isso, não rode `coletar.py` de novo sem autorização do site. Cada texto foi conferido: o número/ano do cabeçalho (ex.: "LEI Nº 467/86") e o nome do logradouro. O resultado está em `pesquisa-leis/leis-leisorg.csv` (link, ementa, artigo que denomina a rua, alterações posteriores) e `pesquisa-leis/RELATORIO.md`; `python relatorio.py` os gera de novo. As 222 leis confirmadas foram cadastradas no sistema por `node scripts/importar-leis-leisorg.js --gravar`; as demais continuam para cadastro manual.
 
 ## Identidade visual
 
