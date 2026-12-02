@@ -1,4 +1,5 @@
 import { esc, ic, fmtNum, collator, NAO_INFORMADO } from './util.js';
+import { natalFaixa, natalMensagem } from './natal.js';
 import { estado, categoria, temLei, aConferir, nomeBairro } from './estado.js';
 
 let graficos = [];
@@ -57,10 +58,12 @@ export function renderDashboard(el) {
 
   el.innerHTML = `
     <section class="boas-vindas" aria-label="Boas-vindas">
+      ${natalFaixa()}
       <div class="boas-vindas-txt">
         <span class="sobretitulo">Prefeitura Municipal de Porto Belo</span>
         <h1>${saudacao()}, ${esc((estado.usuario?.nome || '').split(/\s+/)[0])}</h1>
         <p>Visão geral do cadastro de logradouros · ${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
+        ${natalMensagem()}
       </div>
       <div class="boas-vindas-acoes">
         <button type="button" class="btn btn-claro" data-abrir-busca>${ic('busca')}Buscar<kbd>Ctrl K</kbd></button>

@@ -1,6 +1,8 @@
 import { esc, fecharModais } from './util.js';
-import { estado, carregarSessao, carregarDados, aoMudar } from './estado.js';
-import { renderUsuario, mostrarLogin, definirAoEntrar } from './sessao.js';
+import { estado, pode, carregarSessao, carregarDados, aoMudar } from './estado.js';
+import { renderUsuario, mostrarLogin, mostrarTrocaSenha, definirAoEntrar } from './sessao.js';
+import { iniciarNatal } from './natal.js';
+import { renderUsuarios } from './usuarios.js';
 import { renderDashboard, destruirDashboard } from './dashboard.js';
 import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
@@ -40,7 +42,10 @@ function render(trocouRota = true) {
   } else if (secao === 'mapa') {
     renderMapa(pagina);
     document.title = 'Mapa Municipal — Portal de Logradouros';
-  } else if (secao === 'historico') {
+  } else if (secao === 'usuarios' && estado.usuario.admin) {
+    renderUsuarios(pagina);
+    document.title = 'Usuários — Portal de Logradouros';
+  } else if (secao === 'historico' && pode('historico')) {
     renderHistorico(pagina, params);
     document.title = 'Histórico — Portal de Logradouros';
   } else if (secao === 'atualizacoes') {
@@ -74,9 +79,12 @@ async function entrarNoSistema() {
     return;
   }
   renderUsuario();
+  document.querySelector('.menu [data-rota="historico"]').hidden = !pode('historico');
+  document.querySelector('.menu [data-rota="usuarios"]').hidden = !estado.usuario.admin;
   if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/dashboard');
   if (!rotasLigadas) {
     rotasLigadas = true;
+    iniciarNatal(() => render(false));
     ligarBusca();
     window.addEventListener('hashchange', () => {
       if (!estado.usuario) return;
@@ -98,7 +106,8 @@ async function iniciar() {
     document.body.innerHTML = `<p class="carregando">Não foi possível conectar ao servidor. ${esc(e.message)}</p>`;
     return;
   }
-  if (estado.usuario) entrarNoSistema();
+  if (estado.usuario?.trocarSenha) mostrarTrocaSenha();
+  else if (estado.usuario) entrarNoSistema();
   else mostrarLogin();
 }
 

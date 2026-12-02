@@ -6,6 +6,27 @@ const auditoria = require('./auditoria');
 const COOKIE = 'plg_sessao';
 const DURACAO_MS = 12 * 60 * 60 * 1000; // 12 horas
 
+// Consultar é de todos; o resto é liberado pelo administrador, pessoa por pessoa.
+const PERMISSOES = {
+  logradouros: 'Cadastrar e editar logradouros',
+  leis: 'Cadastrar e editar leis',
+  mapa: 'Adicionar e editar estabelecimentos',
+  imoveis: 'Editar imóveis da Prefeitura',
+  importar: 'Importar planilhas e PDFs em lote',
+  exportar: 'Exportar para Excel e CSV',
+  excluir: 'Excluir logradouros, leis e estabelecimentos',
+  historico: 'Ver o histórico de alterações',
+};
+function lerPermissoes(u) {
+  if (u.admin) return Object.keys(PERMISSOES);
+  try {
+    return JSON.parse(u.permissoes).filter((p) => Object.hasOwn(PERMISSOES, p));
+  } catch {
+    return [];
+  }
+}
+const pode = (u, permissao) => !!u && (u.admin || u.permissoes.includes(permissao));
+
 function hashSenha(senha) {
   const salt = crypto.randomBytes(16).toString('hex');
   const hash = crypto.scryptSync(senha, salt, 64).toString('hex');
@@ -25,7 +46,7 @@ function validaSenha(senha) {
   return null;
 }
 
-function criarUsuario(usuario, nome, senha) {
+function criarUsuario(usuario, nome, senha, { quem = null, permissoes = [], trocarSenha = false } = {}) {
   const erro = validaSenha(senha);
   if (erro) throw new Error(erro);
   if (!/^[a-zA-Z0-9._-]{3,40}$/.test(usuario || '')) throw new Error('Usuário deve ter de 3 a 40 caracteres (letras, números, ponto, hífen ou sublinhado).');
@@ -33,8 +54,14 @@ function criarUsuario(usuario, nome, senha) {
   const hash = hashSenha(senha);
   return tx(() => {
     const u = { usuario, nome: String(nome).trim() };
-    const r = db.prepare('INSERT INTO usuarios (usuario, nome, senha_hash) VALUES (?,?,?)').run(u.usuario, u.nome, hash);
-    auditoria.usuario(null, 'criou', { ...u, id: Number(r.lastInsertRowid) }, { usuario: { de: null, para: u.usuario }, nome: { de: null, para: u.nome } });
+    const admin = totalUsuarios() === 0 ? 1 : 0; // o primeiro usuário é o administrador
+    const r = db.prepare('INSERT INTO usuarios (usuario, nome, senha_hash, admin, permissoes, trocar_senha) VALUES (?,?,?,?,?,?)')
+      .run(u.usuario, u.nome, hash, admin, JSON.stringify(permissoes), trocarSenha ? 1 : 0);
+    auditoria.usuario(quem, 'criou', { ...u, id: Number(r.lastInsertRowid) }, {
+      usuario: { de: null, para: u.usuario },
+      nome: { de: null, para: u.nome },
+      permissoes: { de: null, para: admin ? 'Administrador' : permissoes.map((p) => PERMISSOES[p]).join(', ') || 'Só consulta' },
+    });
     return r;
   });
 }
@@ -83,17 +110,29 @@ function carregarUsuario(req, _res, next) {
   if (token) {
     const u = db
       .prepare(
-        `SELECT u.id, u.usuario, u.nome FROM sessoes s JOIN usuarios u ON u.id = s.usuario_id
-         WHERE s.token = ? AND s.expira_em > ?`
+        `SELECT u.* FROM sessoes s JOIN usuarios u ON u.id = s.usuario_id
+         WHERE s.token = ? AND s.expira_em > ? AND u.ativo = 1`
       )
       .get(token, Date.now());
-    if (u) req.usuario = u;
+    if (u) req.usuario = { id: u.id, usuario: u.usuario, nome: u.nome, admin: !!u.admin, permissoes: lerPermissoes(u), trocarSenha: !!u.trocar_senha };
   }
   next();
 }
 
 function exigirLogin(req, res, next) {
   if (!req.usuario) return res.status(401).json({ erro: 'Faça login para realizar esta operação.' });
+  next();
+}
+
+/** Middleware: exige uma das permissões (o administrador tem todas). */
+const exigir = (permissao) => (req, res, next) => {
+  if (!req.usuario) return exigirLogin(req, res, next);
+  if (!pode(req.usuario, permissao)) return res.status(403).json({ erro: `Você não tem permissão para isto (${PERMISSOES[permissao]}). Peça ao administrador.` });
+  next();
+};
+function exigirAdmin(req, res, next) {
+  if (!req.usuario) return exigirLogin(req, res, next);
+  if (!req.usuario.admin) return res.status(403).json({ erro: 'Só o administrador tem acesso.' });
   next();
 }
 
@@ -130,6 +169,11 @@ module.exports = {
   encerrarOutrasSessoes,
   carregarUsuario,
   exigirLogin,
+  exigir,
+  exigirAdmin,
+  pode,
+  PERMISSOES,
+  lerPermissoes,
   limiteLogin,
   limiteSenha,
 };

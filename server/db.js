@@ -126,6 +126,15 @@ const MIGRATIONS = [
   CREATE TRIGGER auditoria_sem_alterar BEFORE UPDATE ON auditoria BEGIN SELECT RAISE(ABORT, 'O registro de auditoria não pode ser alterado.'); END;
   CREATE TRIGGER auditoria_sem_excluir BEFORE DELETE ON auditoria BEGIN SELECT RAISE(ABORT, 'O registro de auditoria não pode ser excluído.'); END;
   `,
+  // 5) Administrador único (o primeiro usuário) e permissões por pessoa.
+  `
+  ALTER TABLE usuarios ADD COLUMN admin INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE usuarios ADD COLUMN permissoes TEXT NOT NULL DEFAULT '[]';
+  ALTER TABLE usuarios ADD COLUMN ativo INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE usuarios ADD COLUMN trocar_senha INTEGER NOT NULL DEFAULT 0;
+  UPDATE usuarios SET admin = 1 WHERE id = (SELECT MIN(id) FROM usuarios);
+  CREATE UNIQUE INDEX idx_usuarios_admin ON usuarios(admin) WHERE admin = 1;
+  `,
 ];
 
 db.exec('CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL)');

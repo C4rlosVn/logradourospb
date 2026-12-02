@@ -1,4 +1,5 @@
 // Imóveis da Prefeitura: matrículas do patrimônio municipal no mapa (Leaflet + OpenStreetMap).
+import { pode } from './estado.js';
 import { esc, ic, fold, irPara, api, toast, abrirModal, mostrarErro, ocupado, fmtNum, collator } from './util.js';
 
 export const METODOS = {
@@ -115,7 +116,7 @@ export async function renderImoveis(el) {
     const b = e.target.closest('[data-im]');
     if (!b) return;
     const i = itens.find((x) => x.id === Number(b.dataset.im));
-    if (i?.lat == null) iniciarPosicionar(el, i);
+    if (i?.lat == null) pode('imoveis') ? iniciarPosicionar(el, i) : toast('Este imóvel ainda não tem localização.');
     else focar(el, i.id);
   });
   $('#i-aviso').addEventListener('click', (e) => {
@@ -201,9 +202,9 @@ function painel(i) {
       ${i.observacoes ? `<dt>Observações</dt><dd>${esc(i.observacoes)}</dd>` : ''}
     </dl>
     <div class="painel-acoes">
-      <button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${i.id}">${ic('editar')}Editar</button>
-      <button type="button" class="btn btn-pequeno" data-pop="mover" data-id="${i.id}" title="Ajustar a posição do alfinete">${ic('mover')}Mover</button>
-      <a class="btn btn-pequeno" href="#/historico?entidade=imovel&id=${i.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>
+      ${pode('imoveis') ? `<button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${i.id}">${ic('editar')}Editar</button>
+      <button type="button" class="btn btn-pequeno" data-pop="mover" data-id="${i.id}" title="Ajustar a posição do alfinete">${ic('mover')}Mover</button>` : ''}
+      ${pode('historico') ? `<a class="btn btn-pequeno" href="#/historico?entidade=imovel&id=${i.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>` : ''}
       ${i.documento ? `<a class="btn btn-pequeno" href="${esc(i.documento)}" target="_blank" rel="noopener noreferrer" title="Abrir o PDF da matrícula">${ic('doc')}PDF</a>` : ''}
     </div></div>`;
 }

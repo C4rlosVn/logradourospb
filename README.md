@@ -104,6 +104,10 @@ Baseada no Manual de Identidade Visual de Porto Belo.
 - **Fonte:** Inter, servida localmente em `public/fontes/` (licença OFL).
 - **Ícones:** Lucide. Para incluir um ícone, acrescente-o em `scripts/gerar-icones.js` e rode `node scripts/gerar-icones.js`.
 
+## Usuários e permissões
+
+O primeiro usuário do sistema é o **administrador**, e só há um. Só ele vê a aba **Usuários**, onde cria pessoas, libera permissões, desativa o acesso e redefine senhas (provisórias: a pessoa escolhe a própria no primeiro acesso). Consultar é de todos; o resto é por permissão, conferida no servidor em cada pedido: logradouros, leis, estabelecimentos, imóveis, importar, exportar, excluir e ver o histórico. Usuário criado pelo terminal (`npm.cmd run criar-usuario`) começa só com consulta. Se o administrador esquecer a senha, use `npm.cmd run redefinir-senha`.
+
 ## Histórico (auditoria)
 
 Toda criação, alteração e exclusão feita pelo sistema (logradouros, leis, estabelecimentos, imóveis, importações e usuários) fica na tabela `auditoria`, com a pessoa, a data e o valor de antes e de depois. A tabela só aceita inclusão: o próprio banco recusa alterar ou apagar registros. Senhas nunca são gravadas, só o fato de terem sido trocadas. O histórico começa em 02/12/2026; o que foi feito antes e o que os scripts de `scripts/` gravam direto no banco não aparece (exceto criar usuário e redefinir senha).

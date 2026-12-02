@@ -45,12 +45,12 @@ function validar(b, falha) {
   return d;
 }
 
-function registrar(app, { exigirLogin, wrap, falha }) {
+function registrar(app, { exigir, wrap, falha }) {
   const um = (id) => db.prepare('SELECT * FROM equipamentos WHERE id = ?').get(id);
 
   app.get('/api/equipamentos', (_req, res) => res.json(db.prepare('SELECT * FROM equipamentos ORDER BY nome').all()));
 
-  app.post('/api/equipamentos', exigirLogin, wrap((req, res) => {
+  app.post('/api/equipamentos', exigir('mapa'), wrap((req, res) => {
     const d = validar(req.body || {}, falha);
     const id = tx(() => {
       const r = db.prepare(`INSERT INTO equipamentos (nome, categoria, lat, lng, endereco, bairro, cep, telefone, horario, observacoes, posicao_conferida, fonte)
@@ -62,7 +62,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
     res.status(201).json(um(id));
   }));
 
-  app.put('/api/equipamentos/:id', exigirLogin, wrap((req, res) => {
+  app.put('/api/equipamentos/:id', exigir('mapa'), wrap((req, res) => {
     const id = Number(req.params.id);
     const antes = um(id);
     if (!antes) falha('Estabelecimento não encontrado.', 404);
@@ -76,7 +76,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
     res.json(um(id));
   }));
 
-  app.delete('/api/equipamentos/:id', exigirLogin, wrap((req, res) => {
+  app.delete('/api/equipamentos/:id', exigir('excluir'), wrap((req, res) => {
     const antes = um(Number(req.params.id));
     if (!antes) falha('Estabelecimento não encontrado.', 404);
     tx(() => {

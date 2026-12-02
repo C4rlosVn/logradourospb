@@ -1,5 +1,6 @@
 // Histórico: registro de auditoria (quem criou, alterou ou excluiu o quê, com antes e depois).
 import { esc, ic, api, fmtNum, fmtBytes } from './util.js';
+import { estado } from './estado.js';
 import { CATEGORIAS } from './mapa.js';
 import { METODOS } from './imoveis.js';
 
@@ -9,7 +10,7 @@ const CAMPOS = {
   nome: 'Nome', tipo: 'Tipo', bairro: 'Bairro', cep: 'CEP', codigo: 'Código', metragem: 'Metragem', inscricao: 'Inscrição', lei_planilha: 'Lei indicada na planilha',
   observacoes: 'Observações', numero: 'Número', ano: 'Ano', link: 'Link', pdf_nome: 'PDF', pdf_tamanho: 'Tamanho do PDF', categoria: 'Categoria', endereco: 'Endereço',
   telefone: 'Telefone', horario: 'Horário', lat: 'Latitude', lng: 'Longitude', posicao_conferida: 'Posição conferida', posicao_ajustada: 'Posição ajustada', fonte: 'Fonte',
-  perimetro: 'Perímetro', metodo: 'Localização', usuario: 'Usuário', senha: 'Senha', matricula: 'Matrícula', referencia: 'Referência',
+  perimetro: 'Perímetro', metodo: 'Localização', usuario: 'Usuário', senha: 'Senha', permissoes: 'Permissões', ativo: 'Ativo', matricula: 'Matrícula', referencia: 'Referência',
 };
 // Detalhes internos que não ajudam quem lê.
 const OCULTOS = new Set(['logradouro_id', 'pdf_arquivo', 'osm_id']);
@@ -23,7 +24,7 @@ const dataHora = (s) => {
 function valor(campo, v) {
   if (v === null || v === undefined || v === '') return '<span class="nao-informado">vazio</span>';
   if (campo === 'pdf_tamanho') return fmtBytes(v);
-  if (campo === 'posicao_conferida' || campo === 'posicao_ajustada') return v ? 'Sim' : 'Não';
+  if (campo === 'posicao_conferida' || campo === 'posicao_ajustada' || campo === 'ativo') return v ? 'Sim' : 'Não';
   if (campo === 'categoria') return esc(CATEGORIAS[v]?.nome || v);
   if (campo === 'metodo') return esc(METODOS[v]?.curto || v);
   if (campo === 'perimetro') { try { return `${JSON.parse(v).length} vértices`; } catch { return 'desenhado'; } }
@@ -74,7 +75,7 @@ export async function renderHistorico(el, params) {
         <div class="busca">${ic('busca')}<input class="campo" id="h-q" type="search" placeholder="Pesquisar por registro ou pessoa" value="${esc(f.q)}" autocomplete="off"></div></div>
       <div class="filtros">
         <div><label class="rotulo" for="h-usuario">Quem</label><select class="campo" id="h-usuario"><option value="">Todos</option></select></div>
-        <div><label class="rotulo" for="h-entidade">Registro</label><select class="campo" id="h-entidade"><option value="">Todos</option>${Object.entries(ENTIDADES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
+        <div><label class="rotulo" for="h-entidade">Registro</label><select class="campo" id="h-entidade"><option value="">Todos</option>${Object.entries(ENTIDADES).filter(([k]) => k !== 'usuario' || estado.usuario.admin).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
         <div><label class="rotulo" for="h-acao">Ação</label><select class="campo" id="h-acao"><option value="">Todas</option>${Object.entries(ACOES).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
         <div><label class="rotulo" for="h-de">De</label><input class="campo" id="h-de" type="date" value="${esc(f.de)}"></div>
         <div><label class="rotulo" for="h-ate">Até</label><input class="campo" id="h-ate" type="date" value="${esc(f.ate)}"></div>

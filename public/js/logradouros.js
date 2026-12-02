@@ -1,5 +1,5 @@
 import { esc, ic, fold, ni, fmtNum, fmtBytes, api, toast, abrirModal, confirmar, mostrarErro, ocupado, collator, NAO_INFORMADO } from './util.js';
-import { estado, categoria, temLei, aConferir, leiAConferir, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
+import { estado, pode, categoria, temLei, aConferir, leiAConferir, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
 import { exigirLogin } from './sessao.js';
 import { importarPdfsLote } from './lote.js';
 import { historicoResumo } from './historico.js';
@@ -51,7 +51,7 @@ function gravarEndereco() {
 
 export function renderLista(el, params) {
   lerEndereco(params);
-  const logado = !!estado.usuario;
+  const logado = pode('logradouros'); // seleção para edição em massa
   if (!logado) selecionados.clear();
   const opcBairros = bairros();
   const temNI = estado.logradouros.some((l) => !l.bairro);
@@ -61,9 +61,9 @@ export function renderLista(el, params) {
     <div class="cabecalho">
       <div><h1>Logradouros</h1><p>Consulte nomes, bairros, CEPs e a legislação de denominação.</p></div>
       <div class="cabecalho-acoes">
-        <button class="btn" id="btn-lote">${ic('arquivo-up')}Importar PDFs de leis</button>
-        <button class="btn" id="btn-importar">${ic('planilha')}Importar planilha</button>
-        <button class="btn btn-primario" id="btn-novo">${ic('mais')}Cadastrar logradouro</button>
+        ${pode('importar') ? `<button class="btn" id="btn-lote">${ic('arquivo-up')}Importar PDFs de leis</button>
+        <button class="btn" id="btn-importar">${ic('planilha')}Importar planilha</button>` : ''}
+        ${logado ? `<button class="btn btn-primario" id="btn-novo">${ic('mais')}Cadastrar logradouro</button>` : ''}
       </div>
     </div>
     <div class="cartao">
@@ -173,9 +173,9 @@ export function renderLista(el, params) {
     desenharTabela(el);
   });
   el.querySelectorAll('[data-exportar]').forEach((b) => b.addEventListener('click', () => exportar(b.dataset.exportar, b)));
-  $('#btn-novo').onclick = () => formLogradouro();
-  $('#btn-importar').onclick = () => importar();
-  $('#btn-lote').onclick = () => importarPdfsLote();
+  $('#btn-novo')?.addEventListener('click', () => formLogradouro());
+  $('#btn-importar')?.addEventListener('click', () => importar());
+  $('#btn-lote')?.addEventListener('click', () => importarPdfsLote());
 
   // Seleção para edição em massa
   $('#sel-pagina')?.addEventListener('change', (e) => {
@@ -369,13 +369,13 @@ function desenharTabela(el) {
   const ini = (pagina - 1) * porPagina;
   const fatia = lista.slice(ini, ini + porPagina);
   const termos = fold(filtros.q).split(' ').filter((t) => t.length >= 2);
-  const logado = !!estado.usuario;
+  const logado = pode('logradouros');
   const colunas = logado ? 6 : 5;
 
   el.querySelector('#f-resumo').innerHTML = lista.length
     ? `Exibindo <strong>${fmtNum(ini + 1)}–${fmtNum(ini + fatia.length)}</strong> de <strong>${fmtNum(lista.length)}</strong>${lista.length !== total ? ` (filtrados de ${fmtNum(total)})` : ''}`
     : `Nenhum resultado`;
-  el.querySelector('.exportar').hidden = !lista.length;
+  el.querySelector('.exportar').hidden = !lista.length || !pode('exportar');
   el.querySelector('#t-paginas').innerHTML =
     nPag > 1
       ? `<button data-pag="${pagina - 1}" ${pagina === 1 ? 'disabled' : ''} aria-label="Página anterior">${ic('anterior', 'icone-sm')}</button>
@@ -413,8 +413,8 @@ function desenharTabela(el) {
       <td>${seloLei(l)}</td>
       <td class="acoes">
         <button class="icone-btn" data-acao="ver" title="Ver detalhes" aria-label="Ver detalhes de ${esc(l.nome)}">${ic('olho')}</button>
-        ${logado ? `<button class="icone-btn" data-acao="editar" title="Editar" aria-label="Editar ${esc(l.nome)}">${ic('editar')}</button>
-        <button class="icone-btn perigo" data-acao="excluir" title="Excluir" aria-label="Excluir ${esc(l.nome)}">${ic('lixo')}</button>` : ''}
+        ${logado ? `<button class="icone-btn" data-acao="editar" title="Editar" aria-label="Editar ${esc(l.nome)}">${ic('editar')}</button>` : ''}
+        ${pode('excluir') ? `<button class="icone-btn perigo" data-acao="excluir" title="Excluir" aria-label="Excluir ${esc(l.nome)}">${ic('lixo')}</button>` : ''}
       </td></tr>`;
   });
   corpo.innerHTML = html;
@@ -519,7 +519,8 @@ export function renderDetalhe(el, id) {
       <div class="cartao"><div class="sem-resultados">${ic('alerta')}Logradouro não encontrado. Ele pode ter sido excluído.</div></div>`;
     return;
   }
-  const logado = !!estado.usuario;
+  const editaLogr = pode('logradouros');
+  const editaLeis = pode('leis');
   const status = temLei(l)
     ? `<span class="selo ok">${ic('ok')}Lei cadastrada</span>`
     : `<span class="selo pendente">${ic('pendente')}Lei pendente</span>`;
@@ -544,8 +545,8 @@ export function renderDetalhe(el, id) {
         </div></div>
       <div class="cabecalho-acoes">
         <button class="btn" id="d-imprimir">${ic('doc')}Imprimir ficha</button>
-        <button class="btn" id="d-editar">${ic('editar')}Editar</button>
-        ${logado ? `<button class="btn btn-perigo" id="d-excluir">${ic('lixo')}Excluir</button>` : ''}
+        ${editaLogr ? `<button class="btn" id="d-editar">${ic('editar')}Editar</button>` : ''}
+        ${pode('excluir') ? `<button class="btn btn-perigo" id="d-excluir">${ic('lixo')}Excluir</button>` : ''}
       </div>
     </div>
     <div class="detalhe-grid">
@@ -565,34 +566,34 @@ export function renderDetalhe(el, id) {
         </section>
         <section class="cartao">
           <div class="cartao-cab"><h2>${ic('notas')}Observações</h2>
-            <button class="btn btn-pequeno btn-fantasma" id="d-obs">${ic('editar')}Editar</button></div>
+            ${editaLogr ? `<button class="btn btn-pequeno btn-fantasma" id="d-obs">${ic('editar')}Editar</button>` : ''}</div>
           <div class="cartao-corpo">
             ${l.observacoes ? `<p class="observacoes-texto">${esc(l.observacoes)}</p>` : '<p class="observacoes-texto nao-informado">Nenhuma observação registrada.</p>'}
           </div>
         </section>
-        <section class="cartao cartao-historico">
+        ${pode('historico') ? `<section class="cartao cartao-historico">
           <div class="cartao-cab"><h2>${ic('historico')}Histórico</h2></div>
           <div class="cartao-corpo" id="d-historico"><p class="hist-nota">Carregando…</p></div>
-        </section>
+        </section>` : ''}
       </div>
       <section class="cartao">
         <div class="cartao-cab"><div><h2>${ic('lei')}Legislação municipal</h2><p>Cadastro manual da lei de denominação.</p></div>
-          ${l.leis.length ? `<button class="btn btn-pequeno btn-primario" id="d-nova-lei">${ic('mais')}Adicionar lei</button>` : ''}</div>
+          ${editaLeis && l.leis.length ? `<button class="btn btn-pequeno btn-primario" id="d-nova-lei">${ic('mais')}Adicionar lei</button>` : ''}</div>
         <div class="cartao-corpo" id="d-leis">
-          ${l.leis.length ? l.leis.map((x) => cartaoLei(x, logado)).join('') : `<div class="vazio-bloco">${ic('doc')}
+          ${l.leis.length ? l.leis.map((x) => cartaoLei(x)).join('') : `<div class="vazio-bloco">${ic('doc')}
             <strong>Nenhuma lei cadastrada</strong>
             ${l.lei_planilha ? `A planilha de origem indica: <b>${esc(l.lei_planilha)}</b>.` : 'Cadastre a lei com o PDF, o link ou ambos.'}
-            <div><button class="btn btn-primario" id="d-nova-lei">${ic('mais')}Cadastrar lei</button></div></div>`}
+            ${editaLeis ? `<div><button class="btn btn-primario" id="d-nova-lei">${ic('mais')}Cadastrar lei</button></div>` : ''}</div>`}
         </div>
       </section>
     </div>
     <p class="impressao-rodape">Emitido em ${esc(emissao)} pelo Portal de Logradouros da Prefeitura Municipal de Porto Belo.</p>`;
 
-  historicoResumo(el.querySelector('#d-historico'), 'logradouro', l.id);
+  if (pode('historico')) historicoResumo(el.querySelector('#d-historico'), 'logradouro', l.id);
   el.querySelector('#d-imprimir').onclick = () => window.print();
-  el.querySelector('#d-editar').onclick = () => formLogradouro(l);
-  el.querySelector('#d-obs').onclick = () => formObservacoes(l);
-  el.querySelector('#d-nova-lei').onclick = () => formLei(l);
+  el.querySelector('#d-editar')?.addEventListener('click', () => formLogradouro(l));
+  el.querySelector('#d-obs')?.addEventListener('click', () => formObservacoes(l));
+  el.querySelector('#d-nova-lei')?.addEventListener('click', () => formLei(l));
   el.querySelector('#d-excluir')?.addEventListener('click', () => excluirLogradouro(l, true));
   el.querySelector('#d-leis').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lei]');
@@ -604,15 +605,15 @@ export function renderDetalhe(el, id) {
   });
 }
 
-function cartaoLei(x, logado) {
+function cartaoLei(x) {
   return `<div class="lei-item">
     <div class="lei-topo">
       <div class="lei-titulo"><span class="lei-icone">${ic('lei')}</span>
         <div><div class="lei-nome">Lei nº ${esc(x.numero)}/${x.ano}</div>
         <div class="lei-meta">Atualizada em ${esc(formatarData(x.updated_at))}</div>
         ${leiAConferir(x) ? `<span class="selo conferir">${ic('alerta')}A conferir</span>` : ''}</div></div>
-      ${logado ? `<div><button class="icone-btn" data-lei="${x.id}" data-acao="editar" title="Editar lei" aria-label="Editar lei">${ic('editar')}</button>
-        <button class="icone-btn perigo" data-lei="${x.id}" data-acao="excluir" title="Excluir lei" aria-label="Excluir lei">${ic('lixo')}</button></div>` : ''}
+      <div>${pode('leis') ? `<button class="icone-btn" data-lei="${x.id}" data-acao="editar" title="Editar lei" aria-label="Editar lei">${ic('editar')}</button>` : ''}
+        ${pode('excluir') ? `<button class="icone-btn perigo" data-lei="${x.id}" data-acao="excluir" title="Excluir lei" aria-label="Excluir lei">${ic('lixo')}</button>` : ''}</div>
     </div>
     ${x.observacoes ? `<p class="lei-obs">${esc(x.observacoes)}</p>` : ''}
     <div class="lei-docs">

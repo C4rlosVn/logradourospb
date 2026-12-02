@@ -1,5 +1,23 @@
 [
   {
+    "id": 13,
+    "data": "2026-12-02",
+    "titulo": "Clima de Natal",
+    "itens": [
+      { "tipo": "novo", "texto": "Neve, luzinhas e contagem para o Natal, até 6 de janeiro. Dá para desligar no menu." }
+    ]
+  },
+  {
+    "id": 12,
+    "data": "2026-12-02",
+    "titulo": "Usuários e permissões",
+    "itens": [
+      { "tipo": "novo", "texto": "O administrador cria os usuários, libera o que cada um pode fazer, desativa o acesso e redefine a senha." },
+      { "tipo": "novo", "texto": "Quem recebe senha provisória escolhe a própria no primeiro acesso." },
+      { "tipo": "melhoria", "texto": "Cada pessoa só vê os botões do que pode fazer. Consultar é liberado para todos." }
+    ]
+  },
+  {
     "id": 11,
     "data": "2026-12-02",
     "titulo": "Histórico de alterações",

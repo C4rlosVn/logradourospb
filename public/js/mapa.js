@@ -1,6 +1,6 @@
 // Mapa Municipal: equipamentos públicos de Porto Belo sobre o OpenStreetMap (Leaflet).
 import { esc, ic, fold, irPara, api, toast, abrirModal, confirmar, mostrarErro, ocupado, fmtNum, collator, NAO_INFORMADO } from './util.js';
-import { bairros as bairrosLogradouros } from './estado.js';
+import { pode, bairros as bairrosLogradouros } from './estado.js';
 import { METODOS as METODOS_IMOVEL, abrirImovel } from './imoveis.js';
 
 export const CATEGORIAS = {
@@ -79,7 +79,7 @@ export async function renderMapa(el) {
   el.innerHTML = `
     <div class="cabecalho">
       <div><h1>Mapa Municipal</h1><p>Equipamentos públicos de Porto Belo. Clique num item da lista ou num alfinete para ver os dados.</p></div>
-      <div class="cabecalho-acoes"><button class="btn btn-primario" id="m-novo">${ic('mais')}Adicionar estabelecimento</button></div>
+      ${pode('mapa') ? `<div class="cabecalho-acoes"><button class="btn btn-primario" id="m-novo">${ic('mais')}Adicionar estabelecimento</button></div>` : ''}
     </div>
     <div class="mapa-layout">
       <aside class="cartao mapa-lista" aria-label="Lista de estabelecimentos">
@@ -169,7 +169,7 @@ export async function renderMapa(el) {
   $('#m-q').addEventListener('input', (e) => ((f.q = e.target.value), atualizar(el)));
   $('#m-bairro').addEventListener('change', (e) => ((f.bairro = e.target.value), atualizar(el, true)));
   $('#m-q').value = f.q;
-  $('#m-novo').onclick = () => entrarModoNovo(el);
+  $('#m-novo')?.addEventListener('click', () => entrarModoNovo(el));
   $('#m-grupos').addEventListener('click', (e) => {
     const b = e.target.closest('[data-eq]');
     if (b) focar(el, Number(b.dataset.eq));
@@ -332,7 +332,7 @@ function painelImovel(i) {
     <dl><dt>Inscrição</dt><dd>${i.inscricao ? esc(i.inscricao) : '<span class="nao-informado">Não informada</span>'}</dd>
       <dt>Referência</dt><dd>${esc(i.referencia || '')}</dd></dl>
     <div class="painel-acoes">
-      <button type="button" class="btn btn-pequeno btn-primario" data-pop="imovel" data-mat="${esc(i.matricula)}">${ic('editar')}Editar / mover</button>
+      <button type="button" class="btn btn-pequeno btn-primario" data-pop="imovel" data-mat="${esc(i.matricula)}">${pode('imoveis') ? `${ic('editar')}Editar / mover` : `${ic('olho')}Ver em Imóveis`}</button>
       ${i.documento ? `<a class="btn btn-pequeno" href="${esc(i.documento)}" target="_blank" rel="noopener noreferrer">${ic('doc')}PDF</a>` : ''}
     </div></div>`;
 }
@@ -433,17 +433,17 @@ function painel(e) {
     ${e.posicao_conferida ? '' : `<p class="painel-aviso">${ic('alerta')}Posição vinda do OpenStreetMap, ainda não conferida.</p>`}
     <dl>${linha('Endereço', e.endereco)}${linha('Bairro', e.bairro)}${linha('CEP', e.cep)}${linha('Telefone', e.telefone)}${linha('Horário', e.horario)}${e.observacoes ? linha('Observações', e.observacoes) : ''}</dl>
     <div class="painel-acoes">
-      <button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${e.id}">${ic('editar')}Editar</button>
-      <button type="button" class="btn btn-pequeno" title="Reposicionar o alfinete" data-pop="mover" data-id="${e.id}">${ic('mover')}Mover</button>
-      <a class="btn btn-pequeno" href="#/historico?entidade=equipamento&id=${e.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>
-      ${e.posicao_conferida ? '' : `<button type="button" class="btn btn-pequeno" title="Confirmar que a posição está correta" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar</button>`}
+      ${pode('mapa') ? `<button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${e.id}">${ic('editar')}Editar</button>
+      <button type="button" class="btn btn-pequeno" title="Reposicionar o alfinete" data-pop="mover" data-id="${e.id}">${ic('mover')}Mover</button>` : ''}
+      ${pode('historico') ? `<a class="btn btn-pequeno" href="#/historico?entidade=equipamento&id=${e.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>` : ''}
+      ${e.posicao_conferida || !pode('mapa') ? '' : `<button type="button" class="btn btn-pequeno" title="Confirmar que a posição está correta" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar</button>`}
     </div></div>`;
 }
 
 function focar(el, id) {
   const e = itens.find((x) => x.id === id);
   if (!e) return;
-  if (!temPos(e)) return entrarModoMover(el, e);
+  if (!temPos(e)) return pode('mapa') ? entrarModoMover(el, e) : toast('Este estabelecimento ainda não tem localização.');
   const m = marcadores.get(id);
   if (!m) return;
   mapa.closePopup();
@@ -562,7 +562,7 @@ function formulario(e, posicao) {
           <label class="check"><input type="checkbox" name="posicao_conferida" ${v.posicao_conferida || novo ? 'checked' : ''}> Posição conferida</label>
         </div>
       </div><button type="submit" hidden></button></form>`,
-    rodape: `${novo ? '' : `<button class="btn btn-perigo" id="q-excluir" style="margin-right:auto">${ic('lixo')}Excluir</button>`}
+    rodape: `${novo || !pode('excluir') ? '' : `<button class="btn btn-perigo" id="q-excluir" style="margin-right:auto">${ic('lixo')}Excluir</button>`}
       <button class="btn" data-fechar>Cancelar</button><button class="btn btn-primario" id="q-ok">${novo ? 'Adicionar' : 'Salvar'}</button>`,
     aoAbrir: (m, fechar) => {
       const form = m.querySelector('form');

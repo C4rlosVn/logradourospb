@@ -7,6 +7,9 @@ export const estado = {
   tipos: [],
 };
 
+/** O usuário pode fazer isto? (O servidor confere de novo em cada pedido.) */
+export const pode = (permissao) => !!estado.usuario && (estado.usuario.admin || (estado.usuario.permissoes || []).includes(permissao));
+
 const ouvintes = new Set();
 export const aoMudar = (fn) => (ouvintes.add(fn), () => ouvintes.delete(fn));
 export const notificar = () => ouvintes.forEach((fn) => fn());

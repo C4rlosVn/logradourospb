@@ -809,3 +809,39 @@ a.indicador:hover, .pendencia:hover { box-shadow: var(--sombra-elevada); }
 .cartao-historico .hist-item summary, .cartao-historico .hist-corpo { padding-left: 0; padding-right: 0; }
 @media (max-width: 640px) { .hist-campos tbody th { width: 96px; } .hist-item summary { padding-left: var(--e-4); padding-right: var(--e-4); } }
 @media print { .cartao-historico { display: none !important; } }
+
+/* Usuários e permissões */
+.menu a[hidden] { display: none; }
+.us-lista { display: flex; flex-direction: column; }
+.us-item { display: flex; align-items: center; gap: var(--e-4); padding: 14px var(--e-5); border-top: 1px solid var(--borda); }
+.us-item:first-child { border-top: 0; }
+.us-item.inativo .us-txt { opacity: .6; }
+.us-txt { flex: 1; min-width: 0; }
+.us-txt strong { display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; font-weight: 600; }
+.us-txt small { color: var(--texto-3); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.us-acoes { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+.us-perm { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 6px; }
+.us-modelos { display: flex; gap: var(--e-2); flex-wrap: wrap; margin: 4px 0 10px; }
+@media (max-width: 640px) { .us-item { flex-direction: column; align-items: stretch; } }
+
+/* Clima de Natal (dezembro a 6 de janeiro): cores institucionais, sem atrapalhar os cliques */
+.natal-luzes { position: absolute; top: 0; left: 0; right: 0; height: 16px; display: flex; justify-content: space-between; padding: 0 10px; overflow: hidden; pointer-events: none; z-index: 1; border-top: 2px solid rgba(0, 61, 102, .55); }
+.natal-luzes i { flex: none; width: 7px; height: 10px; margin-top: 1px; border-radius: 40% 40% 50% 50%; background: var(--luz); box-shadow: 0 0 7px var(--luz); animation: natal-pisca 2.4s ease-in-out infinite; --luz: var(--pb-sol); }
+.natal-luzes i:nth-child(2n) { margin-top: 3px; }
+.natal-luzes i:nth-child(4n+2) { --luz: var(--pb-cultura); animation-delay: -.6s; }
+.natal-luzes i:nth-child(4n+3) { --luz: var(--pb-natureza); animation-delay: -1.2s; }
+.natal-luzes i:nth-child(4n) { --luz: var(--pb-pesca); animation-delay: -1.8s; }
+@keyframes natal-pisca { 50% { opacity: .35; box-shadow: none; } }
+.natal-neve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.natal-neve i { position: absolute; top: -8px; width: var(--t); height: var(--t); border-radius: 50%; background: #fff; opacity: .55; animation: natal-cai var(--d) linear var(--a) infinite; }
+@keyframes natal-cai { 50% { transform: translate(14px, 50cqh); } to { transform: translate(-6px, calc(100cqh + 16px)); } }
+.natal-msg { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); font-size: var(--fs-sm); font-weight: 600; }
+.natal-msg .icone { width: 16px; height: 16px; color: var(--pb-sol); }
+.lateral > .natal-luzes { position: absolute; }
+.menu-natal { display: flex; align-items: center; gap: var(--e-2); margin: 0 var(--e-4) var(--e-2); padding: 8px var(--e-3); border: 0; border-radius: var(--raio-sm); background: none; color: rgba(255, 255, 255, .78); font-size: var(--fs-xs); text-align: left; cursor: pointer; }
+.menu-natal[hidden] { display: none; }
+.menu-natal:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.menu-natal .icone { width: 16px; height: 16px; color: var(--pb-sol); }
+@media (max-width: 640px) { .natal-luzes i:nth-child(n+15) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .natal-neve { display: none; } .natal-luzes i { animation: none; } }
+@media print { .natal-luzes, .natal-neve, .natal-msg { display: none !important; } }

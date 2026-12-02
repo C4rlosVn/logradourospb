@@ -49,6 +49,12 @@ app.use('/api', (req, res, next) => {
   if (ROTAS_PUBLICAS.has(req.baseUrl + req.path) || req.usuario) return next();
   res.status(401).json({ erro: 'Faça login para acessar o sistema.' });
 });
+// Senha provisória: antes de qualquer coisa, a pessoa precisa trocá-la.
+app.use('/api', (req, res, next) => {
+  const rota = req.baseUrl + req.path;
+  if (!req.usuario?.trocarSenha || ROTAS_PUBLICAS.has(rota) || rota === '/api/senha') return next();
+  res.status(403).json({ erro: 'Troque a senha provisória para continuar.', trocarSenha: true });
+});
 
 const wrap = (fn) => (req, res, next) => {
   try {
@@ -102,6 +108,7 @@ app.post(
     const { usuario, senha } = req.body || {};
     const u = db.prepare('SELECT * FROM usuarios WHERE usuario = ?').get(String(usuario || '').trim());
     if (!u || !auth.confereSenha(String(senha || ''), u.senha_hash)) falha('Usuário ou senha incorretos.', 401);
+    if (!u.ativo) falha('Este usuário está desativado. Fale com o administrador.', 403);
     req.limparTentativas();
     auth.abrirSessao(res, u.id, req);
     res.json({ usuario: { id: u.id, usuario: u.usuario, nome: u.nome } });
@@ -123,9 +130,10 @@ app.post(
     if (!auth.confereSenha(String(atual || ''), u.senha_hash)) falha('Senha atual incorreta.');
     const erro = auth.validaSenha(nova);
     if (erro) falha(erro);
+    if (u.trocar_senha && auth.confereSenha(nova, u.senha_hash)) falha('Escolha uma senha diferente da provisória.');
     const hash = auth.hashSenha(nova);
     tx(() => {
-      db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(hash, u.id);
+      db.prepare('UPDATE usuarios SET senha_hash = ?, trocar_senha = 0 WHERE id = ?').run(hash, u.id);
       auditoria.usuario(req.usuario, 'alterou', u, { senha: { de: null, para: null } });
     });
     auth.encerrarOutrasSessoes(req);
@@ -223,7 +231,7 @@ function checarDuplicidade(d, ignorarId, confirmado) {
 
 app.post(
   '/api/logradouros',
-  auth.exigirLogin,
+  auth.exigir('logradouros'),
   wrap((req, res) => {
     const d = validarLogradouro(req.body);
     checarDuplicidade(d, null, req.body.confirmarDuplicidade === true);
@@ -243,7 +251,7 @@ app.post(
 
 app.put(
   '/api/logradouros/:id',
-  auth.exigirLogin,
+  auth.exigir('logradouros'),
   wrap((req, res) => {
     const id = Number(req.params.id);
     const antes = auditoria.linha('logradouro', id);
@@ -263,7 +271,7 @@ app.put(
 
 app.delete(
   '/api/logradouros/:id',
-  auth.exigirLogin,
+  auth.exigir('excluir'),
   wrap((req, res) => {
     const id = Number(req.params.id);
     const antes = auditoria.linha('logradouro', id);
@@ -282,7 +290,7 @@ app.delete(
 // Edição em massa: define bairro e/ou CEP de vários logradouros de uma vez.
 app.post(
   '/api/logradouros/em-massa',
-  auth.exigirLogin,
+  auth.exigir('logradouros'),
   wrap((req, res) => {
     const b = req.body || {};
     const ids = Array.isArray(b.ids) ? [...new Set(b.ids.map(Number).filter((n) => Number.isInteger(n) && n > 0))] : [];
@@ -318,9 +326,10 @@ app.post(
   })
 );
 
-// Exportação da lista (filtrada na tela) em Excel ou CSV. Consulta pública, como a própria lista.
+// Exportação da lista (filtrada na tela) em Excel ou CSV.
 app.post(
   '/api/exportar',
+  auth.exigir('exportar'),
   wrap((req, res) => {
     const b = req.body || {};
     const formato = b.formato === 'csv' ? 'csv' : 'xlsx';
@@ -440,7 +449,7 @@ function receberPdf(req, res) {
 
 app.post(
   '/api/logradouros/:id/leis',
-  auth.exigirLogin,
+  auth.exigir('leis'),
   wrap(async (req, res) => {
     await receberPdf(req, res);
     try {
@@ -473,7 +482,7 @@ function nomeOriginal(file) {
 
 app.put(
   '/api/leis/:id',
-  auth.exigirLogin,
+  auth.exigir('leis'),
   wrap(async (req, res) => {
     await receberPdf(req, res);
     try {
@@ -504,7 +513,7 @@ app.put(
 
 app.delete(
   '/api/leis/:id',
-  auth.exigirLogin,
+  auth.exigir('excluir'),
   wrap((req, res) => {
     const lei = db.prepare('SELECT * FROM leis WHERE id = ?').get(Number(req.params.id));
     if (!lei) falha('Lei não encontrada.', 404);
@@ -546,16 +555,19 @@ app.get(
 );
 
 // Histórico: registro de auditoria (ver server/auditoria.js).
-auditoria.registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+auditoria.registrar(app, { exigir: auth.exigir, wrap, falha });
+
+// Usuários e permissões: só o administrador (ver server/usuarios.js).
+require('./usuarios').registrar(app, { wrap, falha });
 
 // Imóveis da Prefeitura (ver server/imoveis.js).
-require('./imoveis').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+require('./imoveis').registrar(app, { exigir: auth.exigir, wrap, falha });
 
 // Mapa Municipal: equipamentos públicos (ver server/equipamentos.js).
-require('./equipamentos').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+require('./equipamentos').registrar(app, { exigir: auth.exigir, wrap, falha });
 
 // Importação de PDFs de leis em lote (ver server/lote.js).
-require('./lote').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
+require('./lote').registrar(app, { exigir: auth.exigir, wrap, falha });
 
 /* ------------------------------------------------------------------ */
 /* Importação de planilhas                                             */
@@ -566,7 +578,7 @@ const previas = new Map();
 
 app.post(
   '/api/importacao/previa',
-  auth.exigirLogin,
+  auth.exigir('importar'),
   uploadPlanilha.single('arquivo'),
   wrap((req, res) => {
     if (!req.file) falha('Selecione uma planilha (.xlsx, .xls ou .csv).');
@@ -587,7 +599,7 @@ app.post(
 
 app.post(
   '/api/importacao/:token/confirmar',
-  auth.exigirLogin,
+  auth.exigir('importar'),
   wrap((req, res) => {
     const p = previas.get(req.params.token);
     if (!p || p.expira < Date.now() || p.usuarioId !== req.usuario.id) falha('A prévia expirou. Envie a planilha novamente.', 410);
@@ -597,7 +609,7 @@ app.post(
   })
 );
 
-app.get('/api/importacao/historico', auth.exigirLogin, (_req, res) => {
+app.get('/api/importacao/historico', auth.exigir('importar'), (_req, res) => {
   res.json(db.prepare('SELECT * FROM importacoes ORDER BY id DESC LIMIT 20').all());
 });
 

@@ -30,10 +30,10 @@ function cargaInicial(arquivo = ARQUIVO_INICIAL) {
 
 const publico = (r) => ({ ...r, perimetro: r.perimetro ? JSON.parse(r.perimetro) : null });
 
-function registrar(app, { exigirLogin, wrap, falha }) {
+function registrar(app, { exigir, wrap, falha }) {
   app.get('/api/imoveis', (_req, res) => res.json(db.prepare('SELECT * FROM imoveis ORDER BY matricula').all().map(publico)));
 
-  app.put('/api/imoveis/:id', exigirLogin, wrap((req, res) => {
+  app.put('/api/imoveis/:id', exigir('imoveis'), wrap((req, res) => {
     const id = Number(req.params.id);
     const atual = db.prepare('SELECT * FROM imoveis WHERE id = ?').get(id);
     if (!atual) falha('Imóvel não encontrado.', 404);

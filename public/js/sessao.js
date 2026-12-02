@@ -1,4 +1,5 @@
 import { api, esc, ic, abrirModal, fecharModais, guardarModais, mostrarErro, ocupado, toast } from './util.js';
+import { natalLogin } from './natal.js';
 import { estado } from './estado.js';
 
 /* ------------------------------------------------------------------ */
@@ -26,6 +27,7 @@ export function mostrarLogin(aviso = '') {
   document.title = 'Entrar — Portal de Logradouros';
   telaLogin.innerHTML = `
     <section class="login-marca">
+      ${natalLogin()}
       <img class="login-governo" src="img/governo-porto-belo-branco.png" alt="Governo de Porto Belo">
       <div class="login-sistema">
         <span class="login-selo">Prefeitura Municipal de Porto Belo</span>
@@ -102,6 +104,10 @@ export function mostrarLogin(aviso = '') {
       const s = await api('/api/sessao');
       estado.usuario = s.usuario;
       estado.precisaConfigurar = s.precisaConfigurar;
+      if (s.usuario.trocarSenha) {
+        guardado = null;
+        return mostrarTrocaSenha(d.senha);
+      }
       telaLogin.hidden = true;
       telaLogin.innerHTML = '';
       app.hidden = false;
@@ -122,6 +128,48 @@ export function mostrarLogin(aviso = '') {
   });
 }
 
+/** Primeiro acesso com senha provisória: só entra depois de escolher a própria senha. */
+export function mostrarTrocaSenha(atual = '') {
+  app.hidden = true;
+  telaLogin.hidden = false;
+  document.title = 'Nova senha — Portal de Logradouros';
+  telaLogin.innerHTML = `<section class="login-area">
+      <form class="login-cartao" id="f-troca" novalidate>
+        <img class="login-logo" src="img/porto-belo.svg" alt="Porto Belo">
+        <h1>Escolha a sua senha</h1>
+        <p class="login-sub">A senha atual é provisória. Troque-a para entrar no sistema.</p>
+        <div class="login-msg"></div>
+        ${atual ? '' : '<div class="campo-bloco"><label class="rotulo" for="t-atual">Senha provisória</label><input class="campo" id="t-atual" type="password" autocomplete="current-password"></div>'}
+        <div class="campo-bloco"><label class="rotulo" for="t-nova">Nova senha</label><input class="campo" id="t-nova" type="password" autocomplete="new-password"><div class="ajuda">Mínimo de 8 caracteres.</div></div>
+        <div class="campo-bloco"><label class="rotulo" for="t-nova2">Confirmar nova senha</label><input class="campo" id="t-nova2" type="password" autocomplete="new-password"></div>
+        <button class="btn btn-primario login-botao" id="t-ok" type="submit">Salvar e entrar${ic('proximo')}</button>
+        <button class="btn btn-fantasma login-botao" id="t-sair" type="button">Sair</button>
+      </form></section>`;
+  const form = telaLogin.querySelector('#f-troca');
+  const $ = (s) => form.querySelector(s);
+  form.querySelector('input').focus();
+  $('#t-sair').onclick = sair;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const erro = (msg) => mostrarErro($('.login-msg'), msg);
+    const nova = $('#t-nova').value;
+    if (nova.length < 8) return erro('A nova senha deve ter pelo menos 8 caracteres.');
+    if (nova !== $('#t-nova2').value) return erro('As senhas não conferem.');
+    ocupado($('#t-ok'), true);
+    try {
+      await api('/api/senha', { method: 'POST', body: { atual: atual || $('#t-atual').value, nova } });
+      estado.usuario = (await api('/api/sessao')).usuario;
+      telaLogin.hidden = true;
+      telaLogin.innerHTML = '';
+      await aoEntrar();
+      toast('Senha definida. Bem-vindo(a)!');
+    } catch (err) {
+      erro(err.message);
+      if ($('#t-ok')) ocupado($('#t-ok'), false);
+    }
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Área do usuário no menu lateral                                     */
 /* ------------------------------------------------------------------ */
@@ -138,7 +186,7 @@ export function renderUsuario() {
       <div class="usuario-avatar" aria-hidden="true">${esc(iniciais)}</div>
       <div class="usuario-dados">
         <div class="usuario-nome" title="${esc(estado.usuario.nome)}">${esc(estado.usuario.nome)}</div>
-        <div class="usuario-papel">${esc(estado.usuario.usuario)}</div>
+        <div class="usuario-papel">${esc(estado.usuario.usuario)}${estado.usuario.admin ? ' · Administrador' : ''}</div>
       </div>
       <div class="usuario-acoes">
         <button class="icone-btn" id="btn-senha" title="Alterar senha" aria-label="Alterar senha">${ic('chave')}</button>

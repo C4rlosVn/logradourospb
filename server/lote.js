@@ -75,7 +75,7 @@ function calcular(arquivos) {
   });
 }
 
-function registrar(app, { exigirLogin, wrap, falha }) {
+function registrar(app, { exigir, wrap, falha }) {
   const upload = multer({
     storage: multer.diskStorage({
       destination: (req, _f, cb) => {
@@ -93,7 +93,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
 
   app.post(
     '/api/leis-lote/previa',
-    exigirLogin,
+    exigir('importar'),
     (req, res, next) =>
       Number(req.headers['content-length'] || 0) > MAX_TOTAL
         ? res.status(413).json({ erro: 'O envio passa de 2 GB. Divida os PDFs em lotes menores.' })
@@ -130,7 +130,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
   // Recalcula a prévia com número/ano informados manualmente para alguns arquivos.
   app.post(
     '/api/leis-lote/:token/ajustar',
-    exigirLogin,
+    exigir('importar'),
     wrap((req, res) => {
       const l = lotes.get(req.params.token);
       if (!l || l.usuarioId !== req.usuario.id) falha('O lote expirou. Envie os PDFs novamente.', 410);
@@ -141,7 +141,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
 
   app.post(
     '/api/leis-lote/:token/confirmar',
-    exigirLogin,
+    exigir('importar'),
     wrap((req, res) => {
       const l = lotes.get(req.params.token);
       if (!l || l.usuarioId !== req.usuario.id) falha('O lote expirou. Envie os PDFs novamente.', 410);
@@ -209,7 +209,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
     })
   );
 
-  app.delete('/api/leis-lote/:token', exigirLogin, (req, res) => {
+  app.delete('/api/leis-lote/:token', exigir('importar'), (req, res) => {
     const l = lotes.get(req.params.token);
     if (l && l.usuarioId === req.usuario.id) limparLote(req.params.token);
     res.json({ ok: true });

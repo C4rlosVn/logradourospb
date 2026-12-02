@@ -1,6 +1,6 @@
 // Busca rápida (Ctrl+K): encontra páginas, logradouros, estabelecimentos e terrenos de qualquer tela.
 import { esc, ic, fold, api } from './util.js';
-import { estado, temLei, nomeBairro } from './estado.js';
+import { estado, pode, temLei, nomeBairro } from './estado.js';
 import { abrirImovel } from './imoveis.js';
 import { abrirNoMapa, CATEGORIAS } from './mapa.js';
 
@@ -10,7 +10,8 @@ const PAGINAS = [
   { t: 'Leis pendentes', s: 'Logradouros sem lei cadastrada', icone: 'lei', href: '#/logradouros?lei=sem' },
   { t: 'Mapa Municipal', s: 'Equipamentos públicos e terrenos', icone: 'mapa-municipal', href: '#/mapa' },
   { t: 'Imóveis da Prefeitura', s: 'Matrículas do patrimônio municipal', icone: 'casa', href: '#/imoveis' },
-  { t: 'Histórico', s: 'Quem alterou o quê, e quando', icone: 'historico', href: '#/historico' },
+  { t: 'Usuários', s: 'Pessoas e permissões de acesso', icone: 'usuario', href: '#/usuarios', ver: () => estado.usuario?.admin },
+  { t: 'Histórico', s: 'Quem alterou o quê, e quando', icone: 'historico', href: '#/historico', ver: () => pode('historico') },
   { t: 'Atualizações', s: 'O que mudou no sistema', icone: 'novidades', href: '#/atualizacoes' },
 ];
 const LIMITE = 6;
@@ -38,7 +39,8 @@ function procurar(q) {
     return termos.every((t) => alvo.includes(t));
   };
   const grupos = [];
-  const pag = q.trim() ? PAGINAS.filter((p) => casa(p.t + ' ' + p.s)) : PAGINAS;
+  const visiveis = PAGINAS.filter((p) => !p.ver || p.ver());
+  const pag = q.trim() ? visiveis.filter((p) => casa(p.t + ' ' + p.s)) : visiveis;
   if (pag.length) grupos.push({ titulo: 'Páginas', itens: pag.map((p) => ({ ...p, abrir: () => (location.hash = p.href) })) });
   if (!q.trim()) return grupos;
 
