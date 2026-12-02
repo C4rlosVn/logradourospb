@@ -3,7 +3,8 @@
 // Uso: npm.cmd run redefinir-senha -- <usuario>
 // A nova senha é digitada no terminal, duas vezes, sem aparecer na tela.
 // As sessões abertas desse usuário são encerradas.
-const { db } = require('../server/db');
+const { db, tx } = require('../server/db');
+const auditoria = require('../server/auditoria');
 const { hashSenha, validaSenha } = require('../server/auth');
 const { lerSenha, encerrarEntrada } = require('./ler-senha');
 
@@ -34,7 +35,11 @@ if (!u) {
     console.error('Erro: as senhas não conferem.');
     process.exit(1);
   }
-  db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(hashSenha(s1), u.id);
-  db.prepare('DELETE FROM sessoes WHERE usuario_id = ?').run(u.id);
+  const hash = hashSenha(s1);
+  tx(() => {
+    db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(hash, u.id);
+    db.prepare('DELETE FROM sessoes WHERE usuario_id = ?').run(u.id);
+    auditoria.usuario(null, 'alterou', u, { senha: { de: null, para: null } }, 'Redefinição pelo terminal');
+  });
   console.log(`Senha de "${u.usuario}" redefinida. Entre no sistema com a nova senha.`);
 })();

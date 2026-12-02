@@ -203,6 +203,7 @@ function painel(i) {
     <div class="painel-acoes">
       <button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${i.id}">${ic('editar')}Editar</button>
       <button type="button" class="btn btn-pequeno" data-pop="mover" data-id="${i.id}" title="Ajustar a posição do alfinete">${ic('mover')}Mover</button>
+      <a class="btn btn-pequeno" href="#/historico?entidade=imovel&id=${i.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>
       ${i.documento ? `<a class="btn btn-pequeno" href="${esc(i.documento)}" target="_blank" rel="noopener noreferrer" title="Abrir o PDF da matrícula">${ic('doc')}PDF</a>` : ''}
     </div></div>`;
 }

@@ -786,3 +786,26 @@ a.indicador:hover, .pendencia:hover { box-shadow: var(--sombra-elevada); }
 .atu-bloco { margin-top: var(--e-4); padding-top: var(--e-4); border-top: 1px solid var(--borda); }
 .atu-bloco h3 { margin: 0 0 10px; font-size: var(--fs-md); font-weight: 600; }
 .atu-bloco h3 small { font-weight: 400; color: var(--texto-3); margin-left: 4px; }
+
+/* Histórico (registro de auditoria) */
+.atu-tipo.excluiu { background: var(--perigo-fundo); color: var(--perigo); }
+.hist-item { border-top: 1px solid var(--borda); }
+.cartao-historico .hist-item:first-child { border-top: 0; }
+.hist-item summary { display: flex; align-items: center; gap: var(--e-3); padding: 12px var(--e-5); cursor: pointer; list-style: none; }
+.hist-item summary::-webkit-details-marker { display: none; }
+.hist-item summary:hover { background: var(--superficie-2); }
+.hist-item[open] summary > .icone { transform: rotate(180deg); }
+.hist-txt { flex: 1; min-width: 0; }
+.hist-txt strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.hist-txt small { color: var(--texto-3); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.hist-corpo { padding: 0 var(--e-5) var(--e-4); overflow-x: auto; }
+.hist-campos { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.hist-campos th, .hist-campos td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--borda); white-space: pre-line; overflow-wrap: anywhere; }
+.hist-campos tbody th { width: 160px; background: none; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--texto-2); }
+.hist-campos thead th { color: var(--texto-3); font-size: var(--fs-xs); font-weight: 600; }
+.hist-nota { margin: 0; color: var(--texto-3); font-size: var(--fs-sm); }
+.hist-so { display: flex; align-items: center; gap: var(--e-2); padding: 8px var(--e-5); background: var(--mar-50); font-size: var(--fs-sm); }
+.hist-so[hidden] { display: none; }
+.cartao-historico .hist-item summary, .cartao-historico .hist-corpo { padding-left: 0; padding-right: 0; }
+@media (max-width: 640px) { .hist-campos tbody th { width: 96px; } .hist-item summary { padding-left: var(--e-4); padding-right: var(--e-4); } }
+@media print { .cartao-historico { display: none !important; } }

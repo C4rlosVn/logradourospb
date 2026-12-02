@@ -8,6 +8,7 @@ const { db, tx, UPLOAD_DIR } = require('./db');
 const auth = require('./auth');
 const { fold, clean, tipoCanonico, tipoDoNome, formatCep, TIPOS_LISTA } = require('./normalize');
 const importer = require('./importer');
+const auditoria = require('./auditoria');
 
 const app = express();
 app.disable('x-powered-by');
@@ -122,7 +123,11 @@ app.post(
     if (!auth.confereSenha(String(atual || ''), u.senha_hash)) falha('Senha atual incorreta.');
     const erro = auth.validaSenha(nova);
     if (erro) falha(erro);
-    db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(auth.hashSenha(nova), u.id);
+    const hash = auth.hashSenha(nova);
+    tx(() => {
+      db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(hash, u.id);
+      auditoria.usuario(req.usuario, 'alterou', u, { senha: { de: null, para: null } });
+    });
     auth.encerrarOutrasSessoes(req);
     req.limparTentativas();
     res.json({ ok: true });
@@ -222,13 +227,17 @@ app.post(
   wrap((req, res) => {
     const d = validarLogradouro(req.body);
     checarDuplicidade(d, null, req.body.confirmarDuplicidade === true);
-    const r = db
-      .prepare(
-        `INSERT INTO logradouros (codigo, tipo, nome, bairro, cep, lei_planilha, metragem, inscricao, observacoes)
-         VALUES (?,?,?,?,?,?,?,?,?)`
-      )
-      .run(d.codigo, d.tipo, d.nome, d.bairro, d.cep, d.lei_planilha, d.metragem, d.inscricao, d.observacoes);
-    res.status(201).json(listarLogradouros(Number(r.lastInsertRowid))[0]);
+    const id = tx(() => {
+      const r = db
+        .prepare(
+          `INSERT INTO logradouros (codigo, tipo, nome, bairro, cep, lei_planilha, metragem, inscricao, observacoes)
+           VALUES (?,?,?,?,?,?,?,?,?)`
+        )
+        .run(d.codigo, d.tipo, d.nome, d.bairro, d.cep, d.lei_planilha, d.metragem, d.inscricao, d.observacoes);
+      auditoria.criou(req.usuario, 'logradouro', Number(r.lastInsertRowid));
+      return Number(r.lastInsertRowid);
+    });
+    res.status(201).json(listarLogradouros(id)[0]);
   })
 );
 
@@ -237,13 +246,17 @@ app.put(
   auth.exigirLogin,
   wrap((req, res) => {
     const id = Number(req.params.id);
-    if (!db.prepare('SELECT id FROM logradouros WHERE id = ?').get(id)) falha('Logradouro não encontrado.', 404);
+    const antes = auditoria.linha('logradouro', id);
+    if (!antes) falha('Logradouro não encontrado.', 404);
     const d = validarLogradouro(req.body);
     checarDuplicidade(d, id, req.body.confirmarDuplicidade === true);
-    db.prepare(
-      `UPDATE logradouros SET codigo=?, tipo=?, nome=?, bairro=?, cep=?, lei_planilha=?, metragem=?, inscricao=?, observacoes=?,
-       updated_at = datetime('now','localtime') WHERE id = ?`
-    ).run(d.codigo, d.tipo, d.nome, d.bairro, d.cep, d.lei_planilha, d.metragem, d.inscricao, d.observacoes, id);
+    tx(() => {
+      db.prepare(
+        `UPDATE logradouros SET codigo=?, tipo=?, nome=?, bairro=?, cep=?, lei_planilha=?, metragem=?, inscricao=?, observacoes=?,
+         updated_at = datetime('now','localtime') WHERE id = ?`
+      ).run(d.codigo, d.tipo, d.nome, d.bairro, d.cep, d.lei_planilha, d.metragem, d.inscricao, d.observacoes, id);
+      auditoria.alterou(req.usuario, 'logradouro', antes);
+    });
     res.json(listarLogradouros(id)[0]);
   })
 );
@@ -253,10 +266,15 @@ app.delete(
   auth.exigirLogin,
   wrap((req, res) => {
     const id = Number(req.params.id);
-    const arquivos = db.prepare('SELECT pdf_arquivo FROM leis WHERE logradouro_id = ? AND pdf_arquivo IS NOT NULL').all(id);
-    const r = db.prepare('DELETE FROM logradouros WHERE id = ?').run(id);
-    if (!r.changes) falha('Logradouro não encontrado.', 404);
-    arquivos.forEach((a) => removerArquivo(a.pdf_arquivo));
+    const antes = auditoria.linha('logradouro', id);
+    if (!antes) falha('Logradouro não encontrado.', 404);
+    const leis = db.prepare('SELECT * FROM leis WHERE logradouro_id = ?').all(id);
+    tx(() => {
+      for (const lei of leis) auditoria.excluiu(req.usuario, 'lei', lei, 'Exclusão do logradouro');
+      auditoria.excluiu(req.usuario, 'logradouro', antes);
+      db.prepare('DELETE FROM logradouros WHERE id = ?').run(id);
+    });
+    leis.forEach((l) => removerArquivo(l.pdf_arquivo));
     res.json({ ok: true });
   })
 );
@@ -286,7 +304,12 @@ app.post(
     const upd = db.prepare(`UPDATE logradouros SET ${sets}, updated_at = datetime('now','localtime') WHERE id = ?`);
     let n = 0;
     tx(() => {
-      for (const id of ids) n += Number(upd.run(...Object.values(campos), id).changes);
+      for (const id of ids) {
+        const antes = auditoria.linha('logradouro', id);
+        if (!antes) continue;
+        n += Number(upd.run(...Object.values(campos), id).changes);
+        auditoria.alterou(req.usuario, 'logradouro', antes, 'Edição em massa');
+      }
       const desc = Object.entries(campos).map(([k, v]) => `${k === 'cep' ? 'CEP' : 'bairro'} = ${v}`).join(', ');
       db.prepare('INSERT INTO importacoes (arquivo, usuario, novos, atualizados, inalterados, ignorados) VALUES (?,?,?,?,?,?)')
         .run(`Edição em massa: ${desc}`, req.usuario.usuario, 0, n, 0, ids.length - n);
@@ -424,13 +447,17 @@ app.post(
       const id = Number(req.params.id);
       if (!db.prepare('SELECT id FROM logradouros WHERE id = ?').get(id)) falha('Logradouro não encontrado.', 404);
       const d = validarLei(req.body, !!req.file);
-      const r = db
-        .prepare(
-          `INSERT INTO leis (logradouro_id, numero, ano, link, pdf_arquivo, pdf_nome, pdf_tamanho, observacoes)
-           VALUES (?,?,?,?,?,?,?,?)`
-        )
-        .run(id, d.numero, d.ano, d.link, req.file?.filename || null, req.file ? nomeOriginal(req.file) : null, req.file?.size || null, d.observacoes);
-      res.status(201).json(leiPublica(db.prepare('SELECT * FROM leis WHERE id = ?').get(Number(r.lastInsertRowid))));
+      const leiId = tx(() => {
+        const r = db
+          .prepare(
+            `INSERT INTO leis (logradouro_id, numero, ano, link, pdf_arquivo, pdf_nome, pdf_tamanho, observacoes)
+             VALUES (?,?,?,?,?,?,?,?)`
+          )
+          .run(id, d.numero, d.ano, d.link, req.file?.filename || null, req.file ? nomeOriginal(req.file) : null, req.file?.size || null, d.observacoes);
+        auditoria.criou(req.usuario, 'lei', Number(r.lastInsertRowid));
+        return Number(r.lastInsertRowid);
+      });
+      res.status(201).json(leiPublica(db.prepare('SELECT * FROM leis WHERE id = ?').get(leiId)));
     } catch (e) {
       if (req.file) removerArquivo(req.file.filename);
       throw e;
@@ -458,10 +485,13 @@ app.put(
       let pdf = { arquivo: lei.pdf_arquivo, nome: lei.pdf_nome, tamanho: lei.pdf_tamanho };
       if (req.file) pdf = { arquivo: req.file.filename, nome: nomeOriginal(req.file), tamanho: req.file.size };
       else if (removerPdf) pdf = { arquivo: null, nome: null, tamanho: null };
-      db.prepare(
-        `UPDATE leis SET numero=?, ano=?, link=?, observacoes=?, pdf_arquivo=?, pdf_nome=?, pdf_tamanho=?,
-         updated_at = datetime('now','localtime') WHERE id = ?`
-      ).run(d.numero, d.ano, d.link, d.observacoes, pdf.arquivo, pdf.nome, pdf.tamanho, lei.id);
+      tx(() => {
+        db.prepare(
+          `UPDATE leis SET numero=?, ano=?, link=?, observacoes=?, pdf_arquivo=?, pdf_nome=?, pdf_tamanho=?,
+           updated_at = datetime('now','localtime') WHERE id = ?`
+        ).run(d.numero, d.ano, d.link, d.observacoes, pdf.arquivo, pdf.nome, pdf.tamanho, lei.id);
+        auditoria.alterou(req.usuario, 'lei', lei);
+      });
       // Substituição ou remoção: apaga o arquivo antigo somente após gravar.
       if (lei.pdf_arquivo && lei.pdf_arquivo !== pdf.arquivo) removerArquivo(lei.pdf_arquivo);
       res.json(leiPublica(db.prepare('SELECT * FROM leis WHERE id = ?').get(lei.id)));
@@ -478,7 +508,10 @@ app.delete(
   wrap((req, res) => {
     const lei = db.prepare('SELECT * FROM leis WHERE id = ?').get(Number(req.params.id));
     if (!lei) falha('Lei não encontrada.', 404);
-    db.prepare('DELETE FROM leis WHERE id = ?').run(lei.id);
+    tx(() => {
+      auditoria.excluiu(req.usuario, 'lei', lei);
+      db.prepare('DELETE FROM leis WHERE id = ?').run(lei.id);
+    });
     if (lei.pdf_arquivo) removerArquivo(lei.pdf_arquivo);
     res.json({ ok: true });
   })
@@ -511,6 +544,9 @@ app.get(
     res.json(JSON.parse(fs.readFileSync(path.join(__dirname, 'atualizacoes.json'), 'utf8')));
   })
 );
+
+// Histórico: registro de auditoria (ver server/auditoria.js).
+auditoria.registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
 
 // Imóveis da Prefeitura (ver server/imoveis.js).
 require('./imoveis').registrar(app, { exigirLogin: auth.exigirLogin, wrap, falha });
@@ -556,7 +592,7 @@ app.post(
     const p = previas.get(req.params.token);
     if (!p || p.expira < Date.now() || p.usuarioId !== req.usuario.id) falha('A prévia expirou. Envie a planilha novamente.', 410);
     previas.delete(req.params.token);
-    const r = importer.aplicarPrevia(p.previa, req.body?.incluirDuplicidades, { arquivo: p.arquivo, usuario: req.usuario.usuario });
+    const r = importer.aplicarPrevia(p.previa, req.body?.incluirDuplicidades, { arquivo: p.arquivo, usuario: req.usuario.usuario, quem: req.usuario });
     res.json(r);
   })
 );

@@ -1,5 +1,14 @@
 [
   {
+    "id": 11,
+    "data": "2026-12-02",
+    "titulo": "Histórico de alterações",
+    "itens": [
+      { "tipo": "novo", "texto": "Aba Histórico: quem criou, alterou ou excluiu cada registro, quando, e o valor de antes e o de depois." },
+      { "tipo": "novo", "texto": "Últimas alterações na ficha de cada logradouro, e atalho para o histórico nos alfinetes do Mapa Municipal e dos Imóveis." }
+    ]
+  },
+  {
     "id": 10,
     "data": "2026-12-02",
     "titulo": "Mais 55 leis, a conferir",

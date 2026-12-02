@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
-const { db } = require('./db');
+const { db, tx } = require('./db');
+const auditoria = require('./auditoria');
 
 const COOKIE = 'plg_sessao';
 const DURACAO_MS = 12 * 60 * 60 * 1000; // 12 horas
@@ -29,7 +30,13 @@ function criarUsuario(usuario, nome, senha) {
   if (erro) throw new Error(erro);
   if (!/^[a-zA-Z0-9._-]{3,40}$/.test(usuario || '')) throw new Error('Usuário deve ter de 3 a 40 caracteres (letras, números, ponto, hífen ou sublinhado).');
   if (!nome || !String(nome).trim()) throw new Error('Informe o nome.');
-  return db.prepare('INSERT INTO usuarios (usuario, nome, senha_hash) VALUES (?,?,?)').run(usuario, String(nome).trim(), hashSenha(senha));
+  const hash = hashSenha(senha);
+  return tx(() => {
+    const u = { usuario, nome: String(nome).trim() };
+    const r = db.prepare('INSERT INTO usuarios (usuario, nome, senha_hash) VALUES (?,?,?)').run(u.usuario, u.nome, hash);
+    auditoria.usuario(null, 'criou', { ...u, id: Number(r.lastInsertRowid) }, { usuario: { de: null, para: u.usuario }, nome: { de: null, para: u.nome } });
+    return r;
+  });
 }
 
 function totalUsuarios() {

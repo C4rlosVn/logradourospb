@@ -105,6 +105,27 @@ const MIGRATIONS = [
     updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
   );
   `,
+  // 4) Registro de auditoria: só aceita inclusão.
+  `
+  CREATE TABLE auditoria (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quando TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    usuario TEXT NOT NULL,
+    usuario_nome TEXT NOT NULL,
+    acao TEXT NOT NULL,
+    entidade TEXT NOT NULL,
+    entidade_id INTEGER,
+    ref_id INTEGER,
+    rotulo TEXT NOT NULL,
+    campos TEXT NOT NULL,
+    origem TEXT,
+    busca TEXT NOT NULL
+  );
+  CREATE INDEX idx_aud_entidade ON auditoria(entidade, entidade_id);
+  CREATE INDEX idx_aud_ref ON auditoria(ref_id);
+  CREATE TRIGGER auditoria_sem_alterar BEFORE UPDATE ON auditoria BEGIN SELECT RAISE(ABORT, 'O registro de auditoria não pode ser alterado.'); END;
+  CREATE TRIGGER auditoria_sem_excluir BEFORE DELETE ON auditoria BEGIN SELECT RAISE(ABORT, 'O registro de auditoria não pode ser excluído.'); END;
+  `,
 ];
 
 db.exec('CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL)');

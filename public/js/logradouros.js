@@ -2,6 +2,7 @@ import { esc, ic, fold, ni, fmtNum, fmtBytes, api, toast, abrirModal, confirmar,
 import { estado, categoria, temLei, aConferir, leiAConferir, nomeBairro, bairros, atualizarLocal, removerLocal, carregarDados, notificar } from './estado.js';
 import { exigirLogin } from './sessao.js';
 import { importarPdfsLote } from './lote.js';
+import { historicoResumo } from './historico.js';
 
 const POR_PAGINA = 25;
 const CEP_GERAL = '88210-000';
@@ -569,6 +570,10 @@ export function renderDetalhe(el, id) {
             ${l.observacoes ? `<p class="observacoes-texto">${esc(l.observacoes)}</p>` : '<p class="observacoes-texto nao-informado">Nenhuma observação registrada.</p>'}
           </div>
         </section>
+        <section class="cartao cartao-historico">
+          <div class="cartao-cab"><h2>${ic('historico')}Histórico</h2></div>
+          <div class="cartao-corpo" id="d-historico"><p class="hist-nota">Carregando…</p></div>
+        </section>
       </div>
       <section class="cartao">
         <div class="cartao-cab"><div><h2>${ic('lei')}Legislação municipal</h2><p>Cadastro manual da lei de denominação.</p></div>
@@ -583,6 +588,7 @@ export function renderDetalhe(el, id) {
     </div>
     <p class="impressao-rodape">Emitido em ${esc(emissao)} pelo Portal de Logradouros da Prefeitura Municipal de Porto Belo.</p>`;
 
+  historicoResumo(el.querySelector('#d-historico'), 'logradouro', l.id);
   el.querySelector('#d-imprimir').onclick = () => window.print();
   el.querySelector('#d-editar').onclick = () => formLogradouro(l);
   el.querySelector('#d-obs').onclick = () => formObservacoes(l);

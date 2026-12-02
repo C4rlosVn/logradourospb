@@ -2,7 +2,8 @@
 // Mapa Municipal: cadastro dos equipamentos públicos (nome, categoria, posição e dados manuais).
 const fs = require('node:fs');
 const path = require('node:path');
-const { db } = require('./db');
+const { db, tx } = require('./db');
+const auditoria = require('./auditoria');
 const { clean, formatCep } = require('./normalize');
 
 const CATEGORIAS = ['administracao', 'educacao', 'infantil', 'saude', 'social', 'cultura', 'turismo', 'seguranca', 'fundacoes', 'outros'];
@@ -51,24 +52,37 @@ function registrar(app, { exigirLogin, wrap, falha }) {
 
   app.post('/api/equipamentos', exigirLogin, wrap((req, res) => {
     const d = validar(req.body || {}, falha);
-    const r = db.prepare(`INSERT INTO equipamentos (nome, categoria, lat, lng, endereco, bairro, cep, telefone, horario, observacoes, posicao_conferida, fonte)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?, 'Cadastro manual')`)
-      .run(d.nome, d.categoria, d.lat, d.lng, d.endereco, d.bairro, d.cep, d.telefone, d.horario, d.observacoes, d.posicao_conferida);
-    res.status(201).json(um(Number(r.lastInsertRowid)));
+    const id = tx(() => {
+      const r = db.prepare(`INSERT INTO equipamentos (nome, categoria, lat, lng, endereco, bairro, cep, telefone, horario, observacoes, posicao_conferida, fonte)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?, 'Cadastro manual')`)
+        .run(d.nome, d.categoria, d.lat, d.lng, d.endereco, d.bairro, d.cep, d.telefone, d.horario, d.observacoes, d.posicao_conferida);
+      auditoria.criou(req.usuario, 'equipamento', Number(r.lastInsertRowid));
+      return Number(r.lastInsertRowid);
+    });
+    res.status(201).json(um(id));
   }));
 
   app.put('/api/equipamentos/:id', exigirLogin, wrap((req, res) => {
     const id = Number(req.params.id);
-    if (!um(id)) falha('Estabelecimento não encontrado.', 404);
+    const antes = um(id);
+    if (!antes) falha('Estabelecimento não encontrado.', 404);
     const d = validar(req.body || {}, falha);
-    db.prepare(`UPDATE equipamentos SET nome=?, categoria=?, lat=?, lng=?, endereco=?, bairro=?, cep=?, telefone=?, horario=?, observacoes=?,
-      posicao_conferida=?, updated_at=datetime('now','localtime') WHERE id=?`)
-      .run(d.nome, d.categoria, d.lat, d.lng, d.endereco, d.bairro, d.cep, d.telefone, d.horario, d.observacoes, d.posicao_conferida, id);
+    tx(() => {
+      db.prepare(`UPDATE equipamentos SET nome=?, categoria=?, lat=?, lng=?, endereco=?, bairro=?, cep=?, telefone=?, horario=?, observacoes=?,
+        posicao_conferida=?, updated_at=datetime('now','localtime') WHERE id=?`)
+        .run(d.nome, d.categoria, d.lat, d.lng, d.endereco, d.bairro, d.cep, d.telefone, d.horario, d.observacoes, d.posicao_conferida, id);
+      auditoria.alterou(req.usuario, 'equipamento', antes);
+    });
     res.json(um(id));
   }));
 
   app.delete('/api/equipamentos/:id', exigirLogin, wrap((req, res) => {
-    if (!db.prepare('DELETE FROM equipamentos WHERE id = ?').run(Number(req.params.id)).changes) falha('Estabelecimento não encontrado.', 404);
+    const antes = um(Number(req.params.id));
+    if (!antes) falha('Estabelecimento não encontrado.', 404);
+    tx(() => {
+      auditoria.excluiu(req.usuario, 'equipamento', antes);
+      db.prepare('DELETE FROM equipamentos WHERE id = ?').run(antes.id);
+    });
     res.json({ ok: true });
   }));
 }

@@ -8,6 +8,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const multer = require('multer');
 const { db, tx, DATA_DIR, UPLOAD_DIR } = require('./db');
+const auditoria = require('./auditoria');
 
 const TMP = path.join(DATA_DIR, 'tmp-lote');
 fs.mkdirSync(TMP, { recursive: true });
@@ -180,14 +181,16 @@ function registrar(app, { exigirLogin, wrap, falha }) {
               const nota = `PDF anexado por importação em lote em ${hoje} (arquivo "${c.nome}"). O texto do PDF não foi conferido automaticamente.`;
               const obs = (lei.observacoes || '').split('\n').filter((x) => x && !/^(PDF: transcri|Sem PDF:)/i.test(x));
               trocar.run(copiar(), c.nome, c.tamanho, [...obs, nota].join('\n'), lei.id);
+              auditoria.alterou(req.usuario, 'lei', lei, 'Importação de PDFs em lote');
               if (lei.pdf_arquivo) antigos.push(lei.pdf_arquivo);
               substituidas++;
             }
             for (const r of c.ruas) {
               if (repetido(r)) continue;
               const nomeArq = copiar();
-              ins.run(r.id, c.numero, c.ano, null, nomeArq, c.nome, c.tamanho,
+              const { lastInsertRowid } = ins.run(r.id, c.numero, c.ano, null, nomeArq, c.nome, c.tamanho,
                 `Anexada por importação em lote em ${hoje} (arquivo "${c.nome}"), pelo número/ano da lei indicada na planilha. O texto do PDF não foi conferido automaticamente.`);
+              auditoria.criou(req.usuario, 'lei', Number(lastInsertRowid), 'Importação de PDFs em lote');
               vinculos++;
             }
           }

@@ -10,6 +10,7 @@ const PAGINAS = [
   { t: 'Leis pendentes', s: 'Logradouros sem lei cadastrada', icone: 'lei', href: '#/logradouros?lei=sem' },
   { t: 'Mapa Municipal', s: 'Equipamentos públicos e terrenos', icone: 'mapa-municipal', href: '#/mapa' },
   { t: 'Imóveis da Prefeitura', s: 'Matrículas do patrimônio municipal', icone: 'casa', href: '#/imoveis' },
+  { t: 'Histórico', s: 'Quem alterou o quê, e quando', icone: 'historico', href: '#/historico' },
   { t: 'Atualizações', s: 'O que mudou no sistema', icone: 'novidades', href: '#/atualizacoes' },
 ];
 const LIMITE = 6;

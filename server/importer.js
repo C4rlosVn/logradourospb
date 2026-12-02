@@ -2,6 +2,7 @@
 const XLSX = require('xlsx');
 const { db, tx } = require('./db');
 const { fold, clean, tipoCanonico, tipoDoNome, formatCep } = require('./normalize');
+const auditoria = require('./auditoria');
 
 // Cabeçalhos aceitos (comparados sem acento/caixa/pontuação).
 const ALIASES = {
@@ -255,6 +256,7 @@ function gerarPrevia(lidas) {
 /** Aplica a prévia. Leis já cadastradas nunca são alteradas. */
 function aplicarPrevia(previa, incluirDuplicidades, meta) {
   const incluir = new Set(incluirDuplicidades || []);
+  const origem = `Importação de planilha: ${meta.arquivo}`;
   const ins = db.prepare(`INSERT INTO logradouros (codigo, tipo, nome, bairro, cep, lei_planilha, metragem, inscricao, observacoes)
                           VALUES (?,?,?,?,?,?,?,?,?)`);
   const inserir = (r) => {
@@ -263,7 +265,8 @@ function aplicarPrevia(previa, incluirDuplicidades, meta) {
       const nota = `Registro repetido de forma idêntica na planilha de origem (linhas ${[r.linha, ...r.linhasRepetidas].join(' e ')}); importado uma única vez.`;
       obs = obs ? obs + '\n' + nota : nota;
     }
-    ins.run(r.codigo, r.tipo, r.nome, r.bairro, r.cep, r.lei_planilha, r.metragem, r.inscricao, obs);
+    const { lastInsertRowid } = ins.run(r.codigo, r.tipo, r.nome, r.bairro, r.cep, r.lei_planilha, r.metragem, r.inscricao, obs);
+    if (meta.quem) auditoria.criou(meta.quem, 'logradouro', Number(lastInsertRowid), origem); // a carga inicial não é registrada
   };
   return tx(() => {
     let novos = 0;
@@ -279,11 +282,14 @@ function aplicarPrevia(previa, incluirDuplicidades, meta) {
       }
     }
     for (const a of previa.atualizados) {
+      const antes = auditoria.linha('logradouro', a.id);
+      if (!antes) continue; // excluído depois da prévia
       const sets = a.mudancas.map((m) => `${m.campo} = ?`).join(', ');
       db.prepare(`UPDATE logradouros SET ${sets}, updated_at = datetime('now','localtime') WHERE id = ?`).run(
         ...a.mudancas.map((m) => m.para),
         a.id
       );
+      if (meta.quem) auditoria.alterou(meta.quem, 'logradouro', antes, origem);
       atualizados++;
     }
     const ignorados = previa.duplicidades.filter((d) => !incluir.has(d.chave)).length + previa.repetidasNoArquivo.length;

@@ -44,7 +44,7 @@ for (const f of fs.readdirSync(path.join(DATA_DIR, 'pdfs'))) {
 // Confere a cópia: o banco precisa abrir íntegro e com os mesmos registros.
 const copia = new DatabaseSync(path.join(destino, 'logradouros.db'), { readOnly: true });
 const integro = copia.prepare('PRAGMA integrity_check').get();
-const contar = (d) => ['logradouros', 'leis', 'equipamentos', 'imoveis']
+const contar = (d) => ['logradouros', 'leis', 'equipamentos', 'imoveis', 'auditoria']
   .map((t) => { try { return `${t} ${d.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n}`; } catch { return null; } })
   .filter(Boolean).join(', ');
 const resumo = contar(copia);

@@ -6,6 +6,7 @@ import { renderLista, renderDetalhe } from './logradouros.js';
 import { renderMapa, destruirMapa } from './mapa.js';
 import { renderImoveis, destruirImoveis } from './imoveis.js';
 import { ligarBusca } from './busca.js';
+import { renderHistorico } from './historico.js';
 import { renderAtualizacoes, iniciarAtualizacoes } from './atualizacoes.js';
 
 const pagina = document.getElementById('pagina');
@@ -39,6 +40,9 @@ function render(trocouRota = true) {
   } else if (secao === 'mapa') {
     renderMapa(pagina);
     document.title = 'Mapa Municipal — Portal de Logradouros';
+  } else if (secao === 'historico') {
+    renderHistorico(pagina, params);
+    document.title = 'Histórico — Portal de Logradouros';
   } else if (secao === 'atualizacoes') {
     renderAtualizacoes(pagina);
     document.title = 'Atualizações — Portal de Logradouros';

@@ -2,7 +2,8 @@
 // Imóveis da Prefeitura: matrículas do patrimônio municipal no mapa.
 const fs = require('node:fs');
 const path = require('node:path');
-const { db } = require('./db');
+const { db, tx } = require('./db');
+const auditoria = require('./auditoria');
 const { clean } = require('./normalize');
 const { lerVertices, dentroDePortoBelo } = require('./utm');
 
@@ -59,8 +60,11 @@ function registrar(app, { exigirLogin, wrap, falha }) {
         perimetro = JSON.stringify(r.pontos);
       }
     }
-    db.prepare(`UPDATE imoveis SET inscricao=?, observacoes=?, lat=?, lng=?, posicao_ajustada=?, perimetro=?, metodo=?, updated_at=datetime('now','localtime') WHERE id=?`)
-      .run(inscricao, observacoes, lat, lng, ajustada, perimetro, metodo, id);
+    tx(() => {
+      db.prepare(`UPDATE imoveis SET inscricao=?, observacoes=?, lat=?, lng=?, posicao_ajustada=?, perimetro=?, metodo=?, updated_at=datetime('now','localtime') WHERE id=?`)
+        .run(inscricao, observacoes, lat, lng, ajustada, perimetro, metodo, id);
+      auditoria.alterou(req.usuario, 'imovel', atual);
+    });
     res.json(publico(db.prepare('SELECT * FROM imoveis WHERE id = ?').get(id)));
   }));
 }

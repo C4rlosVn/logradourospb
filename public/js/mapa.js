@@ -435,6 +435,7 @@ function painel(e) {
     <div class="painel-acoes">
       <button type="button" class="btn btn-pequeno btn-primario" data-pop="editar" data-id="${e.id}">${ic('editar')}Editar</button>
       <button type="button" class="btn btn-pequeno" title="Reposicionar o alfinete" data-pop="mover" data-id="${e.id}">${ic('mover')}Mover</button>
+      <a class="btn btn-pequeno" href="#/historico?entidade=equipamento&id=${e.id}" title="Histórico de alterações" aria-label="Histórico de alterações">${ic('historico')}</a>
       ${e.posicao_conferida ? '' : `<button type="button" class="btn btn-pequeno" title="Confirmar que a posição está correta" data-pop="conferir" data-id="${e.id}">${ic('ok')}Confirmar</button>`}
     </div></div>`;
 }

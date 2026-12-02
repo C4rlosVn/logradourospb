@@ -104,6 +104,10 @@ Baseada no Manual de Identidade Visual de Porto Belo.
 - **Fonte:** Inter, servida localmente em `public/fontes/` (licença OFL).
 - **Ícones:** Lucide. Para incluir um ícone, acrescente-o em `scripts/gerar-icones.js` e rode `node scripts/gerar-icones.js`.
 
+## Histórico (auditoria)
+
+Toda criação, alteração e exclusão feita pelo sistema (logradouros, leis, estabelecimentos, imóveis, importações e usuários) fica na tabela `auditoria`, com a pessoa, a data e o valor de antes e de depois. A tabela só aceita inclusão: o próprio banco recusa alterar ou apagar registros. Senhas nunca são gravadas, só o fato de terem sido trocadas. O histórico começa em 02/12/2026; o que foi feito antes e o que os scripts de `scripts/` gravam direto no banco não aparece (exceto criar usuário e redefinir senha).
+
 ## Atualizações do sistema
 
 A aba **Atualizações** e o pop-up de novidades leem `server/atualizacoes.json`. Ao mudar o sistema, acrescente um item no começo da lista com um `id` maior que o anterior, a data (`AAAA-MM-DD`), o título e os itens (`novo`, `melhoria` ou `correcao`). Não é preciso reiniciar: quem está com o sistema aberto recebe o aviso para recarregar em até 5 minutos, e cada usuário vê o pop-up das novidades que ainda não viu naquele navegador.
