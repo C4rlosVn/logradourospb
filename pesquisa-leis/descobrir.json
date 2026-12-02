@@ -1,0 +1,19 @@
+{
+ "url_base_final": "https://leis.org/municipais/sc/porto-belo",
+ "titulo": "Consolidação, Compilação, Digitalização e Versionamento das Leis",
+ "formularios": [],
+ "inputs_soltos": [],
+ "teste_url_sem_slug": {
+  "url_final": "https://leis.org/municipais/sc/porto-belo/lei/lei-ordinaria/2004/1323/",
+  "status_visual": "Página não encontrada - Leis.org",
+  "tem_numero_1323": true,
+  "links_pdf": []
+ },
+ "candidatos_texto": [
+  {
+   "sel": "main",
+   "tam": 88
+  }
+ ],
+ "amostra_texto": "ABRANGÊNCIA\nENTRAR\nCRIAR CONTA\n404 - Página não encontrada\n\nA página que você está procurando não existe.\n\nIR PARA HOME\nInteligência Artificial\nSeguir Termo\nSeguir Município\nPesquisa Nacional\nBoletim Oficial\nInstitucional\nPolítica de Privacidade\nContato\nServiços\n\n© 2026 Leis LTDA® · Todos os direitos reservados\n\nLeis IA"
+}

@@ -1,0 +1,358 @@
+{
+ "campos": [
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "ABRANGÊNCIA",
+   "vis": true
+  },
+  {
+   "tag": "INPUT",
+   "tipo": "text",
+   "nome": "location",
+   "id": ":r3:",
+   "ph": "Digite um município",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "INPUT",
+   "tipo": "text",
+   "nome": "searchField",
+   "id": ":r4:",
+   "ph": "Digite número ou termo para pesquisar",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "submit",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "BUSCA AVANÇADA",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "LEIS PORTO BELO\n9129",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "LEIS SC\n26983",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "LEIS FEDERAIS\n153866",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "LEIS INSTITUCIONAIS\n364883",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "2",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "3",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "4",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "5",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "6",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1139",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1140",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1141",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1142",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": true
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "2",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "3",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "1142",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "",
+   "vis": false
+  },
+  {
+   "tag": "BUTTON",
+   "tipo": "button",
+   "nome": "",
+   "id": "",
+   "ph": "",
+   "txt": "Leis IA",
+   "vis": true
+  }
+ ],
+ "campo_usado": {
+  "aria-invalid": "false",
+  "autocomplete": "off",
+  "id": ":r4:",
+  "name": "searchField",
+  "placeholder": "Digite número ou termo para pesquisar",
+  "type": "text",
+  "class": "MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-m2a7zm",
+  "value": ""
+ },
+ "requisicoes": [
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-NWW8D1PXMR&gtm=45je6bi1v9228261307z89228265743za20gzb9228265743zd9228265743xf1&_p=1796223343871&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1659842557.1796223196&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=2560x1080&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.36&uam=&uamb=0&uap=Windows&uapv=10.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938465~115938469~120213116~120385423~121246026~121246034&sid=1796223195&sct=1&seg=1&dl=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca&dt=Resultados%20da%20busca%20por%20undefined%20em%20undefined%20-%20Leis.org&en=all-pages&_et=1&tfd=5221",
+   "metodo": "POST",
+   "tipo": "Fetch",
+   "post": false,
+   "status": 204,
+   "amostra": ""
+  },
+  {
+   "url": "https://leis.org/cdn-cgi/rum?",
+   "metodo": "POST",
+   "tipo": "XHR",
+   "post": {
+    "startTime": 1796223348210,
+    "pageloadId": "bd4f871c-b046-44f5-ac94-646f425c6727",
+    "n": 2,
+    "eventType": 1,
+    "nt": "soft-navigation",
+    "location": "https://leis.org/municipais/sc/porto-belo/busca",
+    "referrer": "https://leis.org/municipais/sc/porto-belo/busca",
+    "versions": {
+     "fl": "2024.11.0",
+     "js": "2026.10.1",
+     "timings": 1
+    },
+    "bi": {
+     "be": "Blink",
+     "bev": "158",
+     "bv": "158",
+     "ov": "10"
+    },
+    "siteToken": "e058a9735af541d9bb3e4b17123819af",
+    "st": 2
+   },
+   "status": 204,
+   "amostra": ""
+  },
+  {
+   "url": "https://c.ba.contentsquare.net/pageview?ex=&pvt=a&la=pt-BR&uc=0&url=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca%3Ftermo%3D1323&dr=&dw=1335&dh=1340&ww=1350&wh=805&sw=2560&sh=1080&uu=b112e4a9-bd2b-a9c3-d36c-7042c6bdb63a&sn=1&hd=1796223348&v=15.285.0&pid=1057440&pn=15&ct=0",
+   "metodo": "POST",
+   "tipo": "XHR",
+   "post": false,
+   "status": 204,
+   "amostra": ""
+  },
+  {
+   "url": "https://api.v2.leismunicipais.com.br/v2/municipais/normas/_search",
+   "metodo": "POST",
+   "tipo": "XHR",
+   "post": {
+    "limit": 8,
+    "page": 1,
+    "q": "1323",
+    "score_first": true,
+    "cidade": 4393,
+    "sort": [
+     "ano",
+     "numero"
+    ]
+   },
+   "status": 200,
+   "amostra": "{\"data\": [{\"ambito\": 3, \"ano\": 2015, \"data\": \"2015-03-17\", \"ementa\": \"ALTERA A ALÍNEA A DO ARTIGO 1º DO DECRETO Nº 1168/2013 E DÁ OUTRAS PROVIDÊNCIAS.\", \"id\": 2292633, \"local\": 4393, \"numero\": 1323, \"resultado_exato_numero\": 1, \"slug\": \"sc/porto-belo/lei/decreto/2015/1323/decreto-n-1323-2015-altera-a-alinea-a-do-artigo-1-do-decreto-n-1168-2013-e-da-outras\", \"small_url_fragment\": \"pihuq\", \"status_consolidacao\": 1, \"status_consolidacao_titulo\": \"Norma revogada\", \"tem_consolidacao\": true, \"tipo\": 5, \"tipo_escrito\": \"Decreto\", \"tipo_slug\": \"decreto\", \"url\": \"https://leismunicipais.com.br/a/sc/p/porto-belo/decreto/2015/132/1323/decreto-n-1323-2015-altera-a-alinea-a-do-artigo-1-do-decreto-n-11682013-e-da-outras-providencias\"}, {\"ambito\": 3, \"ano\": 2004, \"data\": \"2004-09-29\", \"ementa\": \"DÁ DENOMINAÇÃO À RUA.\", \"id\": 248619, \"local\": 4393, \"numero\": 1323, \"resultado_exato_numero\": 1, \"slug\": \"sc/porto-belo/lei/lei-ordinaria/2004/1323/lei-ordinaria-n-1323-2004-da-denominacao-a\", \"small_url_fragment\": \"inksj\", \"status_consolidacao\": 5, \"status_consolidacao_titulo\": \"Norma em vigor\", \"tem_consolidacao\": false, \"tipo\": 28, \"tipo_escrito\": \"Lei Ordinária\", \"tipo_slug\": \"lei-ordinaria\", \"url\": \"https://leismunicipais.com.br/a/sc/p/porto-belo/lei-ordinaria/2004/132/1323/lei-ordinaria-n-1323-2004-da-denominacao-a-rua\"}, {\"ambito\": 3, \"ano\": 2018, \"data\": \"2018-10-01\", \"ementa\": \"Altera e insere os dispositivos que menciona da Lei Municipal nº 2143/2014, que instituiu e integrou o Imposto sob"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-NWW8D1PXMR&gtm=45je6bi1v9228261307za20gzb9228265743zd9228265743xf1&_p=1796223343871&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=1659842557.1796223196&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=2560x1080&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.36&uam=&uamb=0&uap=Windows&uapv=10.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115938465~115938469~120213116~120385423~121246026~121246034&sid=1796223195&sct=1&seg=1&dl=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca&dt=Resultados%20da%20busca%20por%20em%20Porto%20Belo%2FSC%20-%20Leis.org&en=form_start&ep.form_id=&ep.form_destination=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca&epn.form_length=6&ep.first_field_id=%3Ar4%3A&ep.first_field_name=searchField&ep.first_field_type=text&epn.first_field_position=2&_et=4180&tfd=6246",
+   "metodo": "POST",
+   "tipo": "Fetch",
+   "post": false,
+   "status": 204,
+   "amostra": ""
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-NWW8D1PXMR&gtm=45je6bi1v9228261307za20gzb9228265743zd9228265743xf1&_p=1796223343871&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1659842557.1796223196&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=2560x1080&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.36&uam=&uamb=0&uap=Windows&uapv=10.0.0&uaw=0&ul=pt-br&_s=4&tag_exp=115938465~115938469~120213116~120385423~121246026~121246034&dl=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca%3Ftermo%3D1323&dr=https%3A%2F%2Fleis.org%2Fmunicipais%2Fsc%2Fporto-belo%2Fbusca&sid=1796223195&sct=1&seg=1&dt=Resultados%20da%20busca%20por%201323%20em%20Porto%20Belo%2FSC%20-%20Leis.org&en=page_view&_et=1023&tfd=11254",
+   "metodo": "POST",
+   "tipo": "Fetch",
+   "post": false,
+   "status": 204,
+   "amostra": ""
+  }
+ ],
+ "url_depois": "https://leis.org/municipais/sc/porto-belo/busca?termo=1323",
+ "texto_depois": "PORTO BELO/SC\n​\n​\n​\n​\nBUSCA AVANÇADA\nResultados por abrangência\nLEIS PORTO BELO\n7\nLEIS SC\n26983\nLEIS FEDERAIS\n153866\nLEIS INSTITUCIONAIS\n364883\nDecreto 1.323/2015\nNorma revogada\n\nALTERA A ALÍNEA A DO ARTIGO 1º DO DECRETO Nº 1168/2013 E DÁ OUTRAS PROVIDÊNCIAS.\n\nLei Ordinária 1.323/2004\nNorma em vigor\n\nDÁ DENOMINAÇÃO À RUA.\n\nLei Ordinária 2.680/2018\nNorma em vigor\n\nAltera e insere os dispositivos que menciona da Lei Municipal nº 2143/2014, que instituiu e integrou o Imposto sobre a Propriedade Predial e Territorial Urbana - IPTU, ao sistema Tributário Municipal de Porto Belo-SC, e dá outras providências.\n\nLei Ordinária 2.246/2014\nNorma em vigor\n\nALTERA O ANEXO I E A TABELA VIII DO ANEXO III DA LEI MUNICIPAL Nº 2.143, DE 28 DE ABRIL DE 2014 - QUE INSTITUIU O IMPOSTO SOBRE A PROPRIEDADE PREDIAL E TERRITORIAL URBANA - IPTU. DE PORTO BELO-SC.\n\nLei Ordinária 2.146/2014\nNorma em vigor\n\nINSTITUI E INTEGRA AS TAXAS AO SISTEMA TRIBUTÁRIO MUNICIPAL DE PORTO BELO-SC.\n\nLei Ordinária 2.145/2014\nNorma em vigor\n\nINSTITUI E INTEGRA O IMPOSTO SOBRE A TRANSMISSÃO DE BENS IMÓVEIS - ITBI, AO SISTEMA TRIBUTÁRIO MUNICIPAL DE PORTO BELO - SC.\n\nLei Ordinária 2.143/2014\nNorma em vigor\n\nINSTITUI E INTEGRA O IMPOSTO SOBRE A PROPRIEDADE PREDIAL E TERRITORIAL URBANA - IPTU, AO SISTEMA TRIBUTÁRIO MUNICIPAL DE PORTO BELO-SC.\n\n1"
+}

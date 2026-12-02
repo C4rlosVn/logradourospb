@@ -1,3 +1,6 @@
 node_modules/
 dados/
 backups/
+pesquisa-leis/perfil-leis/
+pesquisa-leis/coleta.log
+pesquisa-leis/__pycache__/
