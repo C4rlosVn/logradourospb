@@ -4,6 +4,7 @@ import { esc, ic, fold, api, toast, abrirModal, mostrarErro, ocupado, fmtNum, co
 const METODOS = {
   coordenadas: { nome: 'Localização por coordenadas', curto: 'Por coordenadas', cor: '#1e8e3e' },
   endereco: { nome: 'Localização aproximada por endereço', curto: 'Aproximada por endereço', cor: '#d9a100' },
+  bairro: { nome: 'Aproximada pelo bairro (muito imprecisa)', curto: 'Aproximada pelo bairro', cor: '#8e5bb5' },
   manual: { nome: 'Posicionados manualmente', curto: 'Posicionado manualmente', cor: '#0072bc' },
   sem_localizacao: { nome: 'Sem localização — clique para posicionar', curto: 'Sem localização', cor: '#7a8592' },
 };
@@ -69,6 +70,7 @@ export async function renderImoveis(el) {
         <div class="mapa-legenda" aria-label="Legenda">
           <span><i class="ponto" style="background:${METODOS.coordenadas.cor}"></i>Por coordenadas</span>
           <span><i class="ponto" style="background:${METODOS.endereco.cor}"></i>Aproximada por endereço</span>
+          <span><i class="ponto" style="background:${METODOS.bairro.cor}"></i>Aproximada pelo bairro</span>
           <span><i class="ponto" style="background:${METODOS.manual.cor}"></i>Posicionado manualmente</span>
         </div>
         <div id="i-mapa" class="mapa" role="region" aria-label="Mapa dos imóveis da Prefeitura"></div>
@@ -128,7 +130,7 @@ function atualizar(el, enquadrar = false) {
   const lista = filtrados();
   const porMet = (k) => itens.filter((i) => i.metodo === k).length;
   el.querySelector('#i-resumo').innerHTML = `<strong>${fmtNum(lista.length)}</strong> de ${fmtNum(itens.length)} imóveis ·
-    ${fmtNum(porMet('coordenadas'))} por coordenadas · ${fmtNum(porMet('endereco'))} aproximados${porMet('manual') ? ` · ${fmtNum(porMet('manual'))} posicionados à mão` : ''}${porMet('sem_localizacao') ? ` · <strong>${fmtNum(porMet('sem_localizacao'))} sem localização</strong>` : ''}`;
+    ${fmtNum(porMet('coordenadas'))} por coordenadas · ${fmtNum(porMet('endereco'))} aproximados${porMet('bairro') ? ` · ${fmtNum(porMet('bairro'))} pelo bairro` : ''}${porMet('manual') ? ` · ${fmtNum(porMet('manual'))} posicionados à mão` : ''}${porMet('sem_localizacao') ? ` · <strong>${fmtNum(porMet('sem_localizacao'))} sem localização</strong>` : ''}`;
   const grupos = Object.keys(METODOS).map((k) => [k, lista.filter((i) => i.metodo === k).sort((a, b) => collator.compare(a.matricula, b.matricula))]).filter(([, l]) => l.length);
   el.querySelector('#i-grupos').innerHTML = grupos.length
     ? grupos.map(([k, l]) => `
@@ -138,7 +140,7 @@ function atualizar(el, enquadrar = false) {
             <strong>Matrícula ${esc(i.matricula)}</strong>
             <small>${i.inscricao ? 'Inscrição ' + esc(i.inscricao) : '<span class="nao-informado">Inscrição não informada</span>'}</small>
             <small>${esc(i.referencia || '')}</small>
-            ${i.lat == null ? `<span class="selo">${ic('mover')}Clique para posicionar no mapa</span>` : i.posicao_ajustada && i.metodo !== 'manual' ? `<span class="selo ok">${ic('ok')}Posição ajustada</span>` : ''}
+            ${i.lat == null ? `<span class="selo">${ic('mover')}Clique para posicionar no mapa</span>` : i.metodo === 'bairro' ? `<span class="selo">${ic('mover')}Posição muito imprecisa — mover</span>` : i.posicao_ajustada && i.metodo !== 'manual' ? `<span class="selo ok">${ic('ok')}Posição ajustada</span>` : ''}
           </button>`).join('')}
       </details>`).join('')
     : '<div class="sem-resultados">Nenhum imóvel encontrado.</div>';
@@ -171,6 +173,7 @@ function painel(i) {
   const met = METODOS[i.metodo];
   const local = i.perimetro ? 'Perímetro desenhado a partir dos vértices informados.'
     : i.metodo === 'coordenadas' ? 'Vértice do perímetro registrado na matrícula (UTM SIRGAS 2000, convertido). Não é o centro do terreno.'
+    : i.metodo === 'bairro' ? `<strong>Muito imprecisa:</strong> a via da matrícula não foi encontrada no mapa; o alfinete está no ${esc(i.via_osm || 'centro do bairro')}. Use <em>Mover</em> para colocar no local certo.`
     : i.metodo === 'manual' ? 'Posicionado manualmente no mapa (a via da matrícula não foi encontrada no OpenStreetMap).'
     : `Aproximada pelo traçado da via ${esc((i.via_osm || '').replace(/\s*\(way\/\d+\)/, ''))} no OpenStreetMap. Não indica o lote.`;
   return `<div class="painel-eq">

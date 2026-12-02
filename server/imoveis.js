@@ -14,9 +14,15 @@ function cargaInicial(arquivo = ARQUIVO_INICIAL) {
   const { imoveis } = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
   const ins = db.prepare(`INSERT OR IGNORE INTO imoveis (matricula, referencia, documento, metodo, lat, lng, coordenada_registrada, via_osm, obs_relatorio)
     VALUES (?,?,?,?,?,?,?,?,?)`);
+  // Quem ainda está sem localização (nunca posicionado à mão) recebe a posição nova do arquivo, se houver.
+  const loc = db.prepare(`UPDATE imoveis SET metodo=?, lat=?, lng=?, via_osm=?, updated_at=datetime('now','localtime')
+    WHERE matricula=? AND metodo='sem_localizacao' AND lat IS NULL`);
   let n = 0;
   db.exec('BEGIN');
-  for (const i of imoveis) n += Number(ins.run(i.matricula, i.referencia, i.documento, i.metodo, i.lat, i.lng, i.coordenada_registrada || null, i.via_osm || null, i.obs_relatorio || null).changes);
+  for (const i of imoveis) {
+    n += Number(ins.run(i.matricula, i.referencia, i.documento, i.metodo, i.lat, i.lng, i.coordenada_registrada || null, i.via_osm || null, i.obs_relatorio || null).changes);
+    if (i.lat != null) n += Number(loc.run(i.metodo, i.lat, i.lng, i.via_osm || null, i.matricula).changes);
+  }
   db.exec('COMMIT');
   return n;
 }
@@ -40,7 +46,7 @@ function registrar(app, { exigirLogin, wrap, falha }) {
       const p = { lat: Number(b.lat), lng: Number(b.lng) };
       if (!dentroDePortoBelo(p)) falha('A posição está fora de Porto Belo.');
       if (p.lat !== lat || p.lng !== lng) ajustada = 1;
-      if (metodo === 'sem_localizacao') metodo = 'manual'; // posicionado à mão no mapa
+      if (metodo === 'sem_localizacao' || metodo === 'bairro') metodo = 'manual'; // posicionado à mão no mapa
       ({ lat, lng } = p);
     }
     // Perímetro informado como vértices UTM (SIRGAS 2000, fuso 22S), um par por linha.

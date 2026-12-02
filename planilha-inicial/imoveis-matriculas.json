@@ -148,10 +148,10 @@
    "documento": "https://drive.google.com/file/d/1FdlGbpmn1kMN7QdFAaGh1rRViSyJ4fkr/view?usp=drivesdk",
    "obs_relatorio": "",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.158733,
+   "lng": -48.54041,
+   "via_osm": "centro do bairro Centro (o relatório cita só o município)"
   },
   {
    "matricula": "6.602",
@@ -247,10 +247,10 @@
    "documento": "https://drive.google.com/file/d/1ULszADCcG9uAiWu3wGXDdpSMdG6nHfCD/view?usp=drivesdk",
    "obs_relatorio": "",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.158413,
+   "lng": -48.54041,
+   "via_osm": "centro do bairro Centro"
   },
   {
    "matricula": "13.860",
@@ -258,10 +258,10 @@
    "documento": "https://drive.google.com/file/d/1s3TLZfFD9ccDa81dOUcky9ickPQiU9Fn/view?usp=drivesdk",
    "obs_relatorio": "",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.158573,
+   "lng": -48.540098,
+   "via_osm": "centro do bairro Centro"
   },
   {
    "matricula": "13.888",
@@ -280,10 +280,10 @@
    "documento": "https://drive.google.com/file/d/1S5c5GRd8HJ2uc_a0SUg4HfWe6ytSw1RL/view?usp=drivesdk",
    "obs_relatorio": "Área verde.",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.160764,
+   "lng": -48.564533,
+   "via_osm": "centro do bairro Vila Nova"
   },
   {
    "matricula": "13.942",
@@ -291,10 +291,10 @@
    "documento": "https://drive.google.com/file/d/1xpXfKBhqKGYzyNOIzPSpN87bx2Rqdast/view?usp=drivesdk",
    "obs_relatorio": "Área verde; conferir grafia do logradouro.",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.160444,
+   "lng": -48.564533,
+   "via_osm": "centro do bairro Vila Nova"
   },
   {
    "matricula": "13.945",
@@ -302,10 +302,10 @@
    "documento": "https://drive.google.com/file/d/1FYPNKsmtZ-XZ66lZ4d013PmzD7nlclZU/view?usp=drivesdk",
    "obs_relatorio": "",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.160604,
+   "lng": -48.564221,
+   "via_osm": "centro do bairro Vila Nova"
   },
   {
    "matricula": "13.946",
@@ -401,10 +401,10 @@
    "documento": "https://drive.google.com/file/d/1IFJdN4socPoJ5NJMJEglteJumiy8Tfdq/view?usp=drivesdk",
    "obs_relatorio": "Área de praça.",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.158893,
+   "lng": -48.540098,
+   "via_osm": "centro do bairro Centro"
   },
   {
    "matricula": "17.296",
@@ -423,10 +423,10 @@
    "documento": "https://drive.google.com/file/d/1LDrZgQP9sCB0m2iV5hRgKpUTj1e-_Frs/view?usp=drivesdk",
    "obs_relatorio": "",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.159053,
+   "lng": -48.54041,
+   "via_osm": "centro do bairro Centro"
   },
   {
    "matricula": "17.673",
@@ -511,10 +511,10 @@
    "documento": "https://drive.google.com/file/d/1kKL_18XJ8Hbkr7Bih0AoMkzjYY9MFmie/view?usp=drivesdk",
    "obs_relatorio": "Denominação histórica; lote 06, quadra B.",
    "coordenada_registrada": null,
-   "metodo": "sem_localizacao",
-   "lat": null,
-   "lng": null,
-   "via_osm": null
+   "metodo": "bairro",
+   "lat": -27.155312,
+   "lng": -48.577251,
+   "via_osm": "centro do bairro Balneário Perequê (o relatório cita \"Perequê\")"
   },
   {
    "matricula": "29.383",

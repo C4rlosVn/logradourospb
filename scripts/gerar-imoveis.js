@@ -2,7 +2,7 @@
 // Gera planilha-inicial/imoveis-matriculas.json a partir do relatório de matrículas (HTML) e das vias do OpenStreetMap.
 // - Seção 1 (com coordenadas): converte o vértice UTM (SIRGAS 2000, fuso 22S) em latitude/longitude.
 // - Seção 2 (logradouro identificado): posição aproximada sobre o traçado da via no OpenStreetMap.
-// - Via não encontrada no OpenStreetMap: entra sem localização, para posicionar à mão.
+// - Via não encontrada no OpenStreetMap: centro do bairro citado (muito impreciso, para corrigir à mão).
 // - Referências genéricas e "somente localidade" não são importadas. Matrículas repetidas entram uma vez.
 // Uso: node scripts/gerar-imoveis.js <relatorio.html> <vias-osm.json>
 const fs = require('node:fs');
@@ -59,6 +59,30 @@ function pontoDaVia(v) {
 const viaPrincipal = (ref) =>
   ref.split(' — ')[0].split(/\s\/\s|,\s*esquina/)[0].replace(/\(.*?\)/g, '').replace(/,\s*(\d+|s\/n).*$/i, '').trim();
 
+// Centro de cada bairro: mediana dos pontos das vias do OpenStreetMap que a lista municipal de
+// logradouros atribui ao bairro (calculado em 02/12/2026). Usado só quando a via não foi encontrada.
+const CENTRO_BAIRRO = {
+  Centro: { lat: -27.158733, lng: -48.54041 },
+  'Vila Nova': { lat: -27.160764, lng: -48.564533 },
+  'Balneário Perequê': { lat: -27.155312, lng: -48.577251 },
+};
+/** Bairro citado depois do travessão ("… — Eldorado, Vila Nova"). */
+function bairroDaReferencia(ref) {
+  const t = fold(ref.split(' — ')[1] || '');
+  if (/vila nova/.test(t)) return { bairro: 'Vila Nova' };
+  if (/perequ/.test(t)) return { bairro: 'Balneário Perequê', nota: 'o relatório cita "Perequê"' };
+  if (/centro/.test(t)) return { bairro: 'Centro' };
+  if (/^porto belo$/.test(t.trim())) return { bairro: 'Centro', nota: 'o relatório cita só o município' };
+  return null;
+}
+/** Afasta alfinetes do mesmo bairro (~35 m em círculo) para não ficarem um em cima do outro. */
+const porBairro = {};
+function espalhar(c, n) {
+  if (n === 1) return { ...c };
+  const a = ((n - 2) * 2 * Math.PI) / 6;
+  return { lat: +(c.lat + 0.00032 * Math.cos(a)).toFixed(6), lng: +(c.lng + 0.00036 * Math.sin(a)).toFixed(6) };
+}
+
 const imoveis = new Map();
 const rel = { coordenadas: 0, coordenadaInconsistente: [], endereco: 0, viaNaoEncontrada: [] };
 const comCoord = secao('1. Matrículas com coordenadas');
@@ -104,12 +128,15 @@ for (const r of [...comCoord.filter((x) => rel.coordenadaInconsistente.includes(
     }
   }
   if (!v) {
-    // Via não encontrada no mapa: entra sem localização (posicionamento manual), nunca com coordenada inventada.
+    // Via não encontrada no mapa: posição muito aproximada no centro do bairro citado (para corrigir à mão).
     rel.viaNaoEncontrada.push(`${r.matricula}: ${nome}`);
+    const b = bairroDaReferencia(r.ref);
+    const p = b && espalhar(CENTRO_BAIRRO[b.bairro], porBairro[b.bairro] = (porBairro[b.bairro] || 0) + 1);
     imoveis.set(r.matricula, {
       matricula: r.matricula, referencia: r.ref, documento: r.doc, obs_relatorio: r.obs,
       coordenada_registrada: r.coord && !/Não identificadas/.test(r.coord) ? r.coord : null,
-      metodo: 'sem_localizacao', lat: null, lng: null, via_osm: null,
+      metodo: p ? 'bairro' : 'sem_localizacao', lat: p ? p.lat : null, lng: p ? p.lng : null,
+      via_osm: p ? `centro do bairro ${b.bairro}${b.nota ? ' (' + b.nota + ')' : ''}` : null,
     });
     continue;
   }
